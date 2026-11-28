@@ -51,6 +51,15 @@ export const heFaq: HeFaqItem[] = [
     q: draft("איך מזמינים?"),
     a: draft("ממלאים את טופס ההזמנה באתר. הפנייה מגיעה לנציגים של יוסי בישראל, ונחזור אליכם."),
   },
+  // Added 2026-11-28 (benchmark item 4). From en/faq/page.tsx:23 and the English
+  // booking form's fields. No price and no reply time (the English site gives
+  // both 24 and 48 hours).
+  {
+    q: draft("איך נקבע המחיר?"),
+    a: draft(
+      "המחיר משתנה לפי סוג האירוע, המיקום והפורמט: באולם, מרחוק או בשילוב של השניים. כל הצעה נבנית לאירוע עצמו. כדי לקבל הצעה, כתבו לנו בטופס ההזמנה מה סוג האירוע, מה התאריך, כמה משתתפים צפויים, איפה הוא מתקיים ובאיזה פורמט.",
+    ),
+  },
 ];
 
 export const heFaqPage = {

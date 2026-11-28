@@ -73,6 +73,24 @@ export const heKeynotesPage = {
   forWhomLabel: draft("למי זה מתאים"),
   takeawayLabel: draft("מה לוקחים מזה"),
   titleEnLabel: draft("השם באנגלית:"),
+  // Added 2026-11-28 (benchmark items 2 and 3). One shared set for every talk:
+  // the English data gives the same length, languages and formats for all three.
+  // Length: only what both English sources support (60 minutes standard, plus
+  // the 20-30 minute moderated conversation); the 45-90 range is left out.
+  // Technical needs: the English site states none, so none here.
+  facts: {
+    lengthLabel: draft("אורך"),
+    length: draft("60 דקות, ואפשר להוסיף שיחה מונחית של 20 עד 30 דקות"),
+    languagesLabel: draft("שפה"),
+    languages: draft("עברית או אנגלית"),
+    formatsLabel: draft("פורמט"),
+    formats: draft("באולם, מרחוק או בשילוב של השניים"),
+  },
+  // Event types, only those the English site names for his talks in general
+  // (en/book-yossi: "keynote, conference, or leadership event"; en/keynotes:
+  // "main-stage plenary"). No occasion, season or holiday.
+  eventsLabel: draft("סוגי אירועים"),
+  events: draft("כנסים, מליאה מרכזית ואירועי הנהלה"),
   bookCta: draft("הזמנת הרצאה"),
   // The full-day workshop, from app/(en)/keynotes/page.tsx (section "workshop").
   workshopTitle: draft("יום סדנה מלא"),

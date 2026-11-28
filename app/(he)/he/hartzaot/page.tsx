@@ -21,7 +21,15 @@ export default function Page() {
       <ListOrNothing items={heKeynotes}>
         {(items) => (
           <section className="mt-12">
-            <KeynoteList items={items} forWhomLabel={p.forWhomLabel} takeawayLabel={p.takeawayLabel} titleEnLabel={p.titleEnLabel} />
+            <KeynoteList
+              items={items}
+              forWhomLabel={p.forWhomLabel}
+              takeawayLabel={p.takeawayLabel}
+              titleEnLabel={p.titleEnLabel}
+              facts={p.facts}
+              eventsLabel={p.eventsLabel}
+              events={p.events}
+            />
           </section>
         )}
       </ListOrNothing>

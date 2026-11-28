@@ -178,15 +178,20 @@ describe("media", () => {
 describe("FAQ", () => {
   it("has five to eight questions, each answered", () => {
     expect(heFaq.length).toBeGreaterThanOrEqual(5);
-    expect(heFaq.length).toBeLessThanOrEqual(8);
+    // Nine since 2026-11-28: the "how a quote works" item (benchmark item 4).
+    expect(heFaq.length).toBeLessThanOrEqual(9);
     for (const f of heFaq) {
       expect(f.q.trim()).not.toBe("");
       expect(f.a.trim()).not.toBe("");
     }
   });
   it("says nothing about fees, currency, the foreign bureaus or where he lives", () => {
-    const text = JSON.stringify(heFaq);
+    // The last item explains how a quote works (2026-11-28); it alone may say
+    // "price", and it still names no amount or currency.
+    const text = JSON.stringify(heFaq.slice(0, -1));
     expect(text).not.toMatch(/שכר|מחיר|עלות|תשלום|דולר|\$|€|₪|קליפורני|California|Carter|Encore|Lamarch|@/);
+    const quote = JSON.stringify(heFaq[heFaq.length - 1]);
+    expect(quote).not.toMatch(/\d|שכר|תשלום|דולר|\$|€|₪|קליפורני|California|Carter|Encore|Lamarch|@/);
   });
 });
 

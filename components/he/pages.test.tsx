@@ -11,7 +11,7 @@ import TodaPage, { metadata as todaMeta } from "@/app/(he)/he/toda/page";
 import HeText, { splitLatin } from "./HeText";
 import { displayTitleEn } from "./VideoList";
 import { readFileSync } from "node:fs";
-import { heKeynotes, heKeynoteNames } from "@/data/he/keynotes";
+import { heKeynotes, heKeynoteNames, heKeynotesPage } from "@/data/he/keynotes";
 import { heEndorsements, heEndorsementsPage } from "@/data/he/endorsements";
 import { heVideos, heVideosPage } from "@/data/he/videos";
 import { heFaq } from "@/data/he/faq";
@@ -151,5 +151,35 @@ describe("HeText", () => {
     ]);
     expect(splitLatin("שלום")).toEqual([{ text: "שלום", latin: false }]);
     expect(renderToStaticMarkup(<HeText>{"כנס ASPIRE, ICE קרקוב"}</HeText>)).toBe("כנס <bdi>ASPIRE, ICE</bdi> קרקוב");
+  });
+});
+
+describe("talk facts and event types (benchmark items 2 and 3)", () => {
+  const html = renderToStaticMarkup(<HartzaotPage />);
+  const f = heKeynotesPage.facts;
+  it("every talk block carries the fact line: length, language, format", () => {
+    expect(count(html, "data-talk-facts")).toBe(heKeynotes.length);
+    for (const v of [f.lengthLabel, f.length, f.languagesLabel, f.languages, f.formatsLabel, f.formats]) {
+      expect(v).not.toBe("");
+      expect(count(html, `${v}`)).toBeGreaterThanOrEqual(heKeynotes.length);
+    }
+  });
+  it("length states only what both English sources support: 60 minutes, no 45-90 range", () => {
+    expect(f.length).toContain("60");
+    expect(f.length).not.toMatch(/45|90/);
+  });
+  it("every talk names the event types it suits, with no season or holiday", () => {
+    expect(count(html, heKeynotesPage.events)).toBe(heKeynotes.length);
+    expect(heKeynotesPage.events).not.toMatch(/חג|פסח|ראש השנה|חנוכה|יום האישה|מלחמה|זיכרון|קיץ|חורף/);
+  });
+});
+
+describe("FAQ: how a quote works (benchmark item 4)", () => {
+  const quote = heFaq[heFaq.length - 1];
+  it("is the last item, renders on the FAQ page, names no price and no reply time", () => {
+    expect(quote.q).toMatch(/מחיר/);
+    expect(renderToStaticMarkup(<SheelotPage />)).toContain(quote.a);
+    expect(quote.a).not.toMatch(/\d/);
+    expect(quote.a).not.toMatch(/₪|\$|שקל|שעות/);
   });
 });
