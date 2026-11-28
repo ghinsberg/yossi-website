@@ -186,11 +186,14 @@ describe("FAQ", () => {
     }
   });
   it("says nothing about fees, currency, the foreign bureaus or where he lives", () => {
-    // The last item explains how a quote works (2026-11-28); it alone may say
-    // "price", and it still names no amount or currency.
-    const text = JSON.stringify(heFaq.slice(0, -1));
+    // The "how a quote works" item (2026-11-28), found by its question, alone
+    // may say "price"; it still names no amount or currency.
+    const QUOTE_Q = "איך נקבע המחיר?";
+    const quoteItems = heFaq.filter((f) => f.q === QUOTE_Q);
+    expect(quoteItems).toHaveLength(1);
+    const text = JSON.stringify(heFaq.filter((f) => f.q !== QUOTE_Q));
     expect(text).not.toMatch(/שכר|מחיר|עלות|תשלום|דולר|\$|€|₪|קליפורני|California|Carter|Encore|Lamarch|@/);
-    const quote = JSON.stringify(heFaq[heFaq.length - 1]);
+    const quote = JSON.stringify(quoteItems[0]);
     expect(quote).not.toMatch(/\d|שכר|תשלום|דולר|\$|€|₪|קליפורני|California|Carter|Encore|Lamarch|@/);
   });
 });

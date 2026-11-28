@@ -90,7 +90,7 @@ export const heKeynotesPage = {
   // (en/book-yossi: "keynote, conference, or leadership event"; en/keynotes:
   // "main-stage plenary"). No occasion, season or holiday.
   eventsLabel: draft("סוגי אירועים"),
-  events: draft("כנסים, מליאה מרכזית ואירועי הנהלה"),
+  events: draft("כנסים, הרצאות מליאה ואירועי מנהלים"),
   bookCta: draft("הזמנת הרצאה"),
   // The full-day workshop, from app/(en)/keynotes/page.tsx (section "workshop").
   workshopTitle: draft("יום סדנה מלא"),

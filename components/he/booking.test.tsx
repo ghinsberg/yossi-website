@@ -2,13 +2,24 @@ import { afterEach, describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import HeAgentCard from "./HeAgentCard";
-import HeBookingForm, { ErrorSummary, FieldError, errorSummaryFor, errorSummaryText, validateHeForm, waitForMinimumFill } from "./HeBookingForm";
+import HeBookingForm, { enquiryAgentTag, ErrorSummary, FieldError, errorSummaryFor, errorSummaryText, validateHeForm, waitForMinimumFill } from "./HeBookingForm";
 import { HE_MIN_FILL_MS, isHebrewSpam } from "@/lib/contact";
 import BookingPage, { metadata } from "@/app/(he)/he/hazmana/page";
 import { agents, resolveAgent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
 import HeMobileCTA from "./HeMobileCTA";
 import HebrewRootLayout from "@/app/(he)/he/layout";
+import HomePage from "@/app/(he)/he/page";
+import HasipurPage from "@/app/(he)/he/hasipur/page";
+import HartzaotPage from "@/app/(he)/he/hartzaot/page";
+import VideoPage from "@/app/(he)/he/video/page";
+import HamlatzotPage from "@/app/(he)/he/hamlatzot/page";
+import TikshoretPage from "@/app/(he)/he/tikshoret/page";
+import SheelotPage from "@/app/(he)/he/sheelot/page";
+import TodaPage from "@/app/(he)/he/toda/page";
+import NegishutPage from "@/app/(he)/he/negishut/page";
+import PratiyutPage from "@/app/(he)/he/pratiyut/page";
+import HeNotFound from "@/app/(he)/he/not-found";
 
 describe("HeAgentCard", () => {
   it("shows each agent's Hebrew name and nothing of the other", () => {
@@ -73,12 +84,23 @@ describe("HeAgentCard contact links", () => {
   });
 });
 
+const count1 = (h: string, n: string) => h.split(n).length - 1;
+
 describe("booking page quote note", () => {
   const html = renderToStaticMarkup(<BookingPage />);
-  it("shows what the fee depends on and what to send, above the form", () => {
+  it("shows what the fee depends on, between the agent card's slot and the form", () => {
     expect(heBooking.quoteNote).not.toBe("");
     expect(html).toContain(heBooking.quoteNote);
+    expect(count1(html, "data-quote-note")).toBe(1);
+    expect(html.indexOf("data-agent-slot")).toBeLessThan(html.indexOf("data-quote-note"));
     expect(html.indexOf("data-quote-note")).toBeLessThan(html.indexOf("<form"));
+  });
+  it("tells visitors without JavaScript how to see the agent and send the form, inside the slot, and drops the reserved height there", () => {
+    expect(heBooking.noscript).toMatch(/JavaScript/);
+    const slot = html.slice(html.indexOf("data-agent-slot"), html.indexOf("data-quote-note"));
+    expect(slot).toContain("<noscript>");
+    expect(slot).toContain(heBooking.noscript);
+    expect(slot).toMatch(/<style>\[data-agent-slot\]\{min-height:0\}<\/style>/);
   });
   it("promises no reply time", () => {
     expect(heBooking.quoteNote).not.toMatch(/\d+\s*שעות|24|48/);
@@ -294,7 +316,38 @@ describe("no agent identity in server-rendered HTML", () => {
     check(html);
     expect(html).toContain('href="/hazmana"');
   });
-  it("the whole Hebrew layout around the booking page", () => {
-    check(renderToStaticMarkup(<HebrewRootLayout><BookingPage /></HebrewRootLayout>));
+  const allPages = {
+    home: HomePage, hasipur: HasipurPage, hartzaot: HartzaotPage, video: VideoPage,
+    hamlatzot: HamlatzotPage, tikshoret: TikshoretPage, sheelot: SheelotPage,
+    hazmana: BookingPage, toda: TodaPage, negishut: NegishutPage, pratiyut: PratiyutPage, notFound: HeNotFound,
+  };
+  for (const [name, Page] of Object.entries(allPages)) {
+    it(`${name}, inside the whole Hebrew layout`, () => {
+      check(renderToStaticMarkup(<HebrewRootLayout><Page /></HebrewRootLayout>));
+    });
+  }
+});
+
+describe("the enquiry carries the agent the visitor saw", () => {
+  afterEach(() => vi.unstubAllGlobals());
+  const stubStorage = (search: string, store: Record<string, string>) =>
+    vi.stubGlobal("window", {
+      location: { search },
+      sessionStorage: { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => (store[k] = v) },
+    });
+  it("card showed Gilat, storage then changed to rafi: the submit sends gilat", () => {
+    const store: Record<string, string> = { he_agent: "gilat" };
+    stubStorage("", store);
+    const shown = resolveAgent("gilat");
+    store.he_agent = "rafi";
+    expect(enquiryAgentTag(shown)).toBe("gilat");
+  });
+  it("before the card resolves (null) it falls back to the captured tag", () => {
+    stubStorage("", { he_agent: "rafi" });
+    expect(enquiryAgentTag(null)).toBe("rafi");
+  });
+  it("the submit body uses enquiryAgentTag(agent)", () => {
+    const src = readFileSync("components/he/HeBookingForm.tsx", "utf8");
+    expect(src).toContain("agentTag: enquiryAgentTag(agent)");
   });
 });

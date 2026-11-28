@@ -24,11 +24,11 @@ export const heBooking = {
     callAria: draft("התקשרות ל{name}"),
     whatsappAria: draft("הודעת וואטסאפ ל{name}"),
   },
-  // Added 2026-11-28 (benchmark, item 4). Shown above the form. No reply time:
-  // the English site gives two (24 and 48 hours).
-  quoteNote: draft(
-    "המחיר משתנה לפי סוג האירוע, המיקום והפורמט. כדי שנוכל להכין הצעה, ספרו לנו מה האירוע, מתי ואיפה הוא מתקיים, כמה משתתפים צפויים, ואם ההרצאה באולם, מרחוק או בשילוב של השניים.",
-  ),
+  // Added 2026-11-28 (benchmark, item 4). Shown between the agent card and the
+  // form. No reply time: the English site gives two (24 and 48 hours).
+  quoteNote: draft("המחיר משתנה לפי סוג האירוע, המיקום והפורמט, וכל הצעת מחיר נבנית לאירוע עצמו."),
+  // Added 2026-11-28. Inside <noscript> in the agent card's slot.
+  noscript: draft("כדי לשלוח את הטופס ולראות את פרטי הנציג, יש להפעיל JavaScript בדפדפן."),
   form: {
     ariaLabel: draft("טופס הזמנת הרצאה"),
     requiredNote: draft("שדות המסומנים בכוכבית הם שדות חובה"),
@@ -44,7 +44,7 @@ export const heBooking = {
       eventDate: { label: draft("תאריך האירוע"), placeholder: draft("למשל: מרץ 2027") },
       eventLocation: { label: draft("מיקום האירוע"), placeholder: draft("עיר או אולם") },
       audienceSize: { label: draft("מספר משתתפים משוער"), placeholder: draft("למשל: 200") },
-      message: { label: draft("ספרו לנו על האירוע"), placeholder: draft("מה האירוע, ומה חשוב לכם שיקרה בו") },
+      message: { label: draft("ספרו לנו על האירוע"), placeholder: draft("מה האירוע, באולם או מרחוק, ומה חשוב לכם שיקרה בו") },
     },
     errors: {
       required: draft("שדה חובה"),

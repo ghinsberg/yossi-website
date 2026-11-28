@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import HeAgentCard from "@/components/he/HeAgentCard";
+import type { Agent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
 import { EMAIL_RE, HE_HONEYPOT_FIELD, HE_MIN_FILL_MS } from "@/lib/contact";
 import { captureAgentTag } from "@/lib/he/agentTag";
@@ -29,6 +30,13 @@ const ORDER: FieldName[] = ["name", "organisation", "phone", "email", "eventDate
 const inputStyles =
   "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-hidden focus:border-brand-gold-light focus:ring-2 focus:ring-brand-gold-light transition";
 const labelStyles = "block text-sm font-medium text-brand-text-secondary mb-2";
+
+/** The agent tag sent with the enquiry: the agent whose card the visitor saw,
+ *  so a later change in storage cannot reroute it; before the card resolves,
+ *  whatever tag the browser holds. */
+export function enquiryAgentTag(agent: Agent | null): string {
+  return agent?.tag ?? captureAgentTag();
+}
 
 export function validateHeForm(v: Values): Errors {
   const e = heBooking.form.errors;
@@ -144,7 +152,7 @@ export default function HeBookingForm() {
           ...values,
           ...captureAndGetUTM(),
           site: "he",
-          agentTag: captureAgentTag(),
+          agentTag: enquiryAgentTag(agent),
           [HE_HONEYPOT_FIELD]: trap,
           formRenderedAt: renderedAt.current,
           formSubmittedAt: Date.now(),
@@ -205,7 +213,17 @@ export default function HeBookingForm() {
       {/* Space reserved at the filled card's height, so the form does not move when the card appears. */}
       <div data-agent-slot className="mb-8 min-h-[16.5rem]">
         {agent ? <HeAgentCard key={agent.tag} agent={agent} /> : null}
+        {/* Without JavaScript no agent can be shown and the form cannot send; the
+            style drops the reserved height in that case only. */}
+        <noscript>
+          <p className="rounded-2xl border border-brand-gold/30 px-5 py-4 text-brand-text-secondary">{heBooking.noscript}</p>
+          <style>{"[data-agent-slot]{min-height:0}"}</style>
+        </noscript>
       </div>
+      {/* How a quote works: what the fee depends on. No reply time. */}
+      {heBooking.quoteNote ? (
+        <p data-quote-note className="mb-8 text-lg leading-relaxed text-brand-text-secondary">{heBooking.quoteNote}</p>
+      ) : null}
       <form ref={formRef} method="post" onSubmit={onSubmit} noValidate aria-label={f.ariaLabel} className="relative">
         <p className="text-sm text-brand-text-secondary mb-6">{f.requiredNote}</p>
         {errorSummaryFor(attempt, summaryCount)}

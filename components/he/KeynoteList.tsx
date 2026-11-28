@@ -9,19 +9,21 @@ export type KeynoteFacts = {
   formats: string;
 };
 
-/** The compact line under each talk: length, language, format. A pair with an
- *  empty value renders nothing. */
-export function KeynoteFactLine({ facts }: { facts: KeynoteFacts }) {
+/** One compact block for all talks (they share the same facts): length,
+ *  language, format and the event types. A pair with an empty value renders
+ *  nothing. */
+export function KeynoteFactLine({ facts, eventsLabel = "", events = "" }: { facts: KeynoteFacts; eventsLabel?: string; events?: string }) {
   const pairs = [
     [facts.lengthLabel, facts.length],
     [facts.languagesLabel, facts.languages],
     [facts.formatsLabel, facts.formats],
-  ].filter(([, v]) => v);
+    [eventsLabel, events],
+  ].filter(([l, v]) => l && v);
   if (pairs.length === 0) return null;
   return (
-    <dl data-talk-facts className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm text-brand-text-secondary">
+    <dl data-talk-facts className="grid gap-2 rounded-2xl border border-brand-gold/20 bg-brand-surface/30 px-5 py-4 text-brand-text-secondary">
       {pairs.map(([label, value]) => (
-        <div key={label} className="flex gap-1">
+        <div key={label} className="flex flex-wrap gap-x-1">
           <dt className="font-semibold text-brand-text">{label}:</dt>
           <dd>{value}</dd>
         </div>
@@ -35,17 +37,11 @@ export default function KeynoteList({
   forWhomLabel,
   takeawayLabel,
   titleEnLabel,
-  facts,
-  eventsLabel,
-  events,
 }: {
   items: readonly HeKeynote[];
   forWhomLabel: string;
   takeawayLabel: string;
   titleEnLabel: string;
-  facts?: KeynoteFacts;
-  eventsLabel?: string;
-  events?: string;
 }) {
   return (
     <ul className="grid gap-8">
@@ -56,18 +52,11 @@ export default function KeynoteList({
           <p className="mt-1 text-xs text-brand-text-secondary">
             {titleEnLabel} <bdi lang="en">{k.titleEn}</bdi>
           </p>
-          {facts ? <KeynoteFactLine facts={facts} /> : null}
           <dl className="mt-4 grid gap-4">
             <div>
               <dt className="font-semibold text-brand-gold">{forWhomLabel}</dt>
               <dd className="mt-1 text-brand-text-secondary">{k.forWhom}</dd>
             </div>
-            {eventsLabel && events ? (
-              <div>
-                <dt className="font-semibold text-brand-gold">{eventsLabel}</dt>
-                <dd className="mt-1 text-brand-text-secondary">{events}</dd>
-              </div>
-            ) : null}
             <div>
               <dt className="font-semibold text-brand-gold">{takeawayLabel}</dt>
               <dd className="mt-1 text-brand-text-secondary">{k.takeaway}</dd>

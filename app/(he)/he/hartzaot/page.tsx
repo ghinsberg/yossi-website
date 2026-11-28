@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Button from "@/components/ui/Button";
 import PageIntro from "@/components/he/PageIntro";
 import ListOrNothing from "@/components/he/ListOrNothing";
-import KeynoteList from "@/components/he/KeynoteList";
+import KeynoteList, { KeynoteFactLine } from "@/components/he/KeynoteList";
 import { heKeynotes, heKeynotesPage as p } from "@/data/he/keynotes";
 import { heSite } from "@/data/he/site";
 import { hebrewAlternates, hebrewOpenGraph } from "@/lib/he/canonical";
@@ -21,14 +21,15 @@ export default function Page() {
       <ListOrNothing items={heKeynotes}>
         {(items) => (
           <section className="mt-12">
+            {/* Shared by all three talks, so shown once above them. */}
+            <div className="mb-8">
+              <KeynoteFactLine facts={p.facts} eventsLabel={p.eventsLabel} events={p.events} />
+            </div>
             <KeynoteList
               items={items}
               forWhomLabel={p.forWhomLabel}
               takeawayLabel={p.takeawayLabel}
               titleEnLabel={p.titleEnLabel}
-              facts={p.facts}
-              eventsLabel={p.eventsLabel}
-              events={p.events}
             />
           </section>
         )}

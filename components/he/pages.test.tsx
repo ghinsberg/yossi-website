@@ -159,25 +159,25 @@ describe("HeText", () => {
 describe("talk facts and event types (benchmark items 2 and 3)", () => {
   const html = renderToStaticMarkup(<HartzaotPage />);
   const f = heKeynotesPage.facts;
-  it("every talk block carries the fact line: length, language, format", () => {
-    expect(count(html, "data-talk-facts")).toBe(heKeynotes.length);
-    for (const v of [f.lengthLabel, f.length, f.languagesLabel, f.languages, f.formatsLabel, f.formats]) {
+  it("one shared block above the talks: length, language, format, event types, rendered once", () => {
+    expect(count(html, "data-talk-facts")).toBe(1);
+    for (const v of [f.lengthLabel, f.length, f.languagesLabel, f.languages, f.formatsLabel, f.formats, heKeynotesPage.eventsLabel, heKeynotesPage.events]) {
       expect(v).not.toBe("");
-      expect(count(html, `${v}`)).toBeGreaterThanOrEqual(heKeynotes.length);
+      expect(count(html, `>${v}`)).toBe(1);
     }
+    expect(html.indexOf("data-talk-facts")).toBeLessThan(html.indexOf("<li"));
   });
   it("length states only what both English sources support: 60 minutes, no 45-90 range", () => {
     expect(f.length).toContain("60");
     expect(f.length).not.toMatch(/45|90/);
   });
-  it("every talk names the event types it suits, with no season or holiday", () => {
-    expect(count(html, heKeynotesPage.events)).toBe(heKeynotes.length);
+  it("the event types name no season or holiday", () => {
     expect(heKeynotesPage.events).not.toMatch(/חג|פסח|ראש השנה|חנוכה|יום האישה|מלחמה|זיכרון|קיץ|חורף/);
   });
 });
 
 describe("FAQ: how a quote works (benchmark item 4)", () => {
-  const quote = heFaq[heFaq.length - 1];
+  const quote = heFaq.find((f) => f.q === "איך נקבע המחיר?")!;
   it("is the last item, renders on the FAQ page, names no price and no reply time", () => {
     expect(quote.q).toMatch(/מחיר/);
     expect(renderToStaticMarkup(<SheelotPage />)).toContain(quote.a);
@@ -195,7 +195,7 @@ describe("video captions and the logo heading (benchmark items 5 and 6)", () => 
     expect(home).toContain(esc(heHome.reel.caption));
     expect(home).toContain(heHome.reel.duration);
     // ffprobe on public/videos/speaker-reel.mp4: 75.32 s.
-    expect(heHome.reel.duration).toContain("1:15");
+    expect(heHome.reel.duration).toBe("אורך: דקה ורבע.");
   });
   it("the videos page carries the same Calcalist 2018 caption", () => {
     const v = heVideos.find((x) => x.youtubeId === heHome.israelVideo.youtubeId)!;

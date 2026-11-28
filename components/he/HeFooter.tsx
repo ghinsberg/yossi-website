@@ -28,7 +28,7 @@ export default function HeFooter() {
             </nav>
           </div>
 
-          {/* Nothing here until the agents' public contact details exist. */}
+          {/* Shown only while contactPlaceholder has text (cleared 2026-11-24). The agents' phone, WhatsApp and email live on the booking page card and in the mobile bar. */}
           {f.contactPlaceholder ? (
             <div>
               <h2 className="text-sm text-brand-text-secondary mb-4">{f.contactTitle}</h2>

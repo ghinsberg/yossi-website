@@ -53,9 +53,15 @@ describe("captureAgentTag", () => {
     fakeWindow("", { he_agent: "<script>" });
     expect(captureAgentTag()).toBe("");
   });
-  it("is safe when sessionStorage throws", () => {
+  it("returns the URL's tag when sessionStorage throws", () => {
     fakeWindow("?a=gilat", {}, true);
-    expect(captureAgentTag()).toBe("");
+    expect(captureAgentTag()).toBe("gilat");
+  });
+  it("returns '' when sessionStorage throws and the URL has no known tag", () => {
+    for (const q of ["", "?a=nobody"]) {
+      fakeWindow(q, {}, true);
+      expect(captureAgentTag()).toBe("");
+    }
   });
 });
 
