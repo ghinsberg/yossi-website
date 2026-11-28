@@ -39,8 +39,9 @@ export const agents: Agent[] = [
     tag: "gilat",
     name: "Gilat Aviv",
     nameHe: draft("גילת אביב"),
-    // From her agency's public website contact details.
-    agency: draft("גילת אביב, סוכנות מרצים"),
+    // From her agency's public website contact details. Shown under her name,
+    // so without repeating it (was "גילת אביב, סוכנות מרצים" until 2026-11-28).
+    agency: draft("סוכנות מרצים"),
     email: "info@gilataviv.co.il",
     phone: "052-9066775",
     whatsapp: "972529066775",

@@ -111,8 +111,8 @@ export default function HeBookingForm() {
   }, []);
   const f = heBooking.form;
 
-  // The server renders the default agent; the browser switches to the tagged
-  // agent right after hydration (see useAgent).
+  // null on the server and on the first client render; the resolved agent
+  // right after hydration (see useAgent).
   const agent = useAgent();
 
   function onChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
@@ -202,7 +202,10 @@ export default function HeBookingForm() {
 
   return (
     <div>
-      <HeAgentCard key={agent.tag} agent={agent} />
+      {/* Space reserved at the filled card's height, so the form does not move when the card appears. */}
+      <div data-agent-slot className="mb-8 min-h-[16.5rem]">
+        {agent ? <HeAgentCard key={agent.tag} agent={agent} /> : null}
+      </div>
       <form ref={formRef} method="post" onSubmit={onSubmit} noValidate aria-label={f.ariaLabel} className="relative">
         <p className="text-sm text-brand-text-secondary mb-6">{f.requiredNote}</p>
         {errorSummaryFor(attempt, summaryCount)}

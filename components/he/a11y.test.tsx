@@ -118,14 +118,20 @@ describe("mobile bar: agent call and WhatsApp buttons", () => {
   const rafi = resolveAgent("rafi");
   const gilat = resolveAgent("gilat");
   const links = (html: string) => html.match(/<a\b[^>]*>/g) ?? [];
-  it("server render is the default agent: booking link and a named call button, no WhatsApp", () => {
+  it("server render has no agent: booking link only, no call or WhatsApp button", () => {
     const html = renderToStaticMarkup(<HeMobileCTA />);
-    expect(html).toContain('data-agent-bar="rafi"');
+    expect(html).toContain('data-agent-bar=""');
+    expect(html).not.toContain("tel:");
+    expect(html).not.toContain("wa.me");
+    expect(html).toContain('href="/hazmana"');
+  });
+  it("rafi: booking link and a named call button, no WhatsApp", () => {
+    const html = renderToStaticMarkup(<MobileBar agent={rafi} />);
     const call = links(html).find((l) => l.includes('href="tel:'))!;
     expect(call).toContain('href="tel:+972777140000"');
     expect(call).toContain(`aria-label="${heBooking.agentContact.callAria.replace("{name}", rafi.nameHe)}"`);
     expect(html).not.toContain("wa.me");
-    expect(html).toContain('href="/hazmana"');
+    expect(html).not.toContain(gilat.phone!);
   });
   it("gilat: call and WhatsApp buttons, each a real link with a Hebrew accessible name", () => {
     const html = renderToStaticMarkup(<MobileBar agent={gilat} />);

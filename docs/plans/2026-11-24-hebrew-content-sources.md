@@ -209,7 +209,7 @@ Until 2026-11-24 each line kept `ph()` and showed a visible ⟦טיוטה⟧ sta
 | 23 | media `heIsraelMedia[1]` ynet: "בחזרה מטואיצ'י", גרסת המסך הגדול: "טיול בפארק לעומת המציאות" (https://www.ynet.co.il/articles/0,7340,L-5124308,00.html) | his agent's public page (gilataviv.co.il), "מה אמרו בתקשורת" | headline copied from his agent's public page; the article itself was not opened; Yossi to approve. A published headline about the film, not our copy: the film-once test exempts it explicitly. With it the film appears twice on the site (see "For Yossi to decide" 8) |
 | 24 | HELD BACK 2026-11-24, value now "": see "Held back until Yossi confirms", row H7 | | |
 | 25 | HELD BACK 2026-11-24, value now "": see "Held back until Yossi confirms", row H2 | | |
-| 26 | Agents' contact details (added 2026-11-28, benchmark item 1): Rafi Agiv, phone `077-7140000`, email `office@rafiagiv.co.il`, no WhatsApp; Gilat Aviv, agency `agency` "גילת אביב, סוכנות מרצים", phone and WhatsApp `052-9066775` (`972529066775`), email `info@gilataviv.co.il` | `data/he/agents.ts` agents[0], agents[1] (`phone`, `email`, `whatsapp`, `agency`) | Taken from the agent's own public business details; each agent to confirm before launch. Rafi: his business email signature. Gilat: her agency's public website contact details. `AGENT_CONTACTS_CONFIRMED = false` in the same file: while false the launch gate reports a blocker and enquiries go to the owner alone (`lib/contact.ts` recipientsFor). Set it to true only once both agents confirm; from then on each enquiry is also sent to the routed agent's email. |
+| 26 | Agents' contact details (added 2026-11-28, benchmark item 1): Rafi Agiv, phone `077-7140000`, email `office@rafiagiv.co.il`, no WhatsApp; Gilat Aviv, agency `agency` "סוכנות מרצים" (shown under her name; was "גילת אביב, סוכנות מרצים" until the fix of 2026-11-28, which repeated her name), phone and WhatsApp `052-9066775` (`972529066775`), email `info@gilataviv.co.il` | `data/he/agents.ts` agents[0], agents[1] (`phone`, `email`, `whatsapp`, `agency`) | Taken from the agent's own public business details; each agent to confirm before launch. Rafi: his business email signature. Gilat: her agency's public website contact details. `AGENT_CONTACTS_CONFIRMED = false` in the same file: while false the launch gate reports a blocker and enquiries go to the owner alone (`lib/contact.ts` recipientsFor). Set it to true only once both agents confirm; from then on each enquiry is also sent to the routed agent's email. |
 
 ## Held back until Yossi confirms
 
@@ -439,7 +439,7 @@ From the benchmark of Israeli speakers' sites (`reports/Israeli speaker sites be
 
 | Key | Hebrew | English gloss | Source | Type |
 |---|---|---|---|---|
-| `data/he/agents.ts` agents[1].agency | גילת אביב, סוכנות מרצים | Gilat Aviv, speakers' agency | her agency's public website (Claim 26) | fact |
+| `data/he/agents.ts` agents[1].agency | סוכנות מרצים (first draft "גילת אביב, סוכנות מרצים" repeated her name under her name) | Speakers' agency | her agency's public website (Claim 26) | fact |
 | `data/he/booking.ts` agentCard.whatsappLabel | שליחת הודעה בוואטסאפ | Send a WhatsApp message | none | interface |
 | `data/he/booking.ts` agentCard.newWindow | נפתח בחלון חדש | Opens in a new window | none | interface (screen readers) |
 | `data/he/booking.ts` agentContact.whatsappText | שלום, אשמח לבדוק זמינות להרצאה של יוסי גינסברג. | Hello, I would like to check availability for a talk by Yossi Ghinsberg. | none; written fresh | interface (pre-filled WhatsApp line) |
@@ -464,3 +464,7 @@ From the benchmark of Israeli speakers' sites (`reports/Israeli speaker sites be
 - **Calcalist video caption (item 5).** Home `israelVideo.caption` "ועידת התיירות של כלכליסט, 2018" and videos `heVideos[12].context` "הרצאה בוועידת התיירות של כלכליסט, 2018." already carry the same event and year. The YouTube video's length is not known, so none is stated.
 - **MDRT 2025 photo (item 7).** The story page sentence (`stage.scale`) stays as it is. Every photo in `public/images/stage` was opened (contact sheet in `.superpowers/sdd/2026-11-23-hebrew-site-implementation/contact/sheet.png`). None is captioned MDRT on the English site and none clearly shows MDRT 2025: `hero-2.jpg` shows a pink and gold stage with a partial backdrop reading "RT M..." (crop in the same folder), which may be MDRT but shows no year or venue. No photo was placed; see "For Yossi to decide".
 - **Hebrew edition of the book (item 10).** Neither the English site nor `data/` holds a URL for the Hebrew edition of "בחזרה מטואיצ'י". Nothing added; see "For Yossi to decide".
+
+### Fix: no agent identity in server HTML (2026-11-28)
+
+The booking card and the mobile bar's call and WhatsApp buttons render only in the browser, after the agent tag is read; server HTML names no agent. No string changed except `agents[1].agency` (above).

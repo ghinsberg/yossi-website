@@ -7,6 +7,8 @@ import { HE_MIN_FILL_MS, isHebrewSpam } from "@/lib/contact";
 import BookingPage, { metadata } from "@/app/(he)/he/hazmana/page";
 import { agents, resolveAgent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
+import HeMobileCTA from "./HeMobileCTA";
+import HebrewRootLayout from "@/app/(he)/he/layout";
 
 describe("HeAgentCard", () => {
   it("shows each agent's Hebrew name and nothing of the other", () => {
@@ -62,6 +64,9 @@ describe("HeAgentCard contact links", () => {
     expect(g).toContain('href="mailto:info@gilataviv.co.il"');
     expect(g).toContain(gilat.agency!);
   });
+  it("the agency line does not repeat the agent's name", () => {
+    for (const a of agents) if (a.agency) expect(a.agency.startsWith(a.nameHe)).toBe(false);
+  });
   it("neither agent's details appear in the other's card", () => {
     for (const v of [gilat.phone!, gilat.email!, gilat.whatsapp!]) expect(r).not.toContain(v);
     for (const v of [rafi.phone!, rafi.email!]) expect(g).not.toContain(v);
@@ -82,15 +87,10 @@ describe("booking page quote note", () => {
 
 describe("HeBookingForm (server render)", () => {
   const html = renderToStaticMarkup(<HeBookingForm />);
-  it("renders the default agent (rafi) on the server, and nothing of gilat", () => {
-    const [rafi, gilat] = agents;
-    expect(html).toContain('data-agent="rafi"');
-    expect(html).toContain(rafi.nameHe);
-    expect(html).toContain('href="tel:+972777140000"');
-    expect(html).not.toContain(gilat.nameHe);
-    expect(html).not.toContain(gilat.phone!);
-    expect(html).not.toContain(gilat.email!);
-    expect(html).not.toContain("wa.me");
+  it("renders no agent on the server (the tag is only known in the browser), but reserves the card's space", () => {
+    expect(html).not.toContain("data-agent-card");
+    for (const a of agents) expect(html).not.toContain(a.nameHe);
+    expect(html).toMatch(/<div data-agent-slot="[^"]*" class="[^"]*min-h-\[16\.5rem\]/);
   });
   it("has the eight fields and no budget field", () => {
     for (const n of ["name", "organisation", "phone", "email", "eventDate", "eventLocation", "audienceSize", "message"]) {
@@ -268,4 +268,33 @@ describe("source hygiene for the new Hebrew UI files", () => {
       });
     }
   }
+});
+
+describe("no agent identity in server-rendered HTML", () => {
+  // Every form of each agent's identity: Hebrew name, phone in any format, WhatsApp, email.
+  const forbidden: string[] = [];
+  for (const a of agents) {
+    forbidden.push(a.nameHe, a.name);
+    if (a.email) forbidden.push(a.email);
+    if (a.agency) forbidden.push(a.agency);
+    for (const n of [a.phone, a.whatsapp]) {
+      if (!n) continue;
+      const d = n.replace(/\D/g, "");
+      const local = d.startsWith("972") ? `0${d.slice(3)}` : d;
+      forbidden.push(n, d, local, local.slice(1), `972${local.slice(1)}`, `${local.slice(0, 3)}-${local.slice(3)}`);
+    }
+  }
+  forbidden.push("wa.me", "tel:");
+  const check = (html: string) => {
+    for (const f of forbidden) expect(html, f).not.toContain(f);
+  };
+  it("booking page", () => check(renderToStaticMarkup(<BookingPage />)));
+  it("mobile bar: the booking link alone", () => {
+    const html = renderToStaticMarkup(<HeMobileCTA />);
+    check(html);
+    expect(html).toContain('href="/hazmana"');
+  });
+  it("the whole Hebrew layout around the booking page", () => {
+    check(renderToStaticMarkup(<HebrewRootLayout><BookingPage /></HebrewRootLayout>));
+  });
 });

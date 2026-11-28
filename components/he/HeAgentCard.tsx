@@ -13,7 +13,7 @@ export default function HeAgentCard({ agent }: { agent: Agent }) {
     <aside
       data-agent-card
       data-agent={agent.tag}
-      className="rounded-2xl border border-brand-gold/30 bg-brand-surface/40 px-5 py-4 mb-8"
+      className="min-h-[16.5rem] rounded-2xl border border-brand-gold/30 bg-brand-surface/40 px-5 py-4"
     >
       <p className="text-sm text-brand-text-secondary">{c.title}</p>
       <p className="text-xl font-heading font-bold text-brand-text">{agent.nameHe}</p>
