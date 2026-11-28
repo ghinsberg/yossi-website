@@ -526,3 +526,11 @@ What changed:
 | `data/he/legal.ts` privacy.visit[1] (changed) | אם הקישור שהגעתם דרכו כולל תג של סוכנות, התג נשמר בדפדפן למשך הביקור בלבד (אחסון הפעלה). התג רק מסמן מראש את הסוכנות בטופס ההזמנה, ואפשר לבחור אחרת. גם סדר ההצגה של שתי הסוכנויות בעמוד ההזמנה, שנבחר באקראי, נשמר כך למשך הביקור בלבד. | If your link carries an agency tag, it is kept in the browser for the visit only (session storage). The tag only preselects the agency in the booking form, and you can choose another. The random order of the two agencies on the booking page is also kept this way for the visit only. | counsel to confirm |
 | `data/he/thanks.ts` body (changed) | הפנייה שלכם התקבלה. הסוכנות שבחרתם תחזור אליכם. (was "הפנייה שלכם התקבלה. נחזור אליכם.") | Your enquiry has been received. The agency you chose will get back to you. | no reply time |
 
+
+## Agents: spelling, WhatsApp, one card format, 2026-11-28 (Yossi's instruction)
+
+Yossi: "Do the same format for both agents - I'll give you the whatsapp number as well for Agiv 054 4583408 and btw, Agiv is spelled עגיב."
+- Rafi's Hebrew name is רפי עגיב (ayin), corrected everywhere. A test pins the spelling.
+- Rafi's WhatsApp: 054-4583408 (`972544583408`), given by Yossi.
+- Both cards now carry the same rows: name, the line "סוכנות מרצים", phone, email, WhatsApp button. Rafi's agency line was empty before; it now uses the same wording as Gilat's so the two cards have one format. **For Yossi to confirm:** that "סוכנות מרצים" is a fair description of both businesses.
+- Supersedes the earlier note that Rafi's card has no WhatsApp.

@@ -15,7 +15,10 @@ describe("agents", () => {
   it("carries each agent's own business details, unconfirmed", () => {
     expect(AGENT_CONTACTS_CONFIRMED).toBe(false);
     const rafi = resolveAgent("rafi")!;
-    expect(rafi).toMatchObject({ phone: "077-7140000", email: "office@rafiagiv.co.il", whatsapp: null, agency: null });
+    expect(rafi).toMatchObject({ phone: "077-7140000", email: "office@rafiagiv.co.il", whatsapp: "972544583408" });
+    // Spelled with ayin (owner, 2026-11-28); never with alef.
+    expect(rafi.nameHe).toBe("רפי עגיב");
+    expect(rafi.agency).toBe(resolveAgent("gilat")!.agency);
     const gilat = resolveAgent("gilat")!;
     expect(gilat).toMatchObject({ phone: "052-9066775", email: "info@gilataviv.co.il", whatsapp: "972529066775" });
     expect(gilat.agency).toMatch(/[֐-׿]/);

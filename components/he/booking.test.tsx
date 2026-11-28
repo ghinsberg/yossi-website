@@ -31,21 +31,19 @@ describe("HeAgentCard", () => {
     for (const v of [gilat.nameHe, gilat.phone!, gilat.email!, gilat.whatsapp!]) expect(r).not.toContain(v);
     for (const v of [rafi.nameHe, rafi.phone!, rafi.email!]) expect(g).not.toContain(v);
   });
-  it("both cards have the identical structure, differing only in the WhatsApp button inside the reserved row", () => {
-    const whatsapp = (html: string) => {
-      const start = html.indexOf("<div data-whatsapp-row");
-      const open = html.indexOf(">", start) + 1;
-      return html.slice(0, open) + html.slice(html.indexOf("</div>", open));
-    };
-    expect(skeleton(whatsapp(r))).toEqual(skeleton(whatsapp(g)));
-    // The row itself is there in both, with the same reserved height.
-    for (const h of [r, g]) expect(h).toMatch(/<div data-whatsapp-row="[^"]*" class="mt-3 min-h-\[44px\]">/);
-    expect(count1(r, "data-whatsapp=")).toBe(0);
-    expect(count1(g, "data-whatsapp=")).toBe(1);
+  it("both cards have exactly the same structure and the same rows (owner, 2026-11-28: the same format for both)", () => {
+    expect(skeleton(r)).toEqual(skeleton(g));
+    for (const h of [r, g]) {
+      expect(h).toMatch(/<div data-whatsapp-row="[^"]*" class="mt-3 min-h-\[44px\]">/);
+      expect(count1(h, "data-whatsapp=")).toBe(1);
+      expect(count1(h, 'href="tel:')).toBe(1);
+      expect(count1(h, 'href="mailto:')).toBe(1);
+    }
   });
-  it("the agency line is always there and keeps its height when an agent has none", () => {
-    expect(r).toMatch(/<p data-agency="[^"]*" class="min-h-6 text-brand-text-secondary"><\/p>/);
-    expect(g).toContain(gilat.agency!);
+  it("both cards carry the same agency line", () => {
+    expect(rafi.agency).toBe(gilat.agency);
+    expect(rafi.agency).not.toBe("");
+    for (const h of [r, g]) expect(h).toContain(gilat.agency!);
   });
   it("neither card is styled as primary: same card classes, and the WhatsApp button is an outline, not a gold fill", () => {
     const cls = (h: string) => h.match(/<li[^>]*class="([^"]*)"/)![1];
@@ -69,14 +67,13 @@ describe("HeAgentCard", () => {
 describe("HeAgentCard contact links", () => {
   const r = card(rafi);
   const g = card(gilat);
-  it("rafi: tel link and email, LTR in bdi; no WhatsApp button and no invented number", () => {
+  it("rafi: tel link, WhatsApp button with the encoded opening line, email", () => {
     expect(r).toContain('href="tel:+972777140000"');
     expect(r).toContain('<bdi dir="ltr">077-7140000</bdi>');
     expect(r).toContain('href="mailto:office@rafiagiv.co.il"');
     expect(r).toContain('<bdi dir="ltr">office@rafiagiv.co.il</bdi>');
-    expect(r).not.toContain("wa.me");
-    expect(r).not.toContain("data-whatsapp=");
-    expect(r).not.toContain(heBooking.agentCard.whatsappLabel);
+    const wa = `https://wa.me/972544583408?text=${encodeURIComponent(heBooking.agentContact.whatsappText)}`;
+    expect(r).toContain(`href="${wa}"`);
     expect(r).not.toMatch(/disabled|aria-disabled/);
   });
   it("gilat: tel link, WhatsApp button with the encoded opening line, email, agency", () => {

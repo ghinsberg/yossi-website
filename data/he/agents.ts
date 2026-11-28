@@ -28,12 +28,16 @@ export const agents: Agent[] = [
   {
     tag: "rafi",
     name: "Rafi Agiv",
-    nameHe: draft("רפי אגיב"),
-    agency: null,
-    // From his business email signature. No WhatsApp number is known.
+    // Spelled with ayin: Yossi, 2026-11-28 ("Agiv is spelled עגיב").
+    nameHe: draft("רפי עגיב"),
+    // Same line as the other agent's card, so the two cards have one format
+    // (Yossi, 2026-11-28: "do the same format for both agents").
+    agency: draft("סוכנות מרצים"),
+    // Email and office phone from his business email signature. WhatsApp number
+    // given by Yossi on 2026-11-28 (054-4583408).
     email: "office@rafiagiv.co.il",
     phone: "077-7140000",
-    whatsapp: null,
+    whatsapp: "972544583408",
   },
   {
     tag: "gilat",
