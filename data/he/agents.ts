@@ -1,7 +1,7 @@
 import { draft } from "./site";
 
 export type Agent = {
-  /** Lowercase tag used in the ?a= link. */
+  /** Lowercase tag: the value of the form's agency choice, read by the server. */
   tag: string;
   /** Latin spelling, used in the owner-facing subject line. */
   name: string;

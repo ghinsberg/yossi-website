@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { AGENT_ORDER_KEY, AGENT_ORDER_SCRIPT, agentOrderClass, orderedAgents, readOrCreateOrder } from "./agentOrder";
+import { AGENT_ORDER_ATTR, AGENT_ORDER_KEY, AGENT_ORDER_SCRIPT, agentOrderClass, flagFromAttribute, orderedAgents, readOrCreateOrder } from "./agentOrder";
 import { agents } from "@/data/he/agents";
 
 function memoryStorage(init: Record<string, string> = {}, opts: { throwGet?: boolean; throwSet?: boolean; dropSet?: boolean } = {}) {
@@ -62,23 +62,43 @@ describe("readOrCreateOrder", () => {
     expect(readOrCreateOrder(s, () => 0.9)).toBe("1");
     expect(s.store[AGENT_ORDER_KEY]).toBe("1");
   });
-  it("falls back to the fixed order when storage is missing, throws, or does not keep the value", () => {
-    expect(readOrCreateOrder(undefined, () => 0.9)).toBe("0");
-    expect(readOrCreateOrder(memoryStorage({}, { throwGet: true }), () => 0.9)).toBe("0");
-    expect(readOrCreateOrder(memoryStorage({}, { throwSet: true }), () => 0.9)).toBe("0");
-    expect(readOrCreateOrder(memoryStorage({}, { dropSet: true }), () => 0.9)).toBe("0");
+  it("still draws at random when storage is missing, throws, or does not keep the value", () => {
+    const broken = [
+      () => undefined,
+      () => memoryStorage({}, { throwGet: true }),
+      () => memoryStorage({}, { throwSet: true }),
+      () => memoryStorage({}, { dropSet: true }),
+    ];
+    for (const make of broken) {
+      expect(readOrCreateOrder(make(), () => 0.1)).toBe("0");
+      expect(readOrCreateOrder(make(), () => 0.9)).toBe("1");
+    }
   });
 });
 
-describe("AGENT_ORDER_SCRIPT (inline, before first paint)", () => {
-  function run(storage: ReturnType<typeof memoryStorage>, random: number) {
+describe("flagFromAttribute (what useAgentOrder reads on the client)", () => {
+  it("'reversed' is '1'; anything else, the attribute missing included, is '0'", () => {
+    expect(flagFromAttribute("reversed")).toBe("1");
+    for (const v of ["natural", "", null, "1", "junk"]) expect(flagFromAttribute(v)).toBe("0");
+  });
+});
+
+describe("AGENT_ORDER_SCRIPT (inline, before first paint): the single source of truth", () => {
+  /** Runs the script against a fake window. `storage` may be a function that
+   *  throws, which simulates a browser where reading sessionStorage itself throws. */
+  function run(storage: ReturnType<typeof memoryStorage> | undefined | (() => never), random: number) {
     const attrs: Record<string, string> = {};
     const document = { documentElement: { setAttribute: (k: string, v: string) => (attrs[k] = v) } };
+    const win = {};
+    Object.defineProperty(win, "sessionStorage", { get: typeof storage === "function" ? storage : () => storage });
     const math = { random: () => random };
-    new Function("sessionStorage", "document", "Math", AGENT_ORDER_SCRIPT)(storage, document, math);
+    new Function("window", "document", "Math", AGENT_ORDER_SCRIPT)(win, document, math);
     return attrs;
   }
-  it("agrees with readOrCreateOrder for every stored value and draw", () => {
+  const denied = (): never => {
+    throw new Error("SecurityError");
+  };
+  it("agrees with readOrCreateOrder for every stored value and draw, and the hook reads back the same flag", () => {
     for (const init of [undefined, "0", "1", "junk"]) {
       for (const r of [0.1, 0.9]) {
         const a = memoryStorage(init === undefined ? {} : { [AGENT_ORDER_KEY]: init });
@@ -86,15 +106,35 @@ describe("AGENT_ORDER_SCRIPT (inline, before first paint)", () => {
         const attrs = run(a, r);
         const flag = readOrCreateOrder(b, () => r);
         expect(a.store[AGENT_ORDER_KEY]).toBe(b.store[AGENT_ORDER_KEY]);
-        expect(attrs["data-agent-order"] === "reversed").toBe(flag === "1");
+        expect(flagFromAttribute(attrs[AGENT_ORDER_ATTR])).toBe(flag);
       }
     }
   });
-  it("sets nothing and never throws when storage throws", () => {
-    expect(run(memoryStorage({}, { throwGet: true }), 0.9)).toEqual({});
-    expect(run(memoryStorage({}, { throwSet: true }), 0.9)).toEqual({});
+  it("always sets the attribute, so the hook never has to draw or read storage", () => {
+    expect(run(memoryStorage(), 0.1)[AGENT_ORDER_ATTR]).toBe("natural");
+    expect(run(memoryStorage(), 0.9)[AGENT_ORDER_ATTR]).toBe("reversed");
   });
-  it("touches only one attribute on <html>, and has no Hebrew", () => {
+  it("stores the draw when it can, and a later page of the same visit keeps it", () => {
+    const s = memoryStorage();
+    const first = run(s, 0.9)[AGENT_ORDER_ATTR];
+    expect(s.store[AGENT_ORDER_KEY]).toBe("1");
+    for (const r of [0, 0.3, 0.99]) expect(run(s, r)[AGENT_ORDER_ATTR]).toBe(first);
+  });
+  it("still varies, and never throws, when storage is unavailable", () => {
+    const cases: (() => ReturnType<typeof memoryStorage> | undefined | (() => never))[] = [
+      () => denied,
+      () => undefined,
+      () => memoryStorage({}, { throwGet: true }),
+      () => memoryStorage({}, { throwSet: true }),
+      () => memoryStorage({}, { dropSet: true }),
+    ];
+    for (const make of cases) {
+      expect(run(make(), 0.1)[AGENT_ORDER_ATTR]).toBe("natural");
+      expect(run(make(), 0.9)[AGENT_ORDER_ATTR]).toBe("reversed");
+    }
+  });
+  it("touches only one attribute on <html>, with the existing name, and has no Hebrew", () => {
+    expect(AGENT_ORDER_ATTR).toBe("data-agent-order");
     expect(AGENT_ORDER_SCRIPT).not.toMatch(/[֐-׿]/);
     expect(AGENT_ORDER_SCRIPT.match(/setAttribute/g)).toHaveLength(1);
   });

@@ -7,13 +7,22 @@ export const heBooking = {
   metaDescription: draft("הזמנת הרצאה של יוסי גינסברג, בעברית."),
   title: draft("הזמנת הרצאה"),
   // Changed 2026-11-28 (two agents, owner's instruction). Was "ספרו לנו על
-  // האירוע ונחזור אליכם.", which implied one party replies.
-  intro: draft("אפשר לפנות ישירות לסוכנות שאתם מעדיפים, או למלא את הטופס ולבחור בו למי לשלוח את הפנייה."),
+  // האירוע ונחזור אליכם.", which implied one party replies. Reworded the same
+  // day (review): it now carries the one sentence about the two agencies, so
+  // the section below does not repeat it.
+  // Owner, 2026-11-28: "Only through one of these two bureaus." His wording
+  // choice the same day: "דרך", without "רק".
+  intro: draft("את ההרצאות של יוסי בישראל מזמינים דרך אחת משתי סוכנויות המרצים שלמטה. אפשר לפנות ישירות לזו שאתם מעדיפים, או למלא את הטופס ולבחור למי מהן לשלוח את הפנייה."),
   // Added 2026-11-28. Above the two agent cards, which are shown side by side
   // and equally, in an order chosen at random for each visit.
   agents: {
-    title: draft("הזמנה דרך סוכנות"),
-    line: draft("ההרצאות של יוסי בישראל מוזמנות דרך אחת משתי סוכנויות. אפשר לפנות לזו שאתם מעדיפים."),
+    title: draft("סוכנויות המרצים"),
+    // Retired 2026-11-28 (review): directly under the heading it repeated the
+    // intro, which now says it. Renders nothing while "".
+    line: "",
+    // Added 2026-11-28 (review). Under the heading, above the cards: on a phone
+    // the form is nearly two screens down. Links to #tofes.
+    formLink: draft("למילוי טופס ההזמנה"),
   },
   agentCard: {
     // Retired 2026-11-28: the card no longer says who handles the enquiry.
@@ -38,7 +47,7 @@ export const heBooking = {
   quoteNote: draft("המחיר משתנה לפי סוג האירוע, המיקום והפורמט, וכל הצעת מחיר נבנית לאירוע עצמו."),
   // Inside <noscript>, above the form. Reworded 2026-11-28: both agents' details
   // are now in the page itself, so only the form needs JavaScript.
-  noscript: draft("כדי לשלוח את הטופס יש להפעיל JavaScript בדפדפן. אפשר גם לפנות ישירות לאחת הסוכנויות, בטלפון או באימייל שלמעלה."),
+  noscript: draft("כדי לשלוח את הטופס יש להפעיל JavaScript בדפדפן. אפשר גם לפנות ישירות לאחת הסוכנויות, בטלפון או באימייל שמופיעים למעלה."),
   form: {
     ariaLabel: draft("טופס הזמנת הרצאה"),
     requiredNote: draft("שדות המסומנים בכוכבית הם שדות חובה"),
@@ -76,7 +85,8 @@ export const heBooking = {
   email: {
     subjectLabel: draft("פנייה להרצאה"),
     title: draft("פנייה חדשה להזמנת הרצאה"),
-    // Changed 2026-11-28 (was "נציג"): the agent the visitor chose in the form.
+    // Changed 2026-11-28 (was the old word for agent; the glossary now says
+    // סוכנות): the agency the visitor chose in the form.
     agentLabel: draft("הסוכנות שנבחרה"),
     footer: draft("נשלח מטופס ההזמנה באתר העברי"),
     attributionTitle: draft("מאיפה הגיעו"),

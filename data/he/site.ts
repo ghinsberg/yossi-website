@@ -33,6 +33,9 @@ export const heSite = {
     { label: draft("שאלות ותשובות"), href: "/sheelot" },
   ] as { label: string; href: string }[],
   bookingHref: "/hazmana" as const,
+  // Added 2026-11-28 (review). The mobile bar goes straight to the form, which
+  // also works on the booking page itself (id "tofes" in HeBookingForm).
+  bookingFormHref: "/hazmana#tofes" as const,
   bookingLabel: draft("הזמנת הרצאה"),
   englishSiteLabel: draft("האתר הבינלאומי, באנגלית"),
   englishSiteUrl: "https://yossighinsberg.com" as const,

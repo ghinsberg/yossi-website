@@ -5,7 +5,7 @@ import { resolveAgent, type Agent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
 import { EMAIL_RE, HE_HONEYPOT_FIELD, HE_MIN_FILL_MS } from "@/lib/contact";
 import { agentOrderClass } from "@/lib/he/agentOrder";
-import { useAgentOrder, useAgentTag } from "@/components/he/useAgentOrder";
+import { useAgentOrder } from "@/components/he/useAgentOrder";
 import { captureAndGetUTM, clearUTM } from "@/lib/utm";
 
 type FieldName = keyof typeof heBooking.form.fields;
@@ -33,13 +33,6 @@ export const AGENT_FIELD = "agentTag";
 const inputStyles =
   "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-hidden focus:border-brand-gold-light focus:ring-2 focus:ring-brand-gold-light transition";
 const labelStyles = "block text-sm font-medium text-brand-text-secondary mb-2";
-
-/** The selected agent: the visitor's own pick once they have made one;
- *  before that, the agent of the link they arrived through, if any; else none.
- *  Only a known agent's tag is ever returned. */
-export function selectedAgentTag(picked: string | null, arrivedWith: string): string {
-  return resolveAgent(picked ?? arrivedWith)?.tag ?? "";
-}
 
 export function validateHeForm(v: Values, agentTag: string): Errors {
   const e = heBooking.form.errors;
@@ -90,9 +83,11 @@ export function FieldError({ id, children }: { id: string; children: string }) {
 
 /**
  * The required choice of agent: a fieldset of two radios, in the cards' order,
- * none selected unless the visitor arrived through an agent's link. The error
- * message is tied by aria-describedby to the group and to each radio (radios do
- * not support aria-invalid), so it is read when a radio takes focus.
+ * none selected until the visitor picks one. The
+ * fieldset is a required radiogroup, aria-invalid while it has an error (radios
+ * themselves do not support aria-invalid); each radio stays natively required.
+ * The error message is tied by aria-describedby to the group and to each
+ * radio, so it is read when a radio takes focus.
  */
 export function AgentChoice({
   list,
@@ -108,7 +103,14 @@ export function AgentChoice({
   const c = heBooking.form.agentChoice;
   const errId = "agent-choice-error";
   return (
-    <fieldset data-agent-choice aria-describedby={error ? errId : undefined} className="mb-8">
+    <fieldset
+      data-agent-choice
+      role="radiogroup"
+      aria-required="true"
+      aria-invalid={error ? true : undefined}
+      aria-describedby={error ? errId : undefined}
+      className="mb-8"
+    >
       <legend className="text-sm font-medium text-brand-text-secondary mb-2">
         {c.legend}
         <span aria-hidden="true" className="text-brand-gold ms-1">*</span>
@@ -176,11 +178,11 @@ export default function HeBookingForm() {
 
   // Both agents in this visit's order (the cards above use the same order).
   const list = useAgentOrder();
-  // The visitor's own pick; null until they choose. An agent link only
-  // preselects (arrivedWith is "" on the server, so nothing is checked there).
+  // The visitor's own pick; null until they choose. There is no default and
+  // nothing preselects it: the address (any query string) is never read
+  // (owner, 2026-11-28: the visitor chooses once on the site).
   const [picked, setPicked] = useState<string | null>(null);
-  const arrivedWith = useAgentTag();
-  const agentTag = selectedAgentTag(picked, arrivedWith);
+  const agentTag = resolveAgent(picked)?.tag ?? "";
 
   function onChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target;
@@ -275,7 +277,10 @@ export default function HeBookingForm() {
   };
 
   return (
-    <div>
+    // #tofes: the target of the link above the cards and of the mobile bar. The
+    // scroll margin clears the sticky draft banner (--he-banner-h) and the
+    // 70px sticky header, plus 1rem of air.
+    <div id="tofes" className="scroll-mt-[calc(var(--he-banner-h,0px)+70px+1rem)]">
       {/* How a quote works: what the fee depends on. No reply time. */}
       {heBooking.quoteNote ? (
         <p data-quote-note className="mb-8 text-lg leading-relaxed text-brand-text-secondary">{heBooking.quoteNote}</p>

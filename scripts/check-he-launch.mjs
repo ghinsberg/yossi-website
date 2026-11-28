@@ -113,7 +113,10 @@ export function findLaunchBlockers(files) {
         out.push({
           path,
           line: m ? lineOf(text, m.index) : 1,
-          reason: "AGENT_CONTACTS_CONFIRMED is not true: agent contact details not yet confirmed by each agent",
+          reason:
+            "AGENT_CONTACTS_CONFIRMED is not true: agent contact details not yet confirmed by each agent; " +
+            "the thanks copy (data/he/thanks.ts body) and the privacy copy (data/he/legal.ts privacy.form) " +
+            "assume the agencies receive enquiries, which they do not while this is false",
         });
       }
     }

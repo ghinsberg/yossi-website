@@ -3,7 +3,7 @@ import { heHome } from "@/data/he/home";
 
 /**
  * Canonical link for a Hebrew page. Callers pass the page's clean path, never
- * a query such as ?a=rafi, so tagged URLs all point at the untagged address. Emitted only
+ * a query string, so any URL with one points at the plain address. Emitted only
  * once the Hebrew canonical host is known, because next/metadata needs
  * metadataBase to resolve a path; without it Next would invent a host.
  */

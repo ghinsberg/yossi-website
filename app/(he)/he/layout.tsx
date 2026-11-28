@@ -6,7 +6,6 @@ import HeHeader from "@/components/he/HeHeader";
 import HeFooter from "@/components/he/HeFooter";
 import HeMobileCTA from "@/components/he/HeMobileCTA";
 import HeStructuredData from "@/components/he/HeStructuredData";
-import AgentTagCapture from "@/components/he/AgentTagCapture";
 import HeDraftBanner from "@/components/he/HeDraftBanner";
 import { heSite } from "@/data/he/site";
 import { AGENT_ORDER_SCRIPT } from "@/lib/he/agentOrder";
@@ -62,8 +61,6 @@ export default function HebrewRootLayout({ children }: Readonly<{ children: Reac
       <body className="bg-brand-bg text-brand-text font-body antialiased [--he-banner-h:2rem]">
         {/* Needs an absolute origin, so only once the Hebrew canonical host is set. */}
         {canonicalHost ? <HeStructuredData base={`https://${canonicalHost}`} /> : null}
-        {/* Every page keeps ?a=<agent>, so a client entering on any page is credited. */}
-        <AgentTagCapture />
         <HeDraftBanner />
         <HeHeader />
         <main id="main" tabIndex={-1} className="outline-none">

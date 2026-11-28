@@ -2,37 +2,21 @@
 
 import { useSyncExternalStore } from "react";
 import type { Agent } from "@/data/he/agents";
-import { captureAgentTag } from "@/lib/he/agentTag";
-import { orderedAgents, readOrCreateOrder } from "@/lib/he/agentOrder";
+import { AGENT_ORDER_ATTR, flagFromAttribute, orderedAgents } from "@/lib/he/agentOrder";
 
 const subscribeNever = () => () => {};
-const sessionStore = () => {
-  try {
-    return window.sessionStorage;
-  } catch {
-    return undefined;
-  }
-};
-const clientOrder = () => readOrCreateOrder(sessionStore());
+// The head script has already decided this visit's order and left it on <html>
+// (lib/he/agentOrder.ts). Read it; never draw again or read storage here.
+const clientOrder = () => flagFromAttribute(document.documentElement.getAttribute(AGENT_ORDER_ATTR));
 const serverOrder = () => "0";
 
 /**
  * Both agents, in this visit's order. On the server and during hydration the
  * fixed order of `agents` (so server and first client render match); right
- * after hydration the visit's order from sessionStorage, which reorders the
- * DOM so keyboard and screen-reader order match the order the inline head
- * script already showed with CSS (see lib/he/agentOrder.ts). Never drops or
- * duplicates an agent.
+ * after hydration the order the inline head script chose, which reorders the
+ * DOM so keyboard and screen-reader order match the order it already showed
+ * with CSS. Never drops or duplicates an agent.
  */
 export function useAgentOrder(): Agent[] {
   return orderedAgents(useSyncExternalStore(subscribeNever, clientOrder, serverOrder));
-}
-
-const clientTag = () => captureAgentTag();
-const serverTag = () => "";
-
-/** The agent tag the visitor arrived with ("" when none, and always "" on the
- *  server). Its only use is to preselect that agent in the booking form. */
-export function useAgentTag(): string {
-  return useSyncExternalStore(subscribeNever, clientTag, serverTag);
 }

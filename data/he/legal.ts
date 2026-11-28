@@ -8,8 +8,8 @@ import { draft } from "./site";
 // launch gate counts each one, and the layout's draft banner marks the page.
 //
 // Only facts the code demonstrably shows are stated (booking form fields, who
-// receives the enquiry, session storage of the agent tag and link
-// parameters, optional Plausible statistics, no advertising pixels). Facts the
+// receives the enquiry, session storage of the agencies' display order and
+// of link parameters, optional Plausible statistics, no advertising pixels). Facts the
 // code cannot know (named contact person, conformance level, audit date,
 // controller details, retention, processors) are NOT written: each is a
 // `missing` entry, rendered as a plain list under "details still to be
@@ -46,6 +46,9 @@ export const heLegal = {
       draft("בטופס ההזמנה אתם מוסרים שם, ארגון וטלפון. אפשר גם למסור אימייל, פרטי האירוע והודעה."),
       draft("המידע משמש כדי לענות לפנייה שלכם."),
       // Changed 2026-11-28: the visitor now chooses the agency in the form.
+      // DEPENDS ON AGENT_CONTACTS_CONFIRMED (data/he/agents.ts): while it is
+      // false, enquiries go to the owner alone (lib/contact.ts recipientsFor),
+      // so this line is true only at launch. The launch gate reports it.
       draft("הפנייה נשלחת באימייל ליוסי גינסברג ולסוכנות שבחרתם בטופס."),
       draft("האימייל נשלח באמצעות השירות Resend."),
       draft("יחד עם הפנייה נשלח גם מידע על הדרך שבה הגעתם לאתר, כמו פרמטרים בקישור והעמוד שממנו הגעתם."),
@@ -53,9 +56,10 @@ export const heLegal = {
     visitTitle: draft("הביקור באתר"),
     visit: [
       draft("האתר לא מפעיל פיקסלים פרסומיים."),
-      // Changed 2026-11-28: the tag now only preselects a choice in the form; the
-      // order of the two agencies is also kept for the visit.
-      draft("אם הקישור שהגעתם דרכו כולל תג של סוכנות, התג נשמר בדפדפן למשך הביקור בלבד (אחסון הפעלה). התג רק מסמן מראש את הסוכנות בטופס ההזמנה, ואפשר לבחור אחרת. גם סדר ההצגה של שתי הסוכנויות בעמוד ההזמנה, שנבחר באקראי, נשמר כך למשך הביקור בלבד."),
+      // Changed 2026-11-28 (owner: no link tags). Was about an agency tag from
+      // the link; the site no longer reads or stores one. Only the display order
+      // of the two agencies is kept for the visit (lib/he/agentOrder.ts).
+      draft("כדי להציג את שתי הסוכנויות בסדר הוגן, הסדר נקבע באקראי ונשמר בדפדפן למשך הביקור בלבד (אחסון הפעלה)."),
       draft("בעמודים עם סרטונים מוטמע נגן של YouTube. טעינה או הפעלה של סרטון מחברת את הדפדפן שלכם אל YouTube (Google)."),
     ] as string[],
     statsLine: draft("ייתכן שנעשה שימוש בסטטיסטיקת ביקורים ידידותית לפרטיות, בלי עוגיות."),

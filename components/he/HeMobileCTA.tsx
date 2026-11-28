@@ -3,6 +3,8 @@ import { heSite } from "@/data/he/site";
 
 // Fixed bar under lg: one control, the booking link. With two agents there is
 // no single number to call; the booking page shows both agents and the form.
+// It goes straight to the form (#tofes), so on the booking page itself it
+// scrolls there instead of doing nothing.
 export default function HeMobileCTA() {
   return (
     <div
@@ -12,7 +14,7 @@ export default function HeMobileCTA() {
     >
       <div className="py-2 px-4 flex items-center">
         <Link
-          href={heSite.bookingHref}
+          href={heSite.bookingFormHref}
           className="flex-1 text-center text-black font-semibold py-3 min-h-[48px] flex items-center justify-center focus-visible:outline-black focus-visible:-outline-offset-4"
         >
           {heSite.bookingLabel}

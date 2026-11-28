@@ -49,7 +49,7 @@ Added 2026-11-24. His documents (read-only, in his Drive; plain-text copies in `
 | FAQ | שאלות ותשובות | |
 | accessibility statement | הצהרת נגישות | |
 | privacy policy | מדיניות פרטיות | |
-| the agents | הנציגים | Names confirmed with each agent before use |
+| the agents | סוכנויות המרצים (סוכנות מרצים) | Rafi Agiv = רפי עגיב (ayin), Gilat Aviv = גילת אביב |
 | The Map Has Run Out (flagship keynote, formerly From Survival to Legacy) | המפה נגמרה | PROPOSAL |
 | The Laws of the Jungle (keynote) | חוקי הג'ונגל | PROPOSAL; also his second book's Hebrew title |
 | Real Survival vs Imaginary Survival (keynote) | הישרדות אמיתית, הישרדות מדומיינת | PROPOSAL |

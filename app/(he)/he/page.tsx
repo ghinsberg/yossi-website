@@ -14,7 +14,7 @@ import { hebrewAlternates, hebrewOpenGraph } from "@/lib/he/canonical";
 import { homeAlternates } from "@/lib/seo";
 import { readSiteEnv } from "@/lib/site";
 
-// Agent-tagged URLs (?a=gilat) declare the untagged address as canonical.
+// URLs with a query string declare the plain address as canonical.
 const languages = homeAlternates(readSiteEnv());
 export const metadata: Metadata = {
   description: heHome.metaDescription,

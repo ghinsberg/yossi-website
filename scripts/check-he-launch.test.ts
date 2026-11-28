@@ -113,6 +113,10 @@ describe("agent contacts gate", () => {
     expect(r).toHaveLength(1);
     expect(r[0]).toMatchObject({ path: "data/he/agents.ts", line: 1 });
     expect(r[0].reason).toMatch(/AGENT_CONTACTS_CONFIRMED/);
+    // The thanks and privacy copy assume the agencies receive enquiries.
+    expect(r[0].reason).toMatch(/thanks/);
+    expect(r[0].reason).toMatch(/privacy/);
+    expect(r[0].reason).toMatch(/agencies receive enquiries/);
   });
   it("passes once it is true", () => {
     expect(run([agentsFile("true")])).toEqual([]);

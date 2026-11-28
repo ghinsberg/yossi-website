@@ -5,8 +5,8 @@ import HeBookingForm from "@/components/he/HeBookingForm";
 import { heBooking as p } from "@/data/he/booking";
 import { hebrewAlternates, hebrewOpenGraph } from "@/lib/he/canonical";
 
-// Agent-tagged URLs (?a=rafi) all declare the untagged address as canonical.
-// A tag only preselects that agent in the form; both agents always show.
+// Any query string is ignored and the canonical has none. Both agents always
+// show, and the visitor chooses one in the form (no default).
 export const metadata: Metadata = {
   title: p.metaTitle,
   description: p.metaDescription,

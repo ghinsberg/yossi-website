@@ -3,9 +3,10 @@ import { heBooking } from "@/data/he/booking";
 import { WhatsAppIcon } from "@/components/he/ContactIcons";
 import { telHref, whatsappHref } from "@/lib/he/contactLinks";
 
-// One agent's card. Both agents' cards have the same rows in the same order,
-// so they are the same size: the agency line and the WhatsApp row are always
-// there and keep their height when the agent has neither (no number is ever
+// One agent's card. Both agents now have every row (name, agency line, phone,
+// email, WhatsApp), in the same order and with the same classes, so the two
+// cards are the same size. The min-heights keep that true if a detail is ever
+// withdrawn: the row then renders empty at the same height (no number is ever
 // invented, and no disabled button is shown). Numbers and the address are
 // isolated in <bdi dir="ltr">. Neither card is styled as primary.
 export default function HeAgentCard({ agent, className = "" }: { agent: Agent; className?: string }) {

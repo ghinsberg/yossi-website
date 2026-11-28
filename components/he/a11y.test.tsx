@@ -59,9 +59,8 @@ describe("layout", () => {
     expect(layoutSrc).toContain('dir="rtl"');
     expect(layoutSrc).toMatch(/<main id="main" tabIndex=\{-1\}/);
   });
-  it("layout captures the agent tag on every page, once", () => {
-    expect(layoutSrc.match(/<AgentTagCapture \/>/g)).toHaveLength(1);
-    expect(readFileSync("app/(he)/he/page.tsx", "utf8")).not.toContain("AgentTagCapture");
+  it("layout no longer captures an agent tag from the link (removed 2026-11-28)", () => {
+    expect(layoutSrc).not.toContain("AgentTagCapture");
   });
   it("layout loads Heebo once and binds it to both font variables", () => {
     expect(layoutSrc.match(/import "@\/app\/fonts-he\.css";/g)).toHaveLength(1);
@@ -118,7 +117,8 @@ describe("mobile bar: one control", () => {
   const html = renderToStaticMarkup(<HeMobileCTA />);
   it("holds exactly one control, the booking link, and no call or WhatsApp button", () => {
     expect(html.match(/<(a|button)\b/g)).toHaveLength(1);
-    expect(html).toMatch(/<a [^>]*href="\/hazmana"/);
+    // Straight to the form, also on the booking page itself (where /hazmana alone would do nothing).
+    expect(html).toMatch(/<a [^>]*href="\/hazmana#tofes"/);
     expect(html).toContain(heSite.bookingLabel);
     expect(html).not.toContain("tel:");
     expect(html).not.toContain("wa.me");
