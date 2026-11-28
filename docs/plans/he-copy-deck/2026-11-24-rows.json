@@ -120,7 +120,7 @@
    "id": "H08",
    "file": "home",
    "path": "heHome.proof.title",
-   "text": "בין הארגונים שבהם הרצה",
+   "text": "בין הארגונים שיוסי הרצה בהם ברחבי העולם",
    "stamped": true
   },
   {
@@ -1184,7 +1184,7 @@
    "id": "Q16",
    "file": "faq",
    "path": "heFaq[7].a",
-   "text": "ממלאים את טופס ההזמנה באתר. הפנייה מגיעה לנציגים של יוסי בישראל, ונחזור אליכם.",
+   "text": "את ההרצאות של יוסי בישראל מזמינים דרך אחת משתי סוכנויות מרצים: אפשר לפנות ישירות לזו שאתם מעדיפים, בטלפון, באימייל או בוואטסאפ, או למלא את טופס ההזמנה באתר ולבחור בו את הסוכנות. הפרטים של שתיהן נמצאים בעמוד ההזמנה.",
    "stamped": false
   },
   {
@@ -1254,14 +1254,14 @@
    "id": "B04",
    "file": "booking",
    "path": "heBooking.intro",
-   "text": "ספרו לנו על האירוע ונחזור אליכם.",
+   "text": "את ההרצאות של יוסי בישראל מזמינים דרך אחת משתי סוכנויות המרצים שלמטה. אפשר לפנות ישירות לזו שאתם מעדיפים, או למלא את הטופס ולבחור למי מהן לשלוח את הפנייה.",
    "stamped": false
   },
   {
    "id": "B05",
    "file": "booking",
    "path": "heBooking.agentCard.title",
-   "text": "הפנייה תטופל על ידי",
+   "text": "",
    "stamped": false
   },
   {
@@ -1415,7 +1415,7 @@
    "id": "B27",
    "file": "booking",
    "path": "heBooking.form.fields.message.placeholder",
-   "text": "מה האירוע, ומה חשוב לכם שיקרה בו",
+   "text": "מה האירוע, באולם או מרחוק, ומה חשוב לכם שיקרה בו",
    "stamped": false
   },
   {
@@ -1457,7 +1457,7 @@
    "id": "B33",
    "file": "booking",
    "path": "heBooking.email.agentLabel",
-   "text": "נציג",
+   "text": "הסוכנות שנבחרה",
    "stamped": false
   },
   {
@@ -1604,7 +1604,7 @@
    "id": "T04",
    "file": "thanks",
    "path": "heThanks.body",
-   "text": "הפנייה שלכם התקבלה. נחזור אליכם.",
+   "text": "הפנייה שלכם התקבלה. הסוכנות שבחרתם תחזור אליכם.",
    "stamped": false
   },
   {
@@ -1940,7 +1940,7 @@
    "id": "L22",
    "file": "legal",
    "path": "heLegal.privacy.form[2]",
-   "text": "הפנייה נשלחת באימייל ליוסי גינסברג, ולנציג של יוסי בישראל שמטפל בפנייה.",
+   "text": "הפנייה נשלחת באימייל ליוסי גינסברג ולסוכנות שבחרתם בטופס.",
    "stamped": false
   },
   {
@@ -1975,7 +1975,7 @@
    "id": "L27",
    "file": "legal",
    "path": "heLegal.privacy.visit[1]",
-   "text": "אם הקישור שהגעתם דרכו כולל תג של נציג, התג נשמר בדפדפן למשך הביקור בלבד (אחסון הפעלה), כדי שהפנייה תגיע לנציג הנכון.",
+   "text": "כדי להציג את שתי הסוכנויות בסדר הוגן, הסדר נקבע באקראי ונשמר בדפדפן למשך הביקור בלבד (אחסון הפעלה).",
    "stamped": false
   },
   {
@@ -2241,6 +2241,182 @@
    "file": "site",
    "path": "heSite.meta.ogDraftPrefix",
    "text": "טיוטה: ",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "H27",
+   "file": "home",
+   "path": "heHome.reel.duration",
+   "text": "אורך: דקה ורבע.",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "K25",
+   "file": "keynotes",
+   "path": "heKeynotesPage.facts.lengthLabel",
+   "text": "אורך",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "K26",
+   "file": "keynotes",
+   "path": "heKeynotesPage.facts.length",
+   "text": "60 דקות, ואפשר להוסיף שיחה מונחית של 20 עד 30 דקות",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "K27",
+   "file": "keynotes",
+   "path": "heKeynotesPage.facts.languagesLabel",
+   "text": "שפה",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "K28",
+   "file": "keynotes",
+   "path": "heKeynotesPage.facts.languages",
+   "text": "עברית או אנגלית",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "K29",
+   "file": "keynotes",
+   "path": "heKeynotesPage.facts.formatsLabel",
+   "text": "פורמט",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "K30",
+   "file": "keynotes",
+   "path": "heKeynotesPage.facts.formats",
+   "text": "באולם, מרחוק או בשילוב של השניים",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "K31",
+   "file": "keynotes",
+   "path": "heKeynotesPage.eventsLabel",
+   "text": "סוגי אירועים",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "K32",
+   "file": "keynotes",
+   "path": "heKeynotesPage.events",
+   "text": "כנסים, הרצאות מליאה ואירועי מנהלים",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "Q23",
+   "file": "faq",
+   "path": "heFaq[8].q",
+   "text": "איך נקבע המחיר?",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "Q24",
+   "file": "faq",
+   "path": "heFaq[8].a",
+   "text": "המחיר משתנה לפי סוג האירוע, המיקום והפורמט: באולם, מרחוק או בשילוב של השניים. כל הצעת מחיר נבנית לאירוע עצמו. כדי לקבל הצעת מחיר, כתבו לנו בטופס ההזמנה מה סוג האירוע, מה התאריך, כמה משתתפים צפויים, איפה הוא מתקיים ובאיזה פורמט.",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B54",
+   "file": "booking",
+   "path": "heBooking.agents.title",
+   "text": "סוכנויות המרצים",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B55",
+   "file": "booking",
+   "path": "heBooking.agents.formLink",
+   "text": "למילוי טופס ההזמנה",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B56",
+   "file": "booking",
+   "path": "heBooking.agentCard.whatsappLabel",
+   "text": "שליחת הודעה בוואטסאפ",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B57",
+   "file": "booking",
+   "path": "heBooking.agentCard.newWindow",
+   "text": "נפתח בחלון חדש",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B58",
+   "file": "booking",
+   "path": "heBooking.agentContact.whatsappText",
+   "text": "שלום, אשמח לבדוק זמינות להרצאה של יוסי גינסברג.",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B59",
+   "file": "booking",
+   "path": "heBooking.quoteNote",
+   "text": "המחיר משתנה לפי סוג האירוע, המיקום והפורמט, וכל הצעת מחיר נבנית לאירוע עצמו.",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B60",
+   "file": "booking",
+   "path": "heBooking.noscript",
+   "text": "כדי לשלוח את הטופס יש להפעיל JavaScript בדפדפן. אפשר גם לפנות ישירות לאחת הסוכנויות, בטלפון או באימייל שמופיעים למעלה.",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B61",
+   "file": "booking",
+   "path": "heBooking.form.agentChoice.legend",
+   "text": "למי לשלוח את הפנייה?",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "B62",
+   "file": "booking",
+   "path": "heBooking.form.agentChoice.error",
+   "text": "בחרו למי לשלוח את הפנייה",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "A03",
+   "file": "agents",
+   "path": "agents[0].agency",
+   "text": "סוכנות מרצים",
+   "stamped": true,
+   "added": "2026-11-24"
+  },
+  {
+   "id": "A04",
+   "file": "agents",
+   "path": "agents[1].agency",
+   "text": "סוכנות מרצים",
    "stamped": true,
    "added": "2026-11-24"
   }
