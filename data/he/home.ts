@@ -5,9 +5,10 @@ import { draft } from "./site";
 // the claims Yossi must confirm are listed there under "Claims for Yossi to
 // confirm" (until 2026-11-24 they carried a visible stamp, ph()).
 
-/** Client names shown in the proof strip. Each must exist in data/clients.ts
- *  (checked by data/he/content-lists.test.ts), and each is a company the
- *  English FAQ names as one he has spoken for. Latin brand names, not copy. */
+/** Client logos shown in the proof strip: every organisation in the English
+ *  site's client list (data/clients.ts), in its order. Yossi, 2026-11-28: show
+ *  all the international organisations; most are known and present in Israel.
+ *  Latin brand names, not copy. */
 export const heProofClientNames = [
   "Google",
   "Apple",
@@ -16,7 +17,20 @@ export const heProofClientNames = [
   "BMW",
   "American Express",
   "Citibank",
+  "BP",
   "General Motors",
+  "MDRT",
+  "All Blacks",
+  "Singularity University",
+] as const;
+
+/** Client logos that exist in public/images/clients but are not in the English
+ *  list. Each file was viewed and shows the named organisation. Added on the
+ *  same instruction; Yossi to confirm each is a client he wants shown. */
+export const heExtraClients = [
+  { name: "Jeunesse", slug: "jeunesse", ext: "png" },
+  { name: "Fuji Xerox", slug: "fuji-xerox", ext: "png" },
+  { name: "Sigma", slug: "sigma", ext: "png" },
 ] as const;
 
 export const heHome = {
@@ -40,7 +54,8 @@ export const heHome = {
     title: draft("בין הארגונים שבהם הרצה"),
     // Israeli organisations, from a document in his files (census 2026-11-23).
     // Not yet confirmed by Yossi; each name is a row on the story page's list.
-    israelLine: draft("ובישראל: ועידת התיירות של כלכליסט, המועצה המקומית כפר כמא, מלון פסטורל כפר בלום."),
+    // Removed 2026-11-28 with the Israeli list (Yossi's instruction).
+    israelLine: "",
   },
   // The talk at Calcalist's tourism conference, 2018 (public YouTube video on
   // Calcalist's channel; also in data/he/videos.ts). Spoken language not confirmed.

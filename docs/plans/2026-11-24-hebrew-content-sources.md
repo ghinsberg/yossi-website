@@ -416,3 +416,11 @@ home `hero.footagePlaceholder`; keynotes `heKeynotesPage.empty`; videos `heVideo
 | Hebrew print interview (COVID period) | outlet and interviewer not named; text reversed |
 | All footage in census §1 | none played; only the Calcalist clip (public, titled) is used, from the controller's message |
 | Hebrew endorsements | census found none |
+
+## Israeli list removed; full client logo set, 2026-11-28 (Yossi's instruction)
+
+Yossi: "the list is very weak - omit it all together and upload all the logos of all the international organizations as most of them are known and present in Israel."
+- The "על במות בישראל" list on the story page, its heading, and the "ובישראל: ..." line on the home page are blank and render nothing. Claims about Kfar Kama, Nataraj, Pastoral Hotel, the Calcalist conference (as a list row) and INSIDERS no longer appear as list items. The Calcalist video stays on the home and videos pages.
+- The home proof strip now shows all twelve organisations in the English client list (`data/clients.ts`): Google, Apple, Microsoft, Coca-Cola, BMW, American Express, Citibank, BP, General Motors, MDRT, All Blacks, Singularity University. BP, MDRT, All Blacks and Singularity University were previously left out because the English FAQ sentence did not name them; they are on the English site's own logo wall.
+- Three more logos whose files are in `public/images/clients` but which the English list does not include: Jeunesse, Fuji Xerox, Sigma. Each file was viewed. Evidence on hand: Jeunesse appears on the stage in his own photos (Expo One); Fuji Xerox appears on his own client slide (`stage/logo-wall-stage.jpg`); Sigma has a logo file only. **For Yossi to confirm:** that each of the three is a client he wants shown.
+- His client slide (`stage/logo-wall-stage.jpg`) shows further logos for which the site has no logo file: Philips, P&G, IBM, Telstra, Hilton, Olympus, HP, Nokia, RE/MAX, AXA, Bayer, Bristol-Myers Squibb, AMP, Nikken, YPO. Not added; listed for Yossi.

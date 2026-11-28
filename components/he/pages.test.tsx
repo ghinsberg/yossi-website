@@ -120,25 +120,15 @@ describe("story and thanks", () => {
     expect(html).not.toContain("data-placeholder");
     expect(count(html, "רדקליף")).toBe(1);
   });
-  it("story lists the remaining Israeli organisations above the community-talk offer, and no blanked row", () => {
+  it("story shows no Israeli list and no empty heading where it was (removed 2026-11-28)", () => {
     const html = renderToStaticMarkup(<HasipurPage />);
-    const plain = html.replace(/<\/?bdi>/g, "");
-    // Ten rows kept in the data (keys and order fixed); five are blanked (held back).
     expect(heStory.stage.israel).toHaveLength(10);
-    const shown = heStory.stage.israel.filter(Boolean);
-    expect(shown).toHaveLength(5);
-    for (const line of shown) expect(plain).toContain(line.replace(/"/g, "&quot;"));
-    const list = html.match(/<ul[^>]*>([\s\S]*?)<\/ul>/)![1];
-    expect(list.match(/<li>/g)).toHaveLength(shown.length);
+    expect(heStory.stage.israel.filter(Boolean)).toHaveLength(0);
     expect(html).not.toMatch(/<li>\s*<\/li>|<p[^>]*><\/p>|<h[23][^>]*><\/h[23]>/);
-    // The list sits above the offer, under its own heading.
-    expect(html.indexOf(heStory.stage.israelTitle)).toBeLessThan(html.indexOf(heStory.stage.giveTitle));
-    expect(html.indexOf(shown[shown.length - 1])).toBeLessThan(html.indexOf(heStory.stage.giveTitle));
-    expect(heStory.stage.israelTitle).toBe("על במות בישראל");
+    for (const gone of ["כפר כמא", "Nataraj", "פסטורל", "INSIDERS"]) expect(html).not.toContain(gone);
+    expect(html).toContain(heStory.stage.giveTitle);
     // The Shalva line is blanked and renders nothing.
     expect(heStory.stage.shalva).toBe("");
-    expect(plain).toContain("<bdi>INSIDERS</bdi>".replace(/<\/?bdi>/g, ""));
-    expect(html).toContain("<bdi>INSIDERS</bdi>");
   });
   it("story isolates Latin names in bdi", () => {
     const html = renderToStaticMarkup(<HasipurPage />);

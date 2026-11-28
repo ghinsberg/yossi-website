@@ -5,7 +5,7 @@ import LogoWall from "@/components/ui/LogoWall";
 import HeText from "@/components/he/HeText";
 import HeVideoEmbed from "@/components/he/HeVideoEmbed";
 import { EndorsementFigure } from "@/components/he/EndorsementList";
-import { heHome, heProofClientNames } from "@/data/he/home";
+import { heHome, heProofClientNames, heExtraClients } from "@/data/he/home";
 import { heKeynotes } from "@/data/he/keynotes";
 import { heFeaturedEndorsement, heEndorsementsPage } from "@/data/he/endorsements";
 import { heSite } from "@/data/he/site";
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 // The English client list, in the order the Hebrew data names them.
-const proofClients = heProofClientNames.map((name) => clients.find((c) => c.name === name)!);
+const proofClients = [...heProofClientNames.map((name) => clients.find((c) => c.name === name)!), ...heExtraClients];
 
 export default function HeHome() {
   const h = heHome;

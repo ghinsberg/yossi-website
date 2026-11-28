@@ -1,11 +1,11 @@
 /// <reference types="vite/client" />
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { heKeynotes } from "./keynotes";
 import { heEndorsements, heFeaturedEndorsement } from "./endorsements";
 import { heAsSeenIn, heIsraelMedia, heMedia } from "./media";
 import { heFaq } from "./faq";
-import { heHome, heProofClientNames } from "./home";
+import { heHome, heProofClientNames, heExtraClients } from "./home";
 import { heStory } from "./story";
 import { HE_ONLY_VIDEO_IDS, heVideos, orderVideos, type HeVideo } from "./videos";
 import { PLACEHOLDER_MARK } from "./site";
@@ -107,11 +107,15 @@ describe("videos", () => {
 });
 
 describe("home proof strip", () => {
-  it("every client name is one the English FAQ says he has spoken for", () => {
-    const faq = readFileSync("app/(en)/faq/page.tsx", "utf8");
-    const line = faq.split("\n").find((l) => l.includes("Google, Apple, Microsoft"))!;
-    expect(line).toContain("Million Dollar Round Table");
-    for (const n of heProofClientNames) expect(line.includes(n), n).toBe(true);
+  it("shows every client in the English client list, in its order", () => {
+    expect([...heProofClientNames]).toEqual(clients.map((c) => c.name));
+  });
+  it("every extra logo has a file on disk and is not already in the English list", () => {
+    const names = new Set(clients.map((c) => c.name));
+    for (const c of heExtraClients) {
+      expect(names.has(c.name), c.name).toBe(false);
+      expect(existsSync(`public/images/clients/${c.slug}.${c.ext}`), c.slug).toBe(true);
+    }
   });
   it("every client name exists in the English client list", () => {
     expect(heProofClientNames.length).toBeGreaterThan(0);
@@ -125,30 +129,11 @@ describe("home proof strip", () => {
 });
 
 describe("Israeli organisations", () => {
-  const shown = heStory.stage.israel.filter(Boolean);
-  it("the five that remain, in the data order, and the held-back rows blank", () => {
-    expect(heStory.stage.israel.map((l) => l === "")).toEqual([false, false, true, true, false, true, false, true, true, false]);
-    expect(shown).toEqual([
-      "המועצה המקומית כפר כמא, ערב מלגות, 2025",
-      "Nataraj, הרצאה, 2022",
-      "מלון פסטורל כפר בלום, הרצאה, 2019",
-      "ועידת התיירות של כלכליסט, הרצאה, 2018",
-      "INSIDERS, מפגש קהילה",
-    ]);
-  });
-  it("every row has one shape: name, kind of event, year (or name and kind when the year is unknown)", () => {
-    for (const l of shown) {
-      const parts = l.split(", ");
-      expect([2, 3], l).toContain(parts.length);
-      if (parts.length === 3) expect(parts[2], l).toMatch(/^\d{4}$/);
-      else expect(parts[1], l).not.toMatch(/\d/);
-    }
-  });
-  it("the home line names only rows on the story list", () => {
-    expect(heHome.proof.israelLine).toBe("ובישראל: ועידת התיירות של כלכליסט, המועצה המקומית כפר כמא, מלון פסטורל כפר בלום.");
-    for (const name of ["ועידת התיירות של כלכליסט", "המועצה המקומית כפר כמא", "מלון פסטורל כפר בלום"]) {
-      expect(shown.some((l) => l.startsWith(name)), name).toBe(true);
-    }
+  it("the list is removed from the site: every row, its heading and the home line are blank (Yossi, 2026-11-28)", () => {
+    expect(heStory.stage.israel).toHaveLength(10);
+    expect(heStory.stage.israel.every((l) => l === "")).toBe(true);
+    expect(heStory.stage.israelTitle).toBe("");
+    expect(heHome.proof.israelLine).toBe("");
   });
 });
 

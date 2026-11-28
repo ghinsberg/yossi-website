@@ -45,7 +45,9 @@ export const heStory = {
     // Israeli organisations he has spoken for, as a document in his files states
     // them (census 2026-11-23, opened or OCR-read). Not yet confirmed by Yossi.
     // The page shows this list above the community-talk offer.
-    israelTitle: draft("על במות בישראל"),
+    // Removed from the page 2026-11-28 on Yossi's instruction: "the list is very
+    // weak - omit it all together". Keys stay for the copy deck; all values blank.
+    israelTitle: "",
     // Rows marked [email] come from his email, event confirmed by later
     // correspondence; the Calcalist row from the public YouTube title of the talk.
     // One shape per row: name, kind of event, year (name and kind when the year
@@ -53,16 +55,16 @@ export const heStory = {
     // ruling 2026-11-24; reasons in the source map); the page renders nothing for
     // them. Never delete or reorder a row: the copy deck maps rows by index.
     israel: [
-      draft("המועצה המקומית כפר כמא, ערב מלגות, 2025"),
-      draft("Nataraj, הרצאה, 2022"),
+      "",
+      "",
       "", // [2] held back
       "", // [3] held back
-      draft("מלון פסטורל כפר בלום, הרצאה, 2019"), // [email]
+      "", // [email]
       "", // [5] held back
-      draft("ועידת התיירות של כלכליסט, הרצאה, 2018"),
+      "",
       "", // [7] held back
       "", // [8] held back
-      draft("INSIDERS, מפגש קהילה"),
+      "",
     ] as string[],
     // Held back until Yossi confirms (review ruling 2026-11-24); renders nothing.
     shalva: "",
