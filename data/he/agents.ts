@@ -48,15 +48,16 @@ export const agents: Agent[] = [
   },
 ];
 
-export const DEFAULT_AGENT_TAG = "rafi";
+// There is no default agent (removed 2026-11-28, owner's instruction): both
+// agents are shown equally and the visitor chooses one in the booking form.
 
 /** Normalises a tag (trim, lowercase). Returns "" for anything that is not a string. */
 export function normaliseTag(tag: unknown): string {
   return typeof tag === "string" ? tag.trim().toLowerCase() : "";
 }
 
-/** The agent for a tag. Anything unknown, malformed or missing gets the default agent. */
-export function resolveAgent(tag: unknown): Agent {
+/** The agent for a tag, after normalising; null for anything unknown, malformed or missing. */
+export function resolveAgent(tag: unknown): Agent | null {
   const t = normaliseTag(tag);
-  return agents.find((a) => a.tag === t) ?? agents.find((a) => a.tag === DEFAULT_AGENT_TAG)!;
+  return agents.find((a) => a.tag === t) ?? null;
 }

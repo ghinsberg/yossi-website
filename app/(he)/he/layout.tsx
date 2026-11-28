@@ -9,6 +9,7 @@ import HeStructuredData from "@/components/he/HeStructuredData";
 import AgentTagCapture from "@/components/he/AgentTagCapture";
 import HeDraftBanner from "@/components/he/HeDraftBanner";
 import { heSite } from "@/data/he/site";
+import { AGENT_ORDER_SCRIPT } from "@/lib/he/agentOrder";
 import { HE_SHARE_DESCRIPTION, HE_SHARE_IMAGE, hebrewOpenGraphBase, shareTitle } from "@/lib/he/canonical";
 
 // Heebo for both roles for now; alternatives (Assistant, Rubik) are judged in preview.
@@ -46,8 +47,13 @@ const FONT_PRELOAD = { as: "font", type: "font/woff2", crossOrigin: "anonymous" 
 export default function HebrewRootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   for (const f of FONT_PRELOADS) preload(`/fonts/${f}.woff2`, FONT_PRELOAD);
   return (
-    <html lang="he" dir="rtl" className="h-full">
+    // suppressHydrationWarning: the inline script below may set
+    // data-agent-order on <html> before React hydrates.
+    <html lang="he" dir="rtl" className="h-full" suppressHydrationWarning>
       <head>
+        {/* Render-blocking and tiny: decides this visit's agent order before the
+            first paint, so the booking page never shows a swap (lib/he/agentOrder.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: AGENT_ORDER_SCRIPT }} />
         {plausibleDomain ? (
           <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" />
         ) : null}

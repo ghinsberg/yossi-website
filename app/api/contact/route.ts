@@ -23,14 +23,17 @@ export async function POST(request: NextRequest) {
 
     // Validation, recipients, subject and the email bodies are pure functions
     // in lib/contact.ts (unit tested). Recipients never come from the request:
-    // the Hebrew agent is resolved server side from a tag that must match a
-    // known agent.
+    // the Hebrew agent is the visitor's choice, which validateEnquiry has
+    // already checked is a known agent's tag (a missing or unknown one is a 400).
     const result = validateEnquiry(body);
     if (!result.ok) {
       return NextResponse.json({ error: result.error }, { status: result.status });
     }
     const { site, data } = result;
     const agent = site === "he" ? resolveAgent(data.agentTag) : null;
+    if (site === "he" && !agent) {
+      return NextResponse.json({ error: "Invalid agent" }, { status: 400 });
+    }
 
     // Created per request, not at module load: a build without RESEND_API_KEY
     // (every Vercel preview) must still be able to import this route. Without a

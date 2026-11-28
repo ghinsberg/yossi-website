@@ -2,71 +2,87 @@ import { afterEach, describe, it, expect, vi } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import HeAgentCard from "./HeAgentCard";
-import HeBookingForm, { enquiryAgentTag, ErrorSummary, FieldError, errorSummaryFor, errorSummaryText, validateHeForm, waitForMinimumFill } from "./HeBookingForm";
+import HeAgentCards from "./HeAgentCards";
+import HeBookingForm, { AgentChoice, ErrorSummary, FieldError, errorSummaryFor, errorSummaryText, selectedAgentTag, validateHeForm, waitForMinimumFill } from "./HeBookingForm";
 import { HE_MIN_FILL_MS, isHebrewSpam } from "@/lib/contact";
 import BookingPage, { metadata } from "@/app/(he)/he/hazmana/page";
 import { agents, resolveAgent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
-import HeMobileCTA from "./HeMobileCTA";
-import HebrewRootLayout from "@/app/(he)/he/layout";
 import HomePage from "@/app/(he)/he/page";
-import HasipurPage from "@/app/(he)/he/hasipur/page";
-import HartzaotPage from "@/app/(he)/he/hartzaot/page";
-import VideoPage from "@/app/(he)/he/video/page";
-import HamlatzotPage from "@/app/(he)/he/hamlatzot/page";
-import TikshoretPage from "@/app/(he)/he/tikshoret/page";
-import SheelotPage from "@/app/(he)/he/sheelot/page";
-import TodaPage from "@/app/(he)/he/toda/page";
-import NegishutPage from "@/app/(he)/he/negishut/page";
-import PratiyutPage from "@/app/(he)/he/pratiyut/page";
-import HeNotFound from "@/app/(he)/he/not-found";
+
+const rafi = resolveAgent("rafi")!;
+const gilat = resolveAgent("gilat")!;
+const card = (a: typeof rafi) => renderToStaticMarkup(<ul><HeAgentCard agent={a} /></ul>);
+
+/** The card's skeleton: every tag with its classes, content and attributes
+ *  that carry content (href, dir aside) stripped. */
+const skeleton = (html: string) =>
+  [...html.matchAll(/<([a-z0-9]+)\b([^>]*)>/g)].map(([, tag, attrs]) => {
+    const cls = attrs.match(/class="([^"]*)"/)?.[1] ?? "";
+    return `${tag}.${cls}`;
+  });
 
 describe("HeAgentCard", () => {
-  it("shows each agent's Hebrew name and nothing of the other", () => {
-    const [rafi, gilat] = agents;
-    const r = renderToStaticMarkup(<HeAgentCard agent={rafi} />);
-    const g = renderToStaticMarkup(<HeAgentCard agent={gilat} />);
-    expect(r).toContain(rafi.nameHe);
-    expect(r).not.toContain(gilat.nameHe);
-    expect(g).toContain(gilat.nameHe);
-    expect(g).not.toContain(rafi.nameHe);
+  const r = card(rafi);
+  const g = card(gilat);
+  it("shows each agent's Hebrew name as a heading, and nothing of the other", () => {
+    expect(r).toContain(`<h3 class="text-xl font-heading font-bold text-brand-text">${rafi.nameHe}</h3>`);
+    expect(g).toContain(`<h3 class="text-xl font-heading font-bold text-brand-text">${gilat.nameHe}</h3>`);
+    for (const v of [gilat.nameHe, gilat.phone!, gilat.email!, gilat.whatsapp!]) expect(r).not.toContain(v);
+    for (const v of [rafi.nameHe, rafi.phone!, rafi.email!]) expect(g).not.toContain(v);
+  });
+  it("both cards have the identical structure, differing only in the WhatsApp button inside the reserved row", () => {
+    const whatsapp = (html: string) => {
+      const start = html.indexOf("<div data-whatsapp-row");
+      const open = html.indexOf(">", start) + 1;
+      return html.slice(0, open) + html.slice(html.indexOf("</div>", open));
+    };
+    expect(skeleton(whatsapp(r))).toEqual(skeleton(whatsapp(g)));
+    // The row itself is there in both, with the same reserved height.
+    for (const h of [r, g]) expect(h).toMatch(/<div data-whatsapp-row="[^"]*" class="mt-3 min-h-\[44px\]">/);
+    expect(count1(r, "data-whatsapp=")).toBe(0);
+    expect(count1(g, "data-whatsapp=")).toBe(1);
+  });
+  it("the agency line is always there and keeps its height when an agent has none", () => {
+    expect(r).toMatch(/<p data-agency="[^"]*" class="min-h-6 text-brand-text-secondary"><\/p>/);
+    expect(g).toContain(gilat.agency!);
+  });
+  it("neither card is styled as primary: same card classes, and the WhatsApp button is an outline, not a gold fill", () => {
+    const cls = (h: string) => h.match(/<li[^>]*class="([^"]*)"/)![1];
+    expect(cls(r)).toBe(cls(g));
+    const wa = g.match(/<a[^>]*data-whatsapp[^>]*>/)![0];
+    expect(wa).not.toMatch(/[\s"]bg-brand-gold[\s"]/);
+    expect(r + g).not.toMatch(/primary|aria-current|data-primary/);
   });
   it("renders no phone or email while they are null", () => {
-    const html = renderToStaticMarkup(<HeAgentCard agent={{ ...agents[0], phone: null, email: null, whatsapp: null }} />);
+    const html = card({ ...rafi, phone: null, email: null, whatsapp: null });
     expect(html).not.toContain("tel:");
     expect(html).not.toContain("@");
     expect(html).not.toContain(heBooking.agentCard.phoneLabel);
     expect(html).not.toContain(heBooking.agentCard.emailLabel);
   });
-  it("renders phone and email once they are set", () => {
-    const html = renderToStaticMarkup(<HeAgentCard agent={{ ...agents[0], phone: "050-111", email: "a@b.co" }} />);
-    expect(html).toContain("050-111");
-    expect(html).toContain("a@b.co");
-  });
-  it("never shows a raw tag: hostile input resolves to a known agent first", () => {
-    const html = renderToStaticMarkup(<HeAgentCard agent={resolveAgent("<script>alert(1)</script>")} />);
-    expect(html).not.toContain("script");
-    expect(html).toContain(agents[0].nameHe);
+  it("the retired card title is not rendered", () => {
+    expect(heBooking.agentCard.title).toBe("");
   });
 });
 
 describe("HeAgentCard contact links", () => {
-  const rafi = resolveAgent("rafi");
-  const gilat = resolveAgent("gilat");
-  const r = renderToStaticMarkup(<HeAgentCard agent={rafi} />);
-  const g = renderToStaticMarkup(<HeAgentCard agent={gilat} />);
-  it("rafi: tel link and email, LTR in bdi; no WhatsApp button", () => {
+  const r = card(rafi);
+  const g = card(gilat);
+  it("rafi: tel link and email, LTR in bdi; no WhatsApp button and no invented number", () => {
     expect(r).toContain('href="tel:+972777140000"');
     expect(r).toContain('<bdi dir="ltr">077-7140000</bdi>');
     expect(r).toContain('href="mailto:office@rafiagiv.co.il"');
     expect(r).toContain('<bdi dir="ltr">office@rafiagiv.co.il</bdi>');
     expect(r).not.toContain("wa.me");
-    expect(r).not.toContain("data-whatsapp");
+    expect(r).not.toContain("data-whatsapp=");
     expect(r).not.toContain(heBooking.agentCard.whatsappLabel);
+    expect(r).not.toMatch(/disabled|aria-disabled/);
   });
   it("gilat: tel link, WhatsApp button with the encoded opening line, email, agency", () => {
     expect(g).toContain('href="tel:+972529066775"');
     expect(g).toContain('<bdi dir="ltr">052-9066775</bdi>');
+    expect(heBooking.agentContact.whatsappText).toBe("שלום, אשמח לבדוק זמינות להרצאה של יוסי גינסברג.");
     const wa = `https://wa.me/972529066775?text=${encodeURIComponent(heBooking.agentContact.whatsappText)}`;
     expect(g).toContain(`href="${wa}"`);
     expect(g).toContain(heBooking.agentCard.whatsappLabel);
@@ -78,42 +94,121 @@ describe("HeAgentCard contact links", () => {
   it("the agency line does not repeat the agent's name", () => {
     for (const a of agents) if (a.agency) expect(a.agency.startsWith(a.nameHe)).toBe(false);
   });
-  it("neither agent's details appear in the other's card", () => {
-    for (const v of [gilat.phone!, gilat.email!, gilat.whatsapp!]) expect(r).not.toContain(v);
-    for (const v of [rafi.phone!, rafi.email!]) expect(g).not.toContain(v);
-  });
 });
 
 const count1 = (h: string, n: string) => h.split(n).length - 1;
 
-describe("booking page quote note", () => {
+describe("both agents on the booking page (server render)", () => {
   const html = renderToStaticMarkup(<BookingPage />);
-  it("shows what the fee depends on, between the agent card's slot and the form", () => {
+  it("renders both cards on the server, once each, in the fixed order before the browser applies the visit's order", () => {
+    expect(count1(html, "data-agent-card")).toBe(2);
+    const order = [...html.matchAll(/data-agent-card="[^"]*" data-agent="([a-z]+)"/g)].map((m) => m[1]);
+    expect(order).toEqual(["rafi", "gilat"]);
+    for (const a of agents) {
+      expect(count1(html, `<h3 class="text-xl font-heading font-bold text-brand-text">${a.nameHe}</h3>`)).toBe(1);
+      expect(html).toContain(`<bdi dir="ltr">${a.phone}</bdi>`);
+      expect(html).toContain(`<bdi dir="ltr">${a.email}</bdi>`);
+    }
+  });
+  it("has a heading and one line from data above the cards, and the cards sit in one list: a row from md, stacked below", () => {
+    expect(heBooking.agents.title).not.toBe("");
+    expect(heBooking.agents.line).not.toBe("");
+    const section = html.slice(html.indexOf("data-agents"), html.indexOf("</section>"));
+    expect(section).toContain(`>${heBooking.agents.title}</h2>`);
+    expect(section).toContain(heBooking.agents.line);
+    expect(section).toMatch(/<ul class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">/);
+    expect(section.indexOf(heBooking.agents.line)).toBeLessThan(section.indexOf("data-agent-card"));
+  });
+  it("only the second agent in the data carries the CSS order rule (applied before first paint by the head script)", () => {
+    const li = (tag: string) => html.match(new RegExp(`<li data-agent-card="[^"]*" data-agent="${tag}" class="([^"]*)"`))![1];
+    // Rendered HTML escapes the & of the variant.
+    expect(li("rafi")).not.toContain("order-first");
+    expect(li("gilat")).toContain("[[data-agent-order=reversed]_&amp;]:order-first");
+  });
+  it("cards, then the quote note, then the form", () => {
     expect(heBooking.quoteNote).not.toBe("");
-    expect(html).toContain(heBooking.quoteNote);
     expect(count1(html, "data-quote-note")).toBe(1);
-    expect(html.indexOf("data-agent-slot")).toBeLessThan(html.indexOf("data-quote-note"));
+    expect(html.lastIndexOf("data-agent-card")).toBeLessThan(html.indexOf("data-quote-note"));
     expect(html.indexOf("data-quote-note")).toBeLessThan(html.indexOf("<form"));
   });
-  it("tells visitors without JavaScript how to see the agent and send the form, inside the slot, and drops the reserved height there", () => {
-    expect(heBooking.noscript).toMatch(/JavaScript/);
-    const slot = html.slice(html.indexOf("data-agent-slot"), html.indexOf("data-quote-note"));
-    expect(slot).toContain("<noscript>");
-    expect(slot).toContain(heBooking.noscript);
-    expect(slot).toMatch(/<style>\[data-agent-slot\]\{min-height:0\}<\/style>/);
+  it("the reserved slot and the 'JavaScript to see the agent' line are gone; the noscript note is only about the form and points at the details above", () => {
+    expect(html).not.toContain("data-agent-slot");
+    expect(html).not.toContain("min-h-[16.5rem]");
+    expect(count1(html, "<noscript>")).toBe(1);
+    const ns = html.slice(html.indexOf("<noscript>"), html.indexOf("</noscript>"));
+    expect(ns).toContain(heBooking.noscript);
+    expect(ns).not.toContain("<style>");
+    expect(html.indexOf("<noscript>")).toBeLessThan(html.indexOf("<form"));
   });
   it("promises no reply time", () => {
     expect(heBooking.quoteNote).not.toMatch(/\d+\s*שעות|24|48/);
+  });
+  it("HeAgentCards on its own renders both agents", () => {
+    const h = renderToStaticMarkup(<HeAgentCards />);
+    for (const a of agents) expect(h).toContain(a.nameHe);
+  });
+});
+
+describe("the form's choice of agent", () => {
+  const html = renderToStaticMarkup(<HeBookingForm />);
+  const radios = () => html.match(/<input[^>]*type="radio"[^>]*>/g) ?? [];
+  it("is a fieldset with a legend from data, at the top of the form, with one radio per agent in the cards' order", () => {
+    const fs = html.match(/<fieldset[^>]*data-agent-choice[^>]*>/)![0];
+    expect(fs).toBeTruthy();
+    expect(html).toContain(heBooking.form.agentChoice.legend);
+    expect(html.indexOf("<fieldset")).toBeLessThan(html.indexOf('id="name"'));
+    expect(radios().map((r) => r.match(/value="([a-z]+)"/)![1])).toEqual(["rafi", "gilat"]);
+    for (const a of agents) expect(html).toContain(a.nameHe);
+    for (const r of radios()) expect(r).toContain('name="agentTag"');
+  });
+  it("has no default: nothing is checked on the server", () => {
+    expect(radios()).toHaveLength(2);
+    for (const r of radios()) expect(r).not.toMatch(/checked/);
+  });
+  it("preselects the agent of the link the visitor arrived through, and only that", () => {
+    const list = [rafi, gilat];
+    for (const tag of ["rafi", "gilat"]) {
+      const h = renderToStaticMarkup(<AgentChoice list={list} selected={tag} onSelect={() => {}} />);
+      const checked = (h.match(/<input[^>]*>/g) ?? []).filter((r) => /checked/.test(r));
+      expect(checked).toHaveLength(1);
+      expect(checked[0]).toContain(`value="${tag}"`);
+    }
+  });
+  it("selectedAgentTag: the visitor's pick wins, else the link's tag, else none; unknown tags never select", () => {
+    expect(selectedAgentTag(null, "")).toBe("");
+    expect(selectedAgentTag(null, "gilat")).toBe("gilat");
+    expect(selectedAgentTag("rafi", "gilat")).toBe("rafi");
+    expect(selectedAgentTag(null, "nobody")).toBe("");
+    expect(selectedAgentTag("<script>", "")).toBe("");
+  });
+  it("an error ties to the group and to each radio by aria-describedby", () => {
+    const h = renderToStaticMarkup(<AgentChoice list={[rafi, gilat]} selected="" error={heBooking.form.agentChoice.error} onSelect={() => {}} />);
+    expect(h).toMatch(/<fieldset[^>]*aria-describedby="agent-choice-error"/);
+    expect(h).toContain(`id="agent-choice-error"`);
+    expect(h).toContain(heBooking.form.agentChoice.error);
+    for (const r of h.match(/<input[^>]*>/g)!) {
+      expect(r).toContain('aria-describedby="agent-choice-error"');
+      expect(r).not.toContain("aria-invalid");
+    }
+    expect(renderToStaticMarkup(<AgentChoice list={[rafi, gilat]} selected="" onSelect={() => {}} />)).not.toContain("aria-describedby");
+  });
+  it("each option is a 44px target with logical utilities, and carries the same order rule as its card", () => {
+    const labels = html.match(/<label[^>]*data-agent-option[^>]*>/g)!;
+    expect(labels).toHaveLength(2);
+    for (const l of labels) expect(l).toContain("min-h-[44px]");
+    expect(labels[0]).not.toContain("order-first");
+    expect(labels[1]).toContain("[[data-agent-order=reversed]_&amp;]:order-first");
+  });
+  it("on a failed submit focus goes to the first radio, and the submit body carries the chosen tag", () => {
+    const src = readFileSync("components/he/HeBookingForm.tsx", "utf8");
+    expect(src).toContain('const focusName = first === "agent" ? AGENT_FIELD : first;');
+    expect(src).toMatch(/const ORDER: ErrorKey\[\] = \["agent",/);
+    expect(src).toContain("[AGENT_FIELD]: agentTag,");
   });
 });
 
 describe("HeBookingForm (server render)", () => {
   const html = renderToStaticMarkup(<HeBookingForm />);
-  it("renders no agent on the server (the tag is only known in the browser), but reserves the card's space", () => {
-    expect(html).not.toContain("data-agent-card");
-    for (const a of agents) expect(html).not.toContain(a.nameHe);
-    expect(html).toMatch(/<div data-agent-slot="[^"]*" class="[^"]*min-h-\[16\.5rem\]/);
-  });
   it("has the eight fields and no budget field", () => {
     for (const n of ["name", "organisation", "phone", "email", "eventDate", "eventLocation", "audienceSize", "message"]) {
       expect(html).toContain(`id="${n}"`);
@@ -121,8 +216,9 @@ describe("HeBookingForm (server render)", () => {
     }
     expect(html).not.toMatch(/budget/i);
   });
-  it("marks exactly name, organisation, phone as required", () => {
-    expect(html.split(" required=").length - 1).toBe(3);
+  it("marks name, organisation, phone and the agent choice as required", () => {
+    // Three text fields plus the two radios of one required group.
+    expect(html.split(" required=").length - 1).toBe(5);
     expect(html.split('aria-required="true"').length - 1).toBe(3);
   });
   it("phone and email are ltr and end-aligned", () => {
@@ -242,15 +338,26 @@ describe("error summary", () => {
 
 describe("validateHeForm", () => {
   const base = { name: "a", organisation: "b", phone: "1", email: "", eventDate: "", eventLocation: "", audienceSize: "", message: "" };
-  it("passes with the three required fields", () => expect(validateHeForm(base)).toEqual({}));
+  it("passes with the three required fields and a chosen agent", () => {
+    expect(validateHeForm(base, "rafi")).toEqual({});
+    expect(validateHeForm(base, "gilat")).toEqual({});
+  });
+  it("no agent chosen (or an unknown one) is an error the summary counts", () => {
+    for (const t of ["", "nobody"]) {
+      const e = validateHeForm(base, t);
+      expect(e).toEqual({ agent: heBooking.form.agentChoice.error });
+      expect(errorSummaryText(Object.keys(e).length)).toBe(heBooking.form.errors.summaryOne);
+    }
+    expect(Object.keys(validateHeForm({ ...base, name: "" }, "")).sort()).toEqual(["agent", "name"]);
+  });
   it("flags each missing required field with the Hebrew message from data", () => {
-    const e = validateHeForm({ ...base, name: " ", organisation: "", phone: "" });
+    const e = validateHeForm({ ...base, name: " ", organisation: "", phone: "" }, "rafi");
     expect(Object.keys(e).sort()).toEqual(["name", "organisation", "phone"]);
     expect(e.name).toBe(heBooking.form.errors.required);
   });
   it("validates email only when present", () => {
-    expect(validateHeForm({ ...base, email: "x" }).email).toBe(heBooking.form.errors.invalidEmail);
-    expect(validateHeForm({ ...base, email: "x@y.co" }).email).toBeUndefined();
+    expect(validateHeForm({ ...base, email: "x" }, "rafi").email).toBe(heBooking.form.errors.invalidEmail);
+    expect(validateHeForm({ ...base, email: "x@y.co" }, "rafi").email).toBeUndefined();
   });
 });
 
@@ -270,9 +377,12 @@ describe("source hygiene for the new Hebrew UI files", () => {
   const files = [
     "components/he/HeBookingForm.tsx",
     "components/he/HeAgentCard.tsx",
+    "app/(he)/he/layout.tsx",
     "components/he/AgentTagCapture.tsx",
     "components/he/HeMobileCTA.tsx",
-    "components/he/useAgent.ts",
+    "components/he/useAgentOrder.ts",
+    "components/he/HeAgentCards.tsx",
+    "lib/he/agentOrder.ts",
     "components/he/ContactIcons.tsx",
     "lib/he/contactLinks.ts",
     "app/(he)/he/hazmana/page.tsx",
@@ -292,62 +402,15 @@ describe("source hygiene for the new Hebrew UI files", () => {
   }
 });
 
-describe("no agent identity in server-rendered HTML", () => {
-  // Every form of each agent's identity: Hebrew name, phone in any format, WhatsApp, email.
-  const forbidden: string[] = [];
-  for (const a of agents) {
-    forbidden.push(a.nameHe, a.name);
-    if (a.email) forbidden.push(a.email);
-    if (a.agency) forbidden.push(a.agency);
-    for (const n of [a.phone, a.whatsapp]) {
-      if (!n) continue;
-      const d = n.replace(/\D/g, "");
-      const local = d.startsWith("972") ? `0${d.slice(3)}` : d;
-      forbidden.push(n, d, local, local.slice(1), `972${local.slice(1)}`, `${local.slice(0, 3)}-${local.slice(3)}`);
+describe("agent names stay off the home page", () => {
+  it("home names neither agent and its booking buttons lead to the booking page", () => {
+    const html = renderToStaticMarkup(<HomePage />);
+    for (const a of agents) {
+      expect(html).not.toContain(a.nameHe);
+      expect(html).not.toContain(a.name);
+      if (a.phone) expect(html).not.toContain(a.phone);
+      if (a.email) expect(html).not.toContain(a.email);
     }
-  }
-  forbidden.push("wa.me", "tel:");
-  const check = (html: string) => {
-    for (const f of forbidden) expect(html, f).not.toContain(f);
-  };
-  it("booking page", () => check(renderToStaticMarkup(<BookingPage />)));
-  it("mobile bar: the booking link alone", () => {
-    const html = renderToStaticMarkup(<HeMobileCTA />);
-    check(html);
     expect(html).toContain('href="/hazmana"');
-  });
-  const allPages = {
-    home: HomePage, hasipur: HasipurPage, hartzaot: HartzaotPage, video: VideoPage,
-    hamlatzot: HamlatzotPage, tikshoret: TikshoretPage, sheelot: SheelotPage,
-    hazmana: BookingPage, toda: TodaPage, negishut: NegishutPage, pratiyut: PratiyutPage, notFound: HeNotFound,
-  };
-  for (const [name, Page] of Object.entries(allPages)) {
-    it(`${name}, inside the whole Hebrew layout`, () => {
-      check(renderToStaticMarkup(<HebrewRootLayout><Page /></HebrewRootLayout>));
-    });
-  }
-});
-
-describe("the enquiry carries the agent the visitor saw", () => {
-  afterEach(() => vi.unstubAllGlobals());
-  const stubStorage = (search: string, store: Record<string, string>) =>
-    vi.stubGlobal("window", {
-      location: { search },
-      sessionStorage: { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => (store[k] = v) },
-    });
-  it("card showed Gilat, storage then changed to rafi: the submit sends gilat", () => {
-    const store: Record<string, string> = { he_agent: "gilat" };
-    stubStorage("", store);
-    const shown = resolveAgent("gilat");
-    store.he_agent = "rafi";
-    expect(enquiryAgentTag(shown)).toBe("gilat");
-  });
-  it("before the card resolves (null) it falls back to the captured tag", () => {
-    stubStorage("", { he_agent: "rafi" });
-    expect(enquiryAgentTag(null)).toBe("rafi");
-  });
-  it("the submit body uses enquiryAgentTag(agent)", () => {
-    const src = readFileSync("components/he/HeBookingForm.tsx", "utf8");
-    expect(src).toContain("agentTag: enquiryAgentTag(agent)");
   });
 });

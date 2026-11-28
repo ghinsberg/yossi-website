@@ -2,7 +2,7 @@
 // Pure functions only (no network, no env), so every rule is unit tested.
 // The English path mirrors what app/api/contact/route.ts did before Task 5,
 // character for character (pinned by lib/contact.route.test.ts).
-import { AGENT_CONTACTS_CONFIRMED, resolveAgent, type Agent } from "@/data/he/agents";
+import { AGENT_CONTACTS_CONFIRMED, agents, normaliseTag, resolveAgent, type Agent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
 
 export const OWNER_EMAIL = "ghinsberg@gmail.com";
@@ -25,7 +25,8 @@ export type Enquiry = {
   keynote?: string;
   message?: string;
   referral?: string;
-  /** Hebrew form only. Untrusted: always pass through resolveAgent. */
+  /** Hebrew form only: the agent the visitor chose. Validated as a known
+   *  agent's tag (normalised) before it is carried. */
   agentTag?: unknown;
   utm_source?: string;
   utm_medium?: string;
@@ -78,7 +79,6 @@ function validateHebrew(b: Record<string, unknown>): EnquiryResult {
     const v = b[k];
     data[k] = typeof v === "string" ? v.trim().slice(0, HE_MAX) : "";
   }
-  data.agentTag = typeof b.agentTag === "string" ? b.agentTag.slice(0, 64) : "";
 
   if (!data.name || !data.organisation || !data.phone) {
     return { ok: false, error: "Missing required fields", status: 400 };
@@ -86,6 +86,16 @@ function validateHebrew(b: Record<string, unknown>): EnquiryResult {
   if (data.email && !EMAIL_RE.test(data.email as string)) {
     return { ok: false, error: "Invalid email address", status: 400 };
   }
+  // The visitor's choice of agent is required (2026-11-28): there is no
+  // default agent, so a missing or unknown tag is refused, never rerouted.
+  if (normaliseTag(b.agentTag) === "") {
+    return { ok: false, error: "Missing required fields", status: 400 };
+  }
+  const agent = resolveAgent(b.agentTag);
+  if (!agent) {
+    return { ok: false, error: "Invalid agent", status: 400 };
+  }
+  data.agentTag = agent.tag;
   return { ok: true, site: "he", data: data as Enquiry };
 }
 
@@ -116,7 +126,7 @@ export function isHebrewSpam(body: unknown): boolean {
   return end - start < HE_MIN_FILL_MS;
 }
 
-/** The owner always; on the Hebrew site also the resolved agent's email, but
+/** The owner always; on the Hebrew site also the chosen agent's email, but
  *  only once the agents' contact details are confirmed. While
  *  AGENT_CONTACTS_CONFIRMED is false, every enquiry goes to the owner alone.
  *  `contactsConfirmed` is a parameter so both states are tested. */
@@ -133,8 +143,10 @@ export const HE_SUBJECT_MAX = 200;
 
 export function subjectFor(site: Site, data: Enquiry, agent: Agent | null): string {
   if (site === "he") {
-    // Only a resolved agent's own tag reaches the subject, never the raw input.
-    const who = resolveAgent(agent?.tag).tag.toUpperCase();
+    // Only a known agent's own tag reaches the subject, never raw input. The
+    // route only gets here with the visitor's validated choice.
+    const known = agents.find((a) => a === agent || a.tag === agent?.tag);
+    const who = known ? known.tag.toUpperCase() : "?";
     const channel = data.utm_source ? `[${oneLine(data.utm_source).toUpperCase()}] ` : "";
     const subject = `[IL] [${who}] ${channel}${heBooking.email.subjectLabel} | ${oneLine(data.name)}, ${oneLine(data.organisation)}`;
     // Capped by code point, so a long name cannot split a character.
@@ -207,7 +219,8 @@ export function buildEnglishEmailHtml(data: Enquiry, now: Date = new Date()): st
 </div>`;
 }
 
-/** The Hebrew notification email: right to left, every value escaped. */
+/** The Hebrew notification email: right to left, every value escaped. The
+ *  first row names the agent the visitor chose in the form. */
 export function buildHebrewEmailHtml(data: Enquiry, agent: Agent, now: Date = new Date()): string {
   const L = heBooking.email.labels;
   const e = (v: unknown) => escapeHtml(String(v ?? ""));

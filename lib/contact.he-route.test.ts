@@ -10,7 +10,7 @@ vi.mock("resend", () => ({
 }));
 
 // A real person: the hidden field is empty and the form took 4 seconds.
-const he = { site: "he", name: "דנה כהן", organisation: "אקמה", phone: "050-1234567", hp_x: "", formRenderedAt: 1_000_000, formSubmittedAt: 1_004_000 };
+const he = { site: "he", name: "דנה כהן", organisation: "אקמה", phone: "050-1234567", agentTag: "rafi", hp_x: "", formRenderedAt: 1_000_000, formSubmittedAt: 1_004_000 };
 
 async function post(body: unknown) {
   const { POST } = await import("@/app/api/contact/route");
@@ -35,11 +35,30 @@ describe("Hebrew POST /api/contact", () => {
     expect(arg.html).toContain('dir="rtl"');
   });
 
-  it("no tag or an unknown tag goes to Rafi", async () => {
-    for (const tag of [undefined, "", "nobody", "<script>"]) {
+  it("a missing agent choice is a 400 and nothing is sent", async () => {
+    for (const tag of [undefined, "", "  "]) {
+      expect(await post({ ...he, agentTag: tag })).toEqual({ status: 400, json: { error: "Missing required fields" } });
+    }
+    expect(sendMock).not.toHaveBeenCalled();
+  });
+
+  it("an unknown agent tag is a 400 and nothing is sent (no fallback to either agent)", async () => {
+    for (const tag of ["nobody", "<script>"]) {
+      expect(await post({ ...he, agentTag: tag })).toEqual({ status: 400, json: { error: "Invalid agent" } });
+    }
+    expect(sendMock).not.toHaveBeenCalled();
+  });
+
+  it("the subject and the email follow the chosen agent", async () => {
+    for (const [tag, other] of [["rafi", "gilat"], ["gilat", "rafi"]] as const) {
       sendMock.mockClear();
-      await post({ ...he, agentTag: tag });
-      expect(sendMock.mock.calls[0][0].subject).toMatch(/^\[IL\] \[RAFI\] /);
+      expect((await post({ ...he, agentTag: tag })).status).toBe(200);
+      const arg = sendMock.mock.calls[0][0];
+      expect(arg.subject).toMatch(new RegExp(`^\\[IL\\] \\[${tag.toUpperCase()}\\] `));
+      expect(arg.to).toEqual(["ghinsberg@gmail.com"]);
+      const { agents } = await import("@/data/he/agents");
+      expect(arg.html).toContain(agents.find((a) => a.tag === tag)!.nameHe);
+      expect(arg.html).not.toContain(agents.find((a) => a.tag === other)!.nameHe);
     }
   });
 

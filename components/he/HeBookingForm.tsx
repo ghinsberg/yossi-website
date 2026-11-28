@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
-import HeAgentCard from "@/components/he/HeAgentCard";
-import type { Agent } from "@/data/he/agents";
+import { resolveAgent, type Agent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
 import { EMAIL_RE, HE_HONEYPOT_FIELD, HE_MIN_FILL_MS } from "@/lib/contact";
-import { captureAgentTag } from "@/lib/he/agentTag";
-import { useAgent } from "@/components/he/useAgent";
+import { agentOrderClass } from "@/lib/he/agentOrder";
+import { useAgentOrder, useAgentTag } from "@/components/he/useAgentOrder";
 import { captureAndGetUTM, clearUTM } from "@/lib/utm";
 
 type FieldName = keyof typeof heBooking.form.fields;
 type Values = Record<FieldName, string>;
-type Errors = Partial<Record<FieldName, string>>;
+/** "agent" is the required choice of agent at the top of the form. */
+type ErrorKey = FieldName | "agent";
+type Errors = Partial<Record<ErrorKey, string>>;
 type Status = "idle" | "submitting" | "failed";
 
 const EMPTY: Values = {
@@ -25,22 +26,25 @@ const EMPTY: Values = {
   message: "",
 };
 const REQUIRED: FieldName[] = ["name", "organisation", "phone"];
-const ORDER: FieldName[] = ["name", "organisation", "phone", "email", "eventDate", "eventLocation", "audienceSize", "message"];
+const ORDER: ErrorKey[] = ["agent", "name", "organisation", "phone", "email", "eventDate", "eventLocation", "audienceSize", "message"];
+/** The name of the agent radio group, and the field the server reads. */
+export const AGENT_FIELD = "agentTag";
 
 const inputStyles =
   "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-hidden focus:border-brand-gold-light focus:ring-2 focus:ring-brand-gold-light transition";
 const labelStyles = "block text-sm font-medium text-brand-text-secondary mb-2";
 
-/** The agent tag sent with the enquiry: the agent whose card the visitor saw,
- *  so a later change in storage cannot reroute it; before the card resolves,
- *  whatever tag the browser holds. */
-export function enquiryAgentTag(agent: Agent | null): string {
-  return agent?.tag ?? captureAgentTag();
+/** The selected agent: the visitor's own pick once they have made one;
+ *  before that, the agent of the link they arrived through, if any; else none.
+ *  Only a known agent's tag is ever returned. */
+export function selectedAgentTag(picked: string | null, arrivedWith: string): string {
+  return resolveAgent(picked ?? arrivedWith)?.tag ?? "";
 }
 
-export function validateHeForm(v: Values): Errors {
+export function validateHeForm(v: Values, agentTag: string): Errors {
   const e = heBooking.form.errors;
   const errs: Errors = {};
+  if (!resolveAgent(agentTag)) errs.agent = heBooking.form.agentChoice.error;
   for (const f of REQUIRED) if (!v[f].trim()) errs[f] = e.required;
   if (v.email.trim() && !EMAIL_RE.test(v.email.trim())) errs.email = e.invalidEmail;
   return errs;
@@ -84,6 +88,57 @@ export function FieldError({ id, children }: { id: string; children: string }) {
   );
 }
 
+/**
+ * The required choice of agent: a fieldset of two radios, in the cards' order,
+ * none selected unless the visitor arrived through an agent's link. The error
+ * message is tied by aria-describedby to the group and to each radio (radios do
+ * not support aria-invalid), so it is read when a radio takes focus.
+ */
+export function AgentChoice({
+  list,
+  selected,
+  error,
+  onSelect,
+}: {
+  list: Agent[];
+  selected: string;
+  error?: string;
+  onSelect: (tag: string) => void;
+}) {
+  const c = heBooking.form.agentChoice;
+  const errId = "agent-choice-error";
+  return (
+    <fieldset data-agent-choice aria-describedby={error ? errId : undefined} className="mb-8">
+      <legend className="text-sm font-medium text-brand-text-secondary mb-2">
+        {c.legend}
+        <span aria-hidden="true" className="text-brand-gold ms-1">*</span>
+      </legend>
+      <div className="flex flex-col sm:flex-row gap-3">
+        {list.map((agent) => (
+          <label
+            key={agent.tag}
+            data-agent-option={agent.tag}
+            className={`flex flex-1 items-center gap-3 min-h-[44px] rounded-lg border border-white/10 bg-white/5 px-4 py-2 cursor-pointer text-brand-text has-[:checked]:border-brand-gold-light has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand-gold-light ${agentOrderClass(agent)}`.trim()}
+          >
+            <input
+              type="radio"
+              name={AGENT_FIELD}
+              value={agent.tag}
+              checked={selected === agent.tag}
+              onChange={() => onSelect(agent.tag)}
+              required
+              aria-describedby={error ? errId : undefined}
+              className="w-5 h-5 accent-brand-gold"
+            />
+            {agent.nameHe}
+          </label>
+        ))}
+      </div>
+      {error ? <FieldError id={errId}>{error}</FieldError> : null}
+    </fieldset>
+  );
+}
+
 /** Hidden trap for bots: off-screen (logical inset, not display:none, which
  *  some bots skip), out of the tab order and hidden from assistive tech. */
 export function Honeypot({ value, onChange }: { value: string; onChange: (e: ChangeEvent<HTMLInputElement>) => void }) {
@@ -119,9 +174,13 @@ export default function HeBookingForm() {
   }, []);
   const f = heBooking.form;
 
-  // null on the server and on the first client render; the resolved agent
-  // right after hydration (see useAgent).
-  const agent = useAgent();
+  // Both agents in this visit's order (the cards above use the same order).
+  const list = useAgentOrder();
+  // The visitor's own pick; null until they choose. An agent link only
+  // preselects (arrivedWith is "" on the server, so nothing is checked there).
+  const [picked, setPicked] = useState<string | null>(null);
+  const arrivedWith = useAgentTag();
+  const agentTag = selectedAgentTag(picked, arrivedWith);
 
   function onChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target;
@@ -129,16 +188,23 @@ export default function HeBookingForm() {
     if (errors[name as FieldName]) setErrors((p) => ({ ...p, [name]: undefined }));
   }
 
+  function onSelectAgent(tag: string) {
+    setPicked(tag);
+    if (errors.agent) setErrors((p) => ({ ...p, agent: undefined }));
+  }
+
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     if (status === "submitting") return;
     setAttempt((a) => a + 1);
-    const errs = validateHeForm(values);
+    const errs = validateHeForm(values, agentTag);
     setErrors(errs);
     const first = ORDER.find((k) => errs[k]);
-    setSummaryCount(Object.keys(errs).length);
+    setSummaryCount(Object.values(errs).filter(Boolean).length);
     if (first) {
-      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
+      // The agent group focuses its first radio, which is first in DOM order.
+      const focusName = first === "agent" ? AGENT_FIELD : first;
+      formRef.current?.querySelector<HTMLElement>(`[name="${focusName}"]`)?.focus();
       return;
     }
     setStatus("submitting");
@@ -152,7 +218,7 @@ export default function HeBookingForm() {
           ...values,
           ...captureAndGetUTM(),
           site: "he",
-          agentTag: enquiryAgentTag(agent),
+          [AGENT_FIELD]: agentTag,
           [HE_HONEYPOT_FIELD]: trap,
           formRenderedAt: renderedAt.current,
           formSubmittedAt: Date.now(),
@@ -210,24 +276,21 @@ export default function HeBookingForm() {
 
   return (
     <div>
-      {/* Space reserved at the filled card's height, so the form does not move when the card appears. */}
-      <div data-agent-slot className="mb-8 min-h-[16.5rem]">
-        {agent ? <HeAgentCard key={agent.tag} agent={agent} /> : null}
-        {/* Without JavaScript no agent can be shown and the form cannot send; the
-            style drops the reserved height in that case only. */}
-        <noscript>
-          <p className="rounded-2xl border border-brand-gold/30 px-5 py-4 text-brand-text-secondary">{heBooking.noscript}</p>
-          <style>{"[data-agent-slot]{min-height:0}"}</style>
-        </noscript>
-      </div>
       {/* How a quote works: what the fee depends on. No reply time. */}
       {heBooking.quoteNote ? (
         <p data-quote-note className="mb-8 text-lg leading-relaxed text-brand-text-secondary">{heBooking.quoteNote}</p>
+      ) : null}
+      {/* The form cannot send without JavaScript; both agents' details are above. */}
+      {heBooking.noscript ? (
+        <noscript>
+          <p className="mb-8 rounded-2xl border border-brand-gold/30 px-5 py-4 text-brand-text-secondary">{heBooking.noscript}</p>
+        </noscript>
       ) : null}
       <form ref={formRef} method="post" onSubmit={onSubmit} noValidate aria-label={f.ariaLabel} className="relative">
         <p className="text-sm text-brand-text-secondary mb-6">{f.requiredNote}</p>
         {errorSummaryFor(attempt, summaryCount)}
         <Honeypot value={trap} onChange={(e) => setTrap(e.target.value)} />
+        <AgentChoice list={list} selected={agentTag} error={errors.agent} onSelect={onSelectAgent} />
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {field("name", { autoComplete: "name" })}
           {field("organisation", { autoComplete: "organization" })}

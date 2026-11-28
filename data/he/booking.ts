@@ -6,9 +6,18 @@ export const heBooking = {
   metaTitle: draft("הזמנת הרצאה"),
   metaDescription: draft("הזמנת הרצאה של יוסי גינסברג, בעברית."),
   title: draft("הזמנת הרצאה"),
-  intro: draft("ספרו לנו על האירוע ונחזור אליכם."),
+  // Changed 2026-11-28 (two agents, owner's instruction). Was "ספרו לנו על
+  // האירוע ונחזור אליכם.", which implied one party replies.
+  intro: draft("אפשר לפנות ישירות לסוכנות שאתם מעדיפים, או למלא את הטופס ולבחור בו למי לשלוח את הפנייה."),
+  // Added 2026-11-28. Above the two agent cards, which are shown side by side
+  // and equally, in an order chosen at random for each visit.
+  agents: {
+    title: draft("הזמנה דרך סוכנות"),
+    line: draft("ההרצאות של יוסי בישראל מוזמנות דרך אחת משתי סוכנויות. אפשר לפנות לזו שאתם מעדיפים."),
+  },
   agentCard: {
-    title: draft("הפנייה תטופל על ידי"),
+    // Retired 2026-11-28: the card no longer says who handles the enquiry.
+    title: "",
     phoneLabel: draft("טלפון"),
     emailLabel: draft("אימייל"),
     // Added 2026-11-28 (benchmark, item 1). The visible WhatsApp button text.
@@ -16,19 +25,20 @@ export const heBooking = {
     // Read by screen readers after a link that opens a new window.
     newWindow: draft("נפתח בחלון חדש"),
   },
-  // Added 2026-11-28. The opening line pre-filled in WhatsApp, and the
-  // accessible names of the mobile bar's icon buttons ({name} is the agent's
-  // Hebrew name; the Hebrew prefix ל attaches to it).
+  // Added 2026-11-28. The opening line pre-filled in WhatsApp. callAria and
+  // whatsappAria were the mobile bar's icon buttons, retired the same day: the
+  // bar now holds the booking link alone.
   agentContact: {
     whatsappText: draft("שלום, אשמח לבדוק זמינות להרצאה של יוסי גינסברג."),
-    callAria: draft("התקשרות ל{name}"),
-    whatsappAria: draft("הודעת וואטסאפ ל{name}"),
+    callAria: "",
+    whatsappAria: "",
   },
   // Added 2026-11-28 (benchmark, item 4). Shown between the agent card and the
   // form. No reply time: the English site gives two (24 and 48 hours).
   quoteNote: draft("המחיר משתנה לפי סוג האירוע, המיקום והפורמט, וכל הצעת מחיר נבנית לאירוע עצמו."),
-  // Added 2026-11-28. Inside <noscript> in the agent card's slot.
-  noscript: draft("כדי לשלוח את הטופס ולראות את פרטי הנציג, יש להפעיל JavaScript בדפדפן."),
+  // Inside <noscript>, above the form. Reworded 2026-11-28: both agents' details
+  // are now in the page itself, so only the form needs JavaScript.
+  noscript: draft("כדי לשלוח את הטופס יש להפעיל JavaScript בדפדפן. אפשר גם לפנות ישירות לאחת הסוכנויות, בטלפון או באימייל שלמעלה."),
   form: {
     ariaLabel: draft("טופס הזמנת הרצאה"),
     requiredNote: draft("שדות המסומנים בכוכבית הם שדות חובה"),
@@ -56,11 +66,18 @@ export const heBooking = {
     },
     // Label of the hidden anti-spam field. People never see it; bots fill it.
     honeypotLabel: draft("לא למילוי"),
+    // Added 2026-11-28. The required choice at the top of the form: the two
+    // agents' Hebrew names (from agents.ts), in the cards' order, none preselected.
+    agentChoice: {
+      legend: draft("למי לשלוח את הפנייה?"),
+      error: draft("בחרו למי לשלוח את הפנייה"),
+    },
   },
   email: {
     subjectLabel: draft("פנייה להרצאה"),
     title: draft("פנייה חדשה להזמנת הרצאה"),
-    agentLabel: draft("נציג"),
+    // Changed 2026-11-28 (was "נציג"): the agent the visitor chose in the form.
+    agentLabel: draft("הסוכנות שנבחרה"),
     footer: draft("נשלח מטופס ההזמנה באתר העברי"),
     attributionTitle: draft("מאיפה הגיעו"),
     labels: {

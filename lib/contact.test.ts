@@ -20,7 +20,8 @@ const enReq = {
   format: "Keynote",
   budget: "$10k",
 };
-const heReq = { site: "he", name: "דנה כהן", organisation: "אקמה", phone: "050-0000000" };
+const heReq = { site: "he", name: "דנה כהן", organisation: "אקמה", phone: "050-0000000", agentTag: "rafi" };
+const A = (tag: string) => resolveAgent(tag)!;
 
 function ok(body: unknown) {
   const r = validateEnquiry(body);
@@ -111,12 +112,12 @@ describe("validateEnquiry, Hebrew", () => {
     expect((ok({ ...heReq, budget: "1000" }).data as Record<string, unknown>).budget).toBeUndefined();
   });
 
-  it("ignores agentEmail, to, recipient: recipients come only from resolveAgent", () => {
+  it("ignores agentEmail, to, recipient: recipients come only from the chosen agent", () => {
     const r = ok({ ...heReq, agentTag: "gilat", agentEmail: "evil@x.com", to: "evil@x.com", recipient: "evil@x.com", cc: "e@x.com" });
     expect(Object.keys(r.data)).not.toContain("agentEmail");
     expect(Object.keys(r.data)).not.toContain("to");
     expect(Object.keys(r.data)).not.toContain("recipient");
-    const agent = resolveAgent(r.data.agentTag);
+    const agent = resolveAgent(r.data.agentTag)!;
     expect(agent.tag).toBe("gilat");
     expect(recipientsFor("he", agent)).toEqual(["ghinsberg@gmail.com"]);
   });
@@ -128,8 +129,21 @@ describe("validateEnquiry, Hebrew", () => {
     }
   });
 
-  it("an unknown agent tag is carried but resolves to rafi", () => {
-    expect(resolveAgent(ok({ ...heReq, agentTag: "<script>" }).data.agentTag).tag).toBe("rafi");
+  it("the agent choice is required: a missing or empty tag is a 400, not a fallback", () => {
+    const { agentTag: _drop, ...noTag } = heReq;
+    void _drop;
+    for (const body of [noTag, { ...heReq, agentTag: "" }, { ...heReq, agentTag: "   " }, { ...heReq, agentTag: 42 }, { ...heReq, agentTag: null }]) {
+      expect(validateEnquiry(body)).toEqual({ ok: false, error: "Missing required fields", status: 400 });
+    }
+  });
+  it("an unknown agent tag is a 400 Invalid agent, not a fallback", () => {
+    for (const t of ["<script>", "nobody", "rafi gilat", "x\r\nBcc: e@x.com"]) {
+      expect(validateEnquiry({ ...heReq, agentTag: t })).toEqual({ ok: false, error: "Invalid agent", status: 400 });
+    }
+  });
+  it("a known tag is carried normalised", () => {
+    expect(ok({ ...heReq, agentTag: " GILAT " }).data.agentTag).toBe("gilat");
+    expect(ok({ ...heReq, agentTag: "rafi" }).data.agentTag).toBe("rafi");
   });
 
   it("hebrew, quotes, < and & in name and organisation pass validation", () => {
@@ -153,9 +167,15 @@ describe("recipientsFor, Hebrew", () => {
     expect(recipientsFor("he", withEmail)).toEqual(["ghinsberg@gmail.com"]);
     expect(recipientsFor("he", null)).toEqual(["ghinsberg@gmail.com"]);
   });
-  it("owner plus the resolved agent's email once confirmed", () => {
-    expect(recipientsFor("he", resolveAgent("gilat"), true)).toEqual(["ghinsberg@gmail.com", "info@gilataviv.co.il"]);
-    expect(recipientsFor("he", resolveAgent("rafi"), true)).toEqual(["ghinsberg@gmail.com", "office@rafiagiv.co.il"]);
+  it("owner alone for each chosen agent while unconfirmed", () => {
+    for (const tag of ["rafi", "gilat"]) {
+      const agent = resolveAgent(ok({ ...heReq, agentTag: tag }).data.agentTag)!;
+      expect(recipientsFor("he", agent, false)).toEqual(["ghinsberg@gmail.com"]);
+    }
+  });
+  it("owner plus the chosen agent's email once confirmed", () => {
+    expect(recipientsFor("he", resolveAgent(ok({ ...heReq, agentTag: "gilat" }).data.agentTag), true)).toEqual(["ghinsberg@gmail.com", "info@gilataviv.co.il"]);
+    expect(recipientsFor("he", resolveAgent(ok({ ...heReq, agentTag: "rafi" }).data.agentTag), true)).toEqual(["ghinsberg@gmail.com", "office@rafiagiv.co.il"]);
     expect(recipientsFor("he", withEmail, true)).toEqual(["ghinsberg@gmail.com", "agent@example.com"]);
   });
   it("confirmed but no agent email, or no agent: owner only", () => {
@@ -175,34 +195,36 @@ describe("recipientsFor, Hebrew", () => {
 describe("subjectFor, Hebrew", () => {
   it("starts [IL] [RAFI] or [IL] [GILAT]", () => {
     const d = ok(heReq).data;
-    expect(subjectFor("he", d, resolveAgent("rafi"))).toMatch(/^\[IL\] \[RAFI\] /);
-    expect(subjectFor("he", d, resolveAgent("gilat"))).toMatch(/^\[IL\] \[GILAT\] /);
+    expect(subjectFor("he", d, A("rafi"))).toMatch(/^\[IL\] \[RAFI\] /);
+    expect(subjectFor("he", d, A("gilat"))).toMatch(/^\[IL\] \[GILAT\] /);
   });
-  it("never contains a raw tag other than RAFI or GILAT", () => {
-    for (const raw of ["<script>", "nobody", "x\r\nBcc: e@x.com", 42, null]) {
-      const d = ok({ ...heReq, agentTag: raw }).data;
-      const s = subjectFor("he", d, resolveAgent(d.agentTag));
-      expect(s).toMatch(/^\[IL\] \[RAFI\] /);
-      expect(s).not.toMatch(/script|nobody|Bcc/i);
-    }
+  it("follows the chosen agent", () => {
+    expect(subjectFor("he", ok({ ...heReq, agentTag: "gilat" }).data, A("gilat"))).toMatch(/^\[IL\] \[GILAT\] /);
+    expect(subjectFor("he", ok({ ...heReq, agentTag: "rafi" }).data, A("rafi"))).toMatch(/^\[IL\] \[RAFI\] /);
+  });
+  it("never carries a raw tag: an agent that is not a known one shows as ?", () => {
+    const d = ok(heReq).data;
+    const fake = { ...A("rafi"), tag: "<script>" };
+    expect(subjectFor("he", d, fake)).toMatch(/^\[IL\] \[\?\] /);
+    expect(subjectFor("he", d, null)).toMatch(/^\[IL\] \[\?\] /);
   });
   it("cannot carry line breaks even from name, organisation and utm_source", () => {
     const d = ok({ ...heReq, name: "a\r\nBcc: x@y.com", organisation: "b\nc", utm_source: "li\r\nx" }).data;
-    expect(subjectFor("he", d, resolveAgent("rafi"))).not.toMatch(/[\r\n]/);
+    expect(subjectFor("he", d, A("rafi"))).not.toMatch(/[\r\n]/);
   });
   it("adds the channel prefix after the agent prefix when utm_source is set", () => {
     const d = ok({ ...heReq, utm_source: "linkedin" }).data;
-    expect(subjectFor("he", d, resolveAgent("gilat"))).toMatch(/^\[IL\] \[GILAT\] \[LINKEDIN\] /);
+    expect(subjectFor("he", d, A("gilat"))).toMatch(/^\[IL\] \[GILAT\] \[LINKEDIN\] /);
   });
   it("separates label and sender with \" | \", no em dash", () => {
-    const s = subjectFor("he", ok(heReq).data, resolveAgent("rafi"));
+    const s = subjectFor("he", ok(heReq).data, A("rafi"));
     expect(s).toBe(`[IL] [RAFI] ${heBooking.email.subjectLabel} | דנה כהן, אקמה`);
     expect(s).not.toContain("\u2014");
   });
   it("is capped at 200 characters", () => {
     expect(HE_SUBJECT_MAX).toBe(200);
     const d = ok({ ...heReq, name: "א".repeat(300), organisation: "ב".repeat(300) }).data;
-    const s = subjectFor("he", d, resolveAgent("gilat"));
+    const s = subjectFor("he", d, A("gilat"));
     expect(Array.from(s)).toHaveLength(200);
     expect(s).toMatch(/^\[IL\] \[GILAT\] /);
   });
@@ -227,7 +249,7 @@ describe("Hebrew email html", () => {
 
   it("is dir=rtl and escapes every interpolated value", () => {
     const d = ok(nasty).data;
-    const html = buildHebrewEmailHtml(d, resolveAgent("gilat"), now);
+    const html = buildHebrewEmailHtml(d, A("gilat"), now);
     expect(html).toContain('dir="rtl"');
     expect(html).not.toContain("<script>");
     expect(html).not.toContain("<img");
@@ -238,21 +260,21 @@ describe("Hebrew email html", () => {
 
   it("escapes attribution fields", () => {
     const d = ok({ ...heReq, utm_source: "<x>", utm_medium: "m&m", referrer: '"><a>', landing_path: "/p?<q>" }).data;
-    const html = buildHebrewEmailHtml(d, resolveAgent("rafi"), now);
+    const html = buildHebrewEmailHtml(d, A("rafi"), now);
     expect(html).not.toMatch(/<x>|<a>|<q>/);
     expect(html).toContain("&lt;x&gt;");
   });
 
   it("uses the Hebrew labels from data/he/booking.ts and the resolved agent's Hebrew name", () => {
-    const html = buildHebrewEmailHtml(ok(heReq).data, resolveAgent("gilat"), now);
+    const html = buildHebrewEmailHtml(ok(heReq).data, A("gilat"), now);
     expect(html).toContain(heBooking.email.labels.name);
     expect(html).toContain(heBooking.email.labels.phone);
-    expect(html).toContain(resolveAgent("gilat").nameHe);
-    expect(html).not.toContain(resolveAgent("rafi").nameHe);
+    expect(html).toContain(A("gilat").nameHe);
+    expect(html).not.toContain(A("rafi").nameHe);
   });
 
   it("omits the email row's mailto link when no email was given", () => {
-    const html = buildHebrewEmailHtml(ok(heReq).data, resolveAgent("rafi"), now);
+    const html = buildHebrewEmailHtml(ok(heReq).data, A("rafi"), now);
     expect(html).not.toContain("mailto:");
   });
 });
