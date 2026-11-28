@@ -161,7 +161,7 @@ All `translatedFrom: "en"`. Quotes are from the `testimonials` list. Names and o
 | ההרצאה רק פרונטלית? | לא. יוסי מרצה באולם, מרחוק, ובשילוב של השניים. כל פורמט מותאם לקהל ולמטרה, ולא מדובר בהרצאה מוקלטת. | en/faq/page.tsx:31 | "Yossi delivers keynotes in-person, virtually, and in hybrid formats. All three formats are tailored to the audience and outcome, not simply recorded presentations." | fact |
 | לאיזה גודל קהל? | ממפגשי הנהלה קטנים ועד במות ראשיות מול אלפי אנשים, כולל הבמה הראשית של כנס MDRT ב-2025. | en/faq/page.tsx:52 | "Yossi has delivered to intimate executive gatherings and to main-stage audiences of thousands — including the MDRT Main Stage 2025." (numbers left out, see Conflicts) | CLAIM |
 | מה זה יום הסדנה? | יום שלם שיוסי מעצב ומוביל סביב התוצאה שהארגון מחפש, במשרדים או מחוץ להם. האורך, המקום והמבנה נקבעים יחד אחרי תדריך מעמיק. יוסי מוביל את כל היום ומעביר בעצמו את שתי הטכניקות שהוא מלמד רק בסדנה ובהרצאה '{heKeynoteNames.realVsImaginary}'. לחלקים שמתאימים לכך הוא מצרף מנחים מהשורה הראשונה. (the talk's name is built from data/he/keynotes.ts) | en/keynotes/page.tsx:182, 206; en/faq/page.tsx:78 | "designs and leads a workshop built around the outcome you are after. On premises or off-site. The length, the location, and the shape are decided with you, after a deep brief."; "Yossi runs the entire program and personally delivers the two signature techniques"; "Top facilitators for the modules that fit"; "Yossi teaches them nowhere else" | fact |
-| איך מזמינים? | ממלאים את טופס ההזמנה באתר. הפנייה מגיעה לנציגים של יוסי בישראל, ונחזור אליכם. | design doc, lines 125-127, 176-178 (Hebrew form routes to the Israeli agent) | | fact (project design, not the English site) |
+| איך מזמינים? | את ההרצאות של יוסי בישראל מזמינים דרך אחת משתי סוכנויות. אפשר לפנות ישירות לזו שאתם מעדיפים, בטלפון או באימייל, או למלא את טופס ההזמנה באתר ולבחור בו למי לשלוח את הפנייה. הפרטים של שתיהן נמצאים בעמוד ההזמנה. (changed 2026-11-28; was "ממלאים את טופס ההזמנה באתר. הפנייה מגיעה לנציגים של יוסי בישראל, ונחזור אליכם.") | Yossi's instruction of 2026-11-28 (see "Two agents, equally") | | fact (owner's instruction) |
 | page metaDescription | שפה, אורך, פורמטים והתאמה לאירוע: מה שמארגנים שואלים לפני שמזמינים הרצאה של יוסי גינסברג. | none | | phrasing only |
 
 Left out of the FAQ: fees, currency, the foreign bureaus, "travels from California", response time (24 vs 48 hours, see Conflicts), technical needs (the English FAQ has none), how far ahead to book ("in high demand" is a claim the brief steers away from).
@@ -209,7 +209,7 @@ Until 2026-11-24 each line kept `ph()` and showed a visible ⟦טיוטה⟧ sta
 | 23 | media `heIsraelMedia[1]` ynet: "בחזרה מטואיצ'י", גרסת המסך הגדול: "טיול בפארק לעומת המציאות" (https://www.ynet.co.il/articles/0,7340,L-5124308,00.html) | his agent's public page (gilataviv.co.il), "מה אמרו בתקשורת" | headline copied from his agent's public page; the article itself was not opened; Yossi to approve. A published headline about the film, not our copy: the film-once test exempts it explicitly. With it the film appears twice on the site (see "For Yossi to decide" 8) |
 | 24 | HELD BACK 2026-11-24, value now "": see "Held back until Yossi confirms", row H7 | | |
 | 25 | HELD BACK 2026-11-24, value now "": see "Held back until Yossi confirms", row H2 | | |
-| 26 | Agents' contact details (added 2026-11-28, benchmark item 1): Rafi Agiv, phone `077-7140000`, email `office@rafiagiv.co.il`, no WhatsApp; Gilat Aviv, agency `agency` "סוכנות מרצים" (shown under her name; was "גילת אביב, סוכנות מרצים" until the fix of 2026-11-28, which repeated her name), phone and WhatsApp `052-9066775` (`972529066775`), email `info@gilataviv.co.il` | `data/he/agents.ts` agents[0], agents[1] (`phone`, `email`, `whatsapp`, `agency`) | Taken from the agent's own public business details; each agent to confirm before launch. Rafi: his business email signature. Gilat: her agency's public website contact details. `AGENT_CONTACTS_CONFIRMED = false` in the same file: while false the launch gate reports a blocker and enquiries go to the owner alone (`lib/contact.ts` recipientsFor). Set it to true only once both agents confirm; from then on each enquiry is also sent to the routed agent's email. |
+| 26 | Agents' contact details (added 2026-11-28, benchmark item 1): Rafi Agiv, phone `077-7140000`, email `office@rafiagiv.co.il`, no WhatsApp; Gilat Aviv, agency `agency` "סוכנות מרצים" (shown under her name; was "גילת אביב, סוכנות מרצים" until the fix of 2026-11-28, which repeated her name), phone and WhatsApp `052-9066775` (`972529066775`), email `info@gilataviv.co.il` | `data/he/agents.ts` agents[0], agents[1] (`phone`, `email`, `whatsapp`, `agency`) | Taken from the agent's own public business details; each agent to confirm before launch. Rafi: his business email signature. Gilat: her agency's public website contact details. `AGENT_CONTACTS_CONFIRMED = false` in the same file: while false the launch gate reports a blocker and enquiries go to the owner alone (`lib/contact.ts` recipientsFor). Set it to true only once both agents confirm; from then on each enquiry is also sent to the email of the agent the visitor chose in the form (since 2026-11-28). |
 
 ## Held back until Yossi confirms
 
@@ -274,12 +274,17 @@ Review ruling, 2026-11-24. Each value is now `""` in `data/he/` (keys and array 
 | 9 | Story page in the first person | `data/he/story.ts` | Added 2026-11-28. The benchmark finds first-person sites read as current. The page stays in the third person: the owner's call. |
 | 10 | A link to the Hebrew edition of "בחזרה מטואיצ'י" from the story page | `data/he/story.ts` book | Added 2026-11-28 (benchmark recommendation 11). No URL exists on the English site or in the data; nothing added. Yossi to supply the publisher's or a bookshop's page if he wants the link. |
 | 11 | An MDRT 2025 photo beside the story page's MDRT sentence | `data/he/story.ts` stage.scale | Added 2026-11-28. `public/images/stage/hero-2.jpg` (already the home keynotes image) shows a backdrop with partial lettering "RT M...", possibly MDRT; no photo shows the event, year or venue clearly, so none was placed. If Yossi confirms hero-2 is MDRT 2025, Miami Beach, it can go by the sentence with the caption "הבמה הראשית של כנס MDRT, מיאמי ביץ', 2025". |
-| 12 | Whether visitors with no agent link see Rafi | `data/he/agents.ts` DEFAULT_AGENT_TAG | Added 2026-11-28. The benchmark asks this be decided. Today the default agent (Rafi) is shown on the booking card and in the mobile bar to every untagged visitor. |
-| 13 | The agent tag lives in session storage | `lib/he/agentTag.ts` | Added 2026-11-28 (review). It is lost in a new tab or on a return visit, and that visitor sees the default agent. Options: keep as is; remember it for 30 days in local storage (the privacy page line "למשך הביקור בלבד", `data/he/legal.ts`, would then need changing); or show no agent to untagged visitors and send those enquiries to Yossi alone. |
-| 14 | Two agents' links in one session | `lib/he/agentTag.ts` | Added 2026-11-28 (review). The last link opened wins. |
+| 12 | Superseded 2026-11-28 | | See the note under this table. |
+| 13 | Superseded 2026-11-28 | | See the note under this table. |
+| 14 | Superseded 2026-11-28 | | See the note under this table. |
 | 15 | Format wording | `data/he/keynotes.ts` facts.formats; `data/he/faq.ts`; `data/he/booking.ts` | Added 2026-11-28 (review). The site says "באולם, מרחוק או בשילוב של השניים"; organisers commonly say "פרונטלי, מקוון או היברידי". |
 | 16 | The pre-written WhatsApp line | `data/he/booking.ts` agentContact.whatsappText | Added 2026-11-28 (review). Whether it should say the visitor came from Yossi's site. |
 | 17 | Jeunesse, Fuji Xerox, Sigma on the logo wall | `data/he/home.ts` heExtraClients | Added 2026-11-28 (review). The English testimonials data supports each: `data/testimonials.ts:25` `company: "Fuji Xerox"` (Bert Wong, CEO); `data/testimonials.ts:43` `company: "Jeunesse Global"` (Mark Wang, Executive President, Greater China & North America); `data/testimonials.ts:61` `company: "Sigma Pharmaceuticals"` (Elmo de Alwis, CEO and Managing Director). Yossi to confirm he wants them shown. |
+| 18 | Random order of the two agents | `lib/he/agentOrder.ts`; booking page cards and form choice | Added 2026-11-28. Each visit sees the two agents in an order chosen at random and kept for the visit, so neither is always first. Yossi to say whether this is what he wants, or whether he prefers a fixed order (and which agent first). |
+| 19 | No WhatsApp on Rafi's card | `data/he/agents.ts` agents[0].whatsapp (null) | Added 2026-11-28. No WhatsApp number is known for Rafi's agency, so his card has no WhatsApp button (the row is kept empty so both cards are the same size). If Rafi has a WhatsApp number, he or Yossi supplies it. |
+| 20 | "סוכנות" or "נציג" | `data/he/booking.ts` agents.*, intro, noscript, email.agentLabel; `data/he/faq.ts`; `data/he/legal.ts`; `data/he/thanks.ts` | Added 2026-11-28. The brief said "agencies", so the new copy says סוכנות; `data/he/glossary.md` lists "the agents" as הנציגים, and Rafi Agiv has no agency name on file. Yossi to choose the word. |
+
+**Superseded 2026-11-28** (items 12 to 14). There is no default agent any more and no agent is hidden from another's visitors: both are shown equally on the booking page and the visitor chooses in the form (see "Two agents, equally"). An agent link only preselects that agent in the form, so the tag's lifetime (session storage, item 13) and "last link wins" (item 14) decide nothing more than which radio starts checked.
 
 ## From Yossi's own bios, not used, and why
 
@@ -473,6 +478,8 @@ From the benchmark of Israeli speakers' sites (`reports/Israeli speaker sites be
 
 ### Fix: no agent identity in server HTML (2026-11-28)
 
+**Superseded the same day** by "Two agents, equally" below: both agents are now in the server HTML.
+
 The booking card and the mobile bar's call and WhatsApp buttons render only in the browser, after the agent tag is read; server HTML names no agent. No string changed except `agents[1].agency` (above).
 
 ### Review fixes (2026-11-28)
@@ -489,3 +496,33 @@ Yossi, on the organisations shown on his own client slide (`stage/logo-wall-stag
 - Added to the home logo wall: IBM, HP, Philips, Nokia, P&G, Hilton, AXA, Bayer, Bristol Myers Squibb, Olympus, RE/MAX. Source for each being a client: his own client slide, by his instruction. Logo tiles: PNG renderings of the companies' logo files on Wikimedia Commons (`Philips logo new.svg`, `P&G logo.svg`, `IBM logo.svg`, `HiltonHotelsLogo.svg`, `Olympus Corporation logo.svg`, `HP logo 2012.svg`, `Nokia wordmark.svg`, `REMAX logo.svg`, `AXA Logo.svg`, `Logo Bayer.svg`, `Bristol-Myers Squibb logo (2020).svg`), each viewed, placed on a white tile in `public/images/clients/`.
 - Not added: Nikken, AMP, Telstra (his instruction). YPO: no real logo file exists; `public/images/logos/ypo.svg` is typed text, not the organisation's mark. Waiting for a real logo from Yossi.
 - The wall now shows 26 organisations. These logos are the companies' trademarks, shown to say he has spoken for them.
+
+## Two agents, equally, 2026-11-28 (Yossi's instruction)
+
+Yossi: "have to place my two agents separately but equally, allow the client which agent to choose".
+
+What changed:
+- Booking page: both agents' cards, always, side by side from tablet width and stacked on a phone, same size and structure, neither styled as primary (the WhatsApp button is an outline, not a gold fill). Each card: Hebrew name, agency line, phone, email, and a WhatsApp button where a number exists. Rendered on the server, so they are readable without JavaScript.
+- Order: chosen at random once per visit and kept in session storage (`lib/he/agentOrder.ts`); the fixed order (Rafi, then Gilat) when storage is unavailable. A tiny inline script in the Hebrew layout's head applies it before the first paint, and the page then reorders the elements themselves so keyboard and screen-reader order match.
+- Form: a required choice at the top, "למי לשלוח את הפנייה?", the two names in the cards' order, none preselected. An agent link (`?a=rafi`, `?a=gilat`) only preselects that agent; both cards still show.
+- Server: a Hebrew enquiry must name a known agent; missing or unknown is refused (400), never sent to a default. `DEFAULT_AGENT_TAG` removed. Recipients unchanged in rule: Yossi alone while `AGENT_CONTACTS_CONFIRMED` is false; Yossi plus the chosen agent once true. The subject tag and the email's first row follow the chosen agent.
+- Mobile bar: the booking button alone.
+- Home page: no agent names (unchanged).
+
+| Key | Hebrew | English gloss | Note |
+|---|---|---|---|
+| `data/he/booking.ts` intro (changed) | אפשר לפנות ישירות לסוכנות שאתם מעדיפים, או למלא את הטופס ולבחור בו למי לשלוח את הפנייה. (was "ספרו לנו על האירוע ונחזור אליכם.") | You can contact the agency you prefer directly, or fill in the form and choose in it whom to send the enquiry to. | interface |
+| `data/he/booking.ts` agents.title (new) | הזמנה דרך סוכנות | Booking through an agency | interface; heading above the two cards |
+| `data/he/booking.ts` agents.line (new) | ההרצאות של יוסי בישראל מוזמנות דרך אחת משתי סוכנויות. אפשר לפנות לזו שאתם מעדיפים. | Yossi's talks in Israel are booked through either of two agencies. You can contact whichever you prefer. | owner's instruction |
+| `data/he/booking.ts` agentCard.title (retired) | "" (was "הפנייה תטופל על ידי") | (was: The enquiry will be handled by) | not rendered |
+| `data/he/booking.ts` agentContact.callAria (retired) | "" (was "התקשרות ל{name}") | (was: Call {name}) | the mobile bar's call button is gone |
+| `data/he/booking.ts` agentContact.whatsappAria (retired) | "" (was "הודעת וואטסאפ ל{name}") | (was: WhatsApp message to {name}) | the mobile bar's WhatsApp button is gone |
+| `data/he/booking.ts` noscript (changed) | כדי לשלוח את הטופס יש להפעיל JavaScript בדפדפן. אפשר גם לפנות ישירות לאחת הסוכנויות, בטלפון או באימייל שלמעלה. | To send the form, turn on JavaScript in the browser. You can also contact one of the agencies directly, by the phone or email above. | interface; above the form |
+| `data/he/booking.ts` form.agentChoice.legend (new) | למי לשלוח את הפנייה? | To whom should we send the enquiry? | interface |
+| `data/he/booking.ts` form.agentChoice.error (new) | בחרו למי לשלוח את הפנייה | Choose whom to send the enquiry to | interface |
+| `data/he/booking.ts` email.agentLabel (changed) | הסוכנות שנבחרה (was "נציג") | The agency chosen | Yossi's notification email |
+| `data/he/faq.ts` "איך מזמינים?" answer (changed) | see the FAQ table above | Two agencies; contact either directly, or use the form and choose one. Both are on the booking page. | owner's instruction |
+| `data/he/legal.ts` privacy.form[2] (changed) | הפנייה נשלחת באימייל ליוסי גינסברג ולסוכנות שבחרתם בטופס. (was "...ולנציג של יוסי בישראל שמטפל בפנייה.") | The enquiry is emailed to Yossi Ghinsberg and to the agency you chose in the form. | counsel to confirm; while `AGENT_CONTACTS_CONFIRMED` is false the code sends to Yossi alone |
+| `data/he/legal.ts` privacy.visit[1] (changed) | אם הקישור שהגעתם דרכו כולל תג של סוכנות, התג נשמר בדפדפן למשך הביקור בלבד (אחסון הפעלה). התג רק מסמן מראש את הסוכנות בטופס ההזמנה, ואפשר לבחור אחרת. גם סדר ההצגה של שתי הסוכנויות בעמוד ההזמנה, שנבחר באקראי, נשמר כך למשך הביקור בלבד. | If your link carries an agency tag, it is kept in the browser for the visit only (session storage). The tag only preselects the agency in the booking form, and you can choose another. The random order of the two agencies on the booking page is also kept this way for the visit only. | counsel to confirm |
+| `data/he/thanks.ts` body (changed) | הפנייה שלכם התקבלה. הסוכנות שבחרתם תחזור אליכם. (was "הפנייה שלכם התקבלה. נחזור אליכם.") | Your enquiry has been received. The agency you chose will get back to you. | no reply time |
+

@@ -49,7 +49,8 @@ export const heFaq: HeFaqItem[] = [
   },
   {
     q: draft("איך מזמינים?"),
-    a: draft("ממלאים את טופס ההזמנה באתר. הפנייה מגיעה לנציגים של יוסי בישראל, ונחזור אליכם."),
+    // Changed 2026-11-28 (two agents, owner's instruction).
+    a: draft("את ההרצאות של יוסי בישראל מזמינים דרך אחת משתי סוכנויות. אפשר לפנות ישירות לזו שאתם מעדיפים, בטלפון או באימייל, או למלא את טופס ההזמנה באתר ולבחור בו למי לשלוח את הפנייה. הפרטים של שתיהן נמצאים בעמוד ההזמנה."),
   },
   // Added 2026-11-28 (benchmark item 4). From en/faq/page.tsx:23 and the English
   // booking form's fields. No price and no reply time (the English site gives
