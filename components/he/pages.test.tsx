@@ -7,6 +7,8 @@ import VideoPage from "@/app/(he)/he/video/page";
 import TikshoretPage from "@/app/(he)/he/tikshoret/page";
 import SheelotPage from "@/app/(he)/he/sheelot/page";
 import HasipurPage from "@/app/(he)/he/hasipur/page";
+import HomePage from "@/app/(he)/he/page";
+import { heHome } from "@/data/he/home";
 import TodaPage, { metadata as todaMeta } from "@/app/(he)/he/toda/page";
 import HeText, { splitLatin } from "./HeText";
 import { displayTitleEn } from "./VideoList";
@@ -181,5 +183,28 @@ describe("FAQ: how a quote works (benchmark item 4)", () => {
     expect(renderToStaticMarkup(<SheelotPage />)).toContain(quote.a);
     expect(quote.a).not.toMatch(/\d/);
     expect(quote.a).not.toMatch(/₪|\$|שקל|שעות/);
+  });
+});
+
+describe("video captions and the logo heading (benchmark items 5 and 6)", () => {
+  const home = renderToStaticMarkup(<HomePage />);
+  it("home captions both videos: the Israeli one with event and year, the reel with its measured length", () => {
+    expect(home).toContain(heHome.israelVideo.caption);
+    expect(heHome.israelVideo.caption).toMatch(/כלכליסט.*2018/);
+    const esc = (t: string) => t.replace(/"/g, "&quot;");
+    expect(home).toContain(esc(heHome.reel.caption));
+    expect(home).toContain(heHome.reel.duration);
+    // ffprobe on public/videos/speaker-reel.mp4: 75.32 s.
+    expect(heHome.reel.duration).toContain("1:15");
+  });
+  it("the videos page carries the same Calcalist 2018 caption", () => {
+    const v = heVideos.find((x) => x.youtubeId === heHome.israelVideo.youtubeId)!;
+    expect(v.context).toMatch(/כלכליסט.*2018/);
+    expect(renderToStaticMarkup(<VideoPage />)).toContain(v.context);
+  });
+  it("the logo heading says abroad and carries no count", () => {
+    expect(home).toContain(heHome.proof.title);
+    expect(heHome.proof.title).toMatch(/העולם/);
+    expect(heHome.proof.title).not.toMatch(/\d/);
   });
 });

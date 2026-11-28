@@ -51,7 +51,9 @@ export const heHome = {
     footagePlaceholder: "",
   },
   proof: {
-    title: draft("בין הארגונים שבהם הרצה"),
+    // 2026-11-28 (benchmark item 6): says these are organisations abroad, so an
+    // Israeli reader does not take the strip for a local client list. No count.
+    title: draft("ארגונים מרחבי העולם שהזמינו אותו להרצות"),
     // Israeli organisations, from a document in his files (census 2026-11-23).
     // Not yet confirmed by Yossi; each name is a row on the story page's list.
     // Removed 2026-11-28 with the Israeli list (Yossi's instruction).
@@ -88,6 +90,10 @@ export const heHome = {
     title: draft("מהבמות בעולם"),
     caption: draft("קטעים מהרצאות של יוסי על במות בחו\"ל. הסרטון באנגלית."),
     videoLabel: draft("סרטון קטעים מהרצאות של יוסי גינסברג, באנגלית"),
+    // 2026-11-28 (benchmark item 5): measured with ffprobe on
+    // public/videos/speaker-reel.mp4 (75.3 seconds). No event or year: the
+    // English site calls it only "the Reel".
+    duration: draft("אורך: 1:15 דקות."),
   },
   booking: {
     title: draft("מתכננים אירוע?"),

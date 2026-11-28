@@ -151,7 +151,10 @@ export default function HeHome() {
       <section className="bg-brand-surface/30 py-16 md:py-24">
         <div className="max-w-5xl mx-auto px-6">
           <h2 className="text-3xl md:text-4xl font-heading font-bold text-brand-text">{h.reel.title}</h2>
-          <p className="mt-4 text-lg text-brand-text-secondary">{h.reel.caption}</p>
+          <p className="mt-4 text-lg text-brand-text-secondary">
+            {h.reel.caption}
+            {h.reel.duration ? <> {h.reel.duration}</> : null}
+          </p>
           <div className="mt-8 rounded-2xl overflow-hidden aspect-video bg-black">
             <video
               controls
