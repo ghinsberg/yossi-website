@@ -9,7 +9,7 @@ import {
   buildEnglishEmailHtml,
   type Enquiry,
 } from "./contact";
-import { agents, resolveAgent, type Agent } from "@/data/he/agents";
+import { AGENT_CONTACTS_CONFIRMED, agents, resolveAgent, type Agent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
 
 const enReq = {
@@ -140,12 +140,30 @@ describe("validateEnquiry, Hebrew", () => {
 
 describe("recipientsFor, Hebrew", () => {
   const withEmail: Agent = { ...agents[0], email: "agent@example.com" };
-  it("owner only while agent email is null", () => {
-    for (const a of agents) expect(recipientsFor("he", a)).toEqual(["ghinsberg@gmail.com"]);
+  const noEmail: Agent = { ...agents[0], email: null };
+  it("AGENT_CONTACTS_CONFIRMED is false today", () => {
+    expect(AGENT_CONTACTS_CONFIRMED).toBe(false);
+  });
+  it("owner only while the agents' contacts are unconfirmed (the default), even with an agent email", () => {
+    for (const a of agents) {
+      expect(a.email).not.toBeNull();
+      expect(recipientsFor("he", a)).toEqual(["ghinsberg@gmail.com"]);
+      expect(recipientsFor("he", a, false)).toEqual(["ghinsberg@gmail.com"]);
+    }
+    expect(recipientsFor("he", withEmail)).toEqual(["ghinsberg@gmail.com"]);
     expect(recipientsFor("he", null)).toEqual(["ghinsberg@gmail.com"]);
   });
-  it("owner plus agent email when set", () => {
-    expect(recipientsFor("he", withEmail)).toEqual(["ghinsberg@gmail.com", "agent@example.com"]);
+  it("owner plus the resolved agent's email once confirmed", () => {
+    expect(recipientsFor("he", resolveAgent("gilat"), true)).toEqual(["ghinsberg@gmail.com", "info@gilataviv.co.il"]);
+    expect(recipientsFor("he", resolveAgent("rafi"), true)).toEqual(["ghinsberg@gmail.com", "office@rafiagiv.co.il"]);
+    expect(recipientsFor("he", withEmail, true)).toEqual(["ghinsberg@gmail.com", "agent@example.com"]);
+  });
+  it("confirmed but no agent email, or no agent: owner only", () => {
+    expect(recipientsFor("he", noEmail, true)).toEqual(["ghinsberg@gmail.com"]);
+    expect(recipientsFor("he", null, true)).toEqual(["ghinsberg@gmail.com"]);
+  });
+  it("English never adds an agent, confirmed or not", () => {
+    expect(recipientsFor("en", withEmail, true)).toEqual(["ghinsberg@gmail.com"]);
   });
   it("returns a fresh array each call", () => {
     const a = recipientsFor("he", null);

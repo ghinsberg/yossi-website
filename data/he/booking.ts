@@ -11,7 +11,24 @@ export const heBooking = {
     title: draft("הפנייה תטופל על ידי"),
     phoneLabel: draft("טלפון"),
     emailLabel: draft("אימייל"),
+    // Added 2026-11-28 (benchmark, item 1). The visible WhatsApp button text.
+    whatsappLabel: draft("שליחת הודעה בוואטסאפ"),
+    // Read by screen readers after a link that opens a new window.
+    newWindow: draft("נפתח בחלון חדש"),
   },
+  // Added 2026-11-28. The opening line pre-filled in WhatsApp, and the
+  // accessible names of the mobile bar's icon buttons ({name} is the agent's
+  // Hebrew name; the Hebrew prefix ל attaches to it).
+  agentContact: {
+    whatsappText: draft("שלום, אשמח לבדוק זמינות להרצאה של יוסי גינסברג."),
+    callAria: draft("התקשרות ל{name}"),
+    whatsappAria: draft("הודעת וואטסאפ ל{name}"),
+  },
+  // Added 2026-11-28 (benchmark, item 4). Shown above the form. No reply time:
+  // the English site gives two (24 and 48 hours).
+  quoteNote: draft(
+    "המחיר משתנה לפי סוג האירוע, המיקום והפורמט. כדי שנוכל להכין הצעה, ספרו לנו מה האירוע, מתי ואיפה הוא מתקיים, כמה משתתפים צפויים, ואם ההרצאה באולם, מרחוק או בשילוב של השניים.",
+  ),
   form: {
     ariaLabel: draft("טופס הזמנת הרצאה"),
     requiredNote: draft("שדות המסומנים בכוכבית הם שדות חובה"),

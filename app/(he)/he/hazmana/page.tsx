@@ -16,6 +16,8 @@ export default function Page() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16 md:py-24">
       <PageIntro title={p.title} intro={p.intro} />
+      {/* How a quote works: what the fee depends on and what to send. No reply time. */}
+      {p.quoteNote ? <p data-quote-note className="mt-6 text-lg leading-relaxed text-brand-text-secondary">{p.quoteNote}</p> : null}
       <div className="mt-10">
         <HeBookingForm />
       </div>

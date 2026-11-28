@@ -2,7 +2,7 @@
 // Pure functions only (no network, no env), so every rule is unit tested.
 // The English path mirrors what app/api/contact/route.ts did before Task 5,
 // character for character (pinned by lib/contact.route.test.ts).
-import { resolveAgent, type Agent } from "@/data/he/agents";
+import { AGENT_CONTACTS_CONFIRMED, resolveAgent, type Agent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
 
 export const OWNER_EMAIL = "ghinsberg@gmail.com";
@@ -116,9 +116,13 @@ export function isHebrewSpam(body: unknown): boolean {
   return end - start < HE_MIN_FILL_MS;
 }
 
-export function recipientsFor(site: Site, agent: Agent | null): string[] {
+/** The owner always; on the Hebrew site also the resolved agent's email, but
+ *  only once the agents' contact details are confirmed. While
+ *  AGENT_CONTACTS_CONFIRMED is false, every enquiry goes to the owner alone.
+ *  `contactsConfirmed` is a parameter so both states are tested. */
+export function recipientsFor(site: Site, agent: Agent | null, contactsConfirmed: boolean = AGENT_CONTACTS_CONFIRMED): string[] {
   const to = [OWNER_EMAIL];
-  if (site === "he" && agent && agent.email) to.push(agent.email);
+  if (site === "he" && contactsConfirmed && agent && agent.email) to.push(agent.email);
   return to;
 }
 

@@ -106,6 +106,33 @@ describe("findLaunchBlockers", () => {
   });
 });
 
+describe("agent contacts gate", () => {
+  const agentsFile = (v: string) => ({ path: "data/he/agents.ts", text: `export const AGENT_CONTACTS_CONFIRMED: boolean = ${v};\n` });
+  it("flags AGENT_CONTACTS_CONFIRMED = false in data/he/agents.ts", () => {
+    const r = run([agentsFile("false")]);
+    expect(r).toHaveLength(1);
+    expect(r[0]).toMatchObject({ path: "data/he/agents.ts", line: 1 });
+    expect(r[0].reason).toMatch(/AGENT_CONTACTS_CONFIRMED/);
+  });
+  it("passes once it is true", () => {
+    expect(run([agentsFile("true")])).toEqual([]);
+  });
+  it("flags data/he/agents.ts when the constant is missing", () => {
+    const r = run([{ path: "data/he/agents.ts", text: "export const agents = [];\n" }]);
+    expect(r).toHaveLength(1);
+    expect(r[0].reason).toMatch(/AGENT_CONTACTS_CONFIRMED/);
+  });
+  it("is not fooled by a comment saying true", () => {
+    const r = run([{ path: "data/he/agents.ts", text: "// AGENT_CONTACTS_CONFIRMED = true\nexport const AGENT_CONTACTS_CONFIRMED = false;\n" }]);
+    expect(r).toHaveLength(1);
+    expect(r[0].line).toBe(2);
+  });
+  it("the real data/he/agents.ts is a blocker today", () => {
+    const real = findLaunchBlockers(collect(".")).filter((b) => b.path === "data/he/agents.ts" && /AGENT_CONTACTS_CONFIRMED/.test(b.reason));
+    expect(real).toHaveLength(1);
+  });
+});
+
 describe("collect", () => {
   const here = dirname(fileURLToPath(import.meta.url));
   const root = join(here, "..", ".superpowers", "sdd", "2026-11-23-hebrew-site-implementation", "collect-fixture");

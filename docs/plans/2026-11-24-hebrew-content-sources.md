@@ -209,6 +209,7 @@ Until 2026-11-24 each line kept `ph()` and showed a visible ⟦טיוטה⟧ sta
 | 23 | media `heIsraelMedia[1]` ynet: "בחזרה מטואיצ'י", גרסת המסך הגדול: "טיול בפארק לעומת המציאות" (https://www.ynet.co.il/articles/0,7340,L-5124308,00.html) | his agent's public page (gilataviv.co.il), "מה אמרו בתקשורת" | headline copied from his agent's public page; the article itself was not opened; Yossi to approve. A published headline about the film, not our copy: the film-once test exempts it explicitly. With it the film appears twice on the site (see "For Yossi to decide" 8) |
 | 24 | HELD BACK 2026-11-24, value now "": see "Held back until Yossi confirms", row H7 | | |
 | 25 | HELD BACK 2026-11-24, value now "": see "Held back until Yossi confirms", row H2 | | |
+| 26 | Agents' contact details (added 2026-11-28, benchmark item 1): Rafi Agiv, phone `077-7140000`, email `office@rafiagiv.co.il`, no WhatsApp; Gilat Aviv, agency `agency` "גילת אביב, סוכנות מרצים", phone and WhatsApp `052-9066775` (`972529066775`), email `info@gilataviv.co.il` | `data/he/agents.ts` agents[0], agents[1] (`phone`, `email`, `whatsapp`, `agency`) | Taken from the agent's own public business details; each agent to confirm before launch. Rafi: his business email signature. Gilat: her agency's public website contact details. `AGENT_CONTACTS_CONFIRMED = false` in the same file: while false the launch gate reports a blocker and enquiries go to the owner alone (`lib/contact.ts` recipientsFor). Set it to true only once both agents confirm; from then on each enquiry is also sent to the routed agent's email. |
 
 ## Held back until Yossi confirms
 
@@ -424,3 +425,19 @@ Yossi: "the list is very weak - omit it all together and upload all the logos of
 - The home proof strip now shows all twelve organisations in the English client list (`data/clients.ts`): Google, Apple, Microsoft, Coca-Cola, BMW, American Express, Citibank, BP, General Motors, MDRT, All Blacks, Singularity University. BP, MDRT, All Blacks and Singularity University were previously left out because the English FAQ sentence did not name them; they are on the English site's own logo wall.
 - Three more logos whose files are in `public/images/clients` but which the English list does not include: Jeunesse, Fuji Xerox, Sigma. Each file was viewed. Evidence on hand: Jeunesse appears on the stage in his own photos (Expo One); Fuji Xerox appears on his own client slide (`stage/logo-wall-stage.jpg`); Sigma has a logo file only. **For Yossi to confirm:** that each of the three is a client he wants shown.
 - His client slide (`stage/logo-wall-stage.jpg`) shows further logos for which the site has no logo file: Philips, P&G, IBM, Telstra, Hilton, Olympus, HP, Nokia, RE/MAX, AXA, Bayer, Bristol-Myers Squibb, AMP, Nikken, YPO. Not added; listed for Yossi.
+
+## Benchmark changes, 2026-11-28
+
+From the benchmark of Israeli speakers' sites (`reports/Israeli speaker sites benchmark.md` in the main repo, sections "The draft against the benchmark" and "Recommendations"). No other site's wording was used; every line below was written fresh. All values are `draft()`.
+
+### New strings (sources)
+
+| Key | Hebrew | English gloss | Source | Type |
+|---|---|---|---|---|
+| `data/he/agents.ts` agents[1].agency | גילת אביב, סוכנות מרצים | Gilat Aviv, speakers' agency | her agency's public website (Claim 26) | fact |
+| `data/he/booking.ts` agentCard.whatsappLabel | שליחת הודעה בוואטסאפ | Send a WhatsApp message | none | interface |
+| `data/he/booking.ts` agentCard.newWindow | נפתח בחלון חדש | Opens in a new window | none | interface (screen readers) |
+| `data/he/booking.ts` agentContact.whatsappText | שלום, אשמח לבדוק זמינות להרצאה של יוסי גינסברג. | Hello, I would like to check availability for a talk by Yossi Ghinsberg. | none; written fresh | interface (pre-filled WhatsApp line) |
+| `data/he/booking.ts` agentContact.callAria | התקשרות ל{name} | Call {agent name} | none | interface (accessible name, mobile bar) |
+| `data/he/booking.ts` agentContact.whatsappAria | הודעת וואטסאפ ל{name} | WhatsApp message to {agent name} | none | interface (accessible name, mobile bar) |
+| `data/he/booking.ts` quoteNote | המחיר משתנה לפי סוג האירוע, המיקום והפורמט. כדי שנוכל להכין הצעה, ספרו לנו מה האירוע, מתי ואיפה הוא מתקיים, כמה משתתפים צפויים, ואם ההרצאה באולם, מרחוק או בשילוב של השניים. | The fee varies with the type of event, the location and the format. So we can prepare a quote, tell us what the event is, when and where it takes place, how many people are expected, and whether the talk is in the room, remote or hybrid. | en/faq/page.tsx:23 ("Speaker fees vary by format, location, and event type ... a tailored proposal"); en/faq/page.tsx:31 (in-person, virtually, hybrid); en booking form fields (date, location, audience size, format: components/sections/BookingForm.tsx:282-385) | fact; no reply time (see Conflicts: 24 vs 48 hours) |

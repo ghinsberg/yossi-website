@@ -19,7 +19,7 @@ describe("HeAgentCard", () => {
     expect(g).not.toContain(rafi.nameHe);
   });
   it("renders no phone or email while they are null", () => {
-    const html = renderToStaticMarkup(<HeAgentCard agent={agents[0]} />);
+    const html = renderToStaticMarkup(<HeAgentCard agent={{ ...agents[0], phone: null, email: null, whatsapp: null }} />);
     expect(html).not.toContain("tel:");
     expect(html).not.toContain("@");
     expect(html).not.toContain(heBooking.agentCard.phoneLabel);
@@ -37,11 +37,60 @@ describe("HeAgentCard", () => {
   });
 });
 
+describe("HeAgentCard contact links", () => {
+  const rafi = resolveAgent("rafi");
+  const gilat = resolveAgent("gilat");
+  const r = renderToStaticMarkup(<HeAgentCard agent={rafi} />);
+  const g = renderToStaticMarkup(<HeAgentCard agent={gilat} />);
+  it("rafi: tel link and email, LTR in bdi; no WhatsApp button", () => {
+    expect(r).toContain('href="tel:+972777140000"');
+    expect(r).toContain('<bdi dir="ltr">077-7140000</bdi>');
+    expect(r).toContain('href="mailto:office@rafiagiv.co.il"');
+    expect(r).toContain('<bdi dir="ltr">office@rafiagiv.co.il</bdi>');
+    expect(r).not.toContain("wa.me");
+    expect(r).not.toContain("data-whatsapp");
+    expect(r).not.toContain(heBooking.agentCard.whatsappLabel);
+  });
+  it("gilat: tel link, WhatsApp button with the encoded opening line, email, agency", () => {
+    expect(g).toContain('href="tel:+972529066775"');
+    expect(g).toContain('<bdi dir="ltr">052-9066775</bdi>');
+    const wa = `https://wa.me/972529066775?text=${encodeURIComponent(heBooking.agentContact.whatsappText)}`;
+    expect(g).toContain(`href="${wa}"`);
+    expect(g).toContain(heBooking.agentCard.whatsappLabel);
+    expect(g).toContain('rel="noopener noreferrer"');
+    expect(g).toContain(heBooking.agentCard.newWindow);
+    expect(g).toContain('href="mailto:info@gilataviv.co.il"');
+    expect(g).toContain(gilat.agency!);
+  });
+  it("neither agent's details appear in the other's card", () => {
+    for (const v of [gilat.phone!, gilat.email!, gilat.whatsapp!]) expect(r).not.toContain(v);
+    for (const v of [rafi.phone!, rafi.email!]) expect(g).not.toContain(v);
+  });
+});
+
+describe("booking page quote note", () => {
+  const html = renderToStaticMarkup(<BookingPage />);
+  it("shows what the fee depends on and what to send, above the form", () => {
+    expect(heBooking.quoteNote).not.toBe("");
+    expect(html).toContain(heBooking.quoteNote);
+    expect(html.indexOf("data-quote-note")).toBeLessThan(html.indexOf("<form"));
+  });
+  it("promises no reply time", () => {
+    expect(heBooking.quoteNote).not.toMatch(/\d+\s*שעות|24|48/);
+  });
+});
+
 describe("HeBookingForm (server render)", () => {
   const html = renderToStaticMarkup(<HeBookingForm />);
-  it("renders no agent on the server (the tag is only known in the browser)", () => {
-    expect(html).not.toContain("data-agent-card");
-    for (const a of agents) expect(html).not.toContain(a.nameHe);
+  it("renders the default agent (rafi) on the server, and nothing of gilat", () => {
+    const [rafi, gilat] = agents;
+    expect(html).toContain('data-agent="rafi"');
+    expect(html).toContain(rafi.nameHe);
+    expect(html).toContain('href="tel:+972777140000"');
+    expect(html).not.toContain(gilat.nameHe);
+    expect(html).not.toContain(gilat.phone!);
+    expect(html).not.toContain(gilat.email!);
+    expect(html).not.toContain("wa.me");
   });
   it("has the eight fields and no budget field", () => {
     for (const n of ["name", "organisation", "phone", "email", "eventDate", "eventLocation", "audienceSize", "message"]) {
@@ -200,6 +249,10 @@ describe("source hygiene for the new Hebrew UI files", () => {
     "components/he/HeBookingForm.tsx",
     "components/he/HeAgentCard.tsx",
     "components/he/AgentTagCapture.tsx",
+    "components/he/HeMobileCTA.tsx",
+    "components/he/useAgent.ts",
+    "components/he/ContactIcons.tsx",
+    "lib/he/contactLinks.ts",
     "app/(he)/he/hazmana/page.tsx",
     "lib/contact.ts",
     "lib/he/agentTag.ts",

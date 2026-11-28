@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import HeAgentCard from "@/components/he/HeAgentCard";
-import { DEFAULT_AGENT_TAG, resolveAgent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
 import { EMAIL_RE, HE_HONEYPOT_FIELD, HE_MIN_FILL_MS } from "@/lib/contact";
 import { captureAgentTag } from "@/lib/he/agentTag";
+import { useAgent } from "@/components/he/useAgent";
 import { captureAndGetUTM, clearUTM } from "@/lib/utm";
 
 type FieldName = keyof typeof heBooking.form.fields;
@@ -29,8 +29,6 @@ const ORDER: FieldName[] = ["name", "organisation", "phone", "email", "eventDate
 const inputStyles =
   "w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-hidden focus:border-brand-gold-light focus:ring-2 focus:ring-brand-gold-light transition";
 const labelStyles = "block text-sm font-medium text-brand-text-secondary mb-2";
-
-const subscribeNever = () => () => {};
 
 export function validateHeForm(v: Values): Errors {
   const e = heBooking.form.errors;
@@ -113,11 +111,9 @@ export default function HeBookingForm() {
   }, []);
   const f = heBooking.form;
 
-  // The tag lives in the URL or sessionStorage, which the server cannot see, so
-  // the server snapshot is null (no agent rendered) and the browser resolves it
-  // on hydration. Unknown or missing tags fall back to the default agent.
-  const tag = useSyncExternalStore(subscribeNever, () => captureAgentTag() || DEFAULT_AGENT_TAG, () => null);
-  const agent = tag === null ? null : resolveAgent(tag);
+  // The server renders the default agent; the browser switches to the tagged
+  // agent right after hydration (see useAgent).
+  const agent = useAgent();
 
   function onChange(e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) {
     const { name, value } = e.target;
@@ -206,7 +202,7 @@ export default function HeBookingForm() {
 
   return (
     <div>
-      {agent ? <HeAgentCard agent={agent} /> : null}
+      <HeAgentCard key={agent.tag} agent={agent} />
       <form ref={formRef} method="post" onSubmit={onSubmit} noValidate aria-label={f.ariaLabel} className="relative">
         <p className="text-sm text-brand-text-secondary mb-6">{f.requiredNote}</p>
         {errorSummaryFor(attempt, summaryCount)}

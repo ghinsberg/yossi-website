@@ -6,6 +6,8 @@
 //  d. any Hebrew character in components/he or app/(he) (comments included)
 //  e. any Hebrew character in a .json, .md, .mdx, .css or .js file under the
 //     three directories
+//  f. AGENT_CONTACTS_CONFIRMED in data/he/agents.ts not set to true (the
+//     agents' phone, WhatsApp and email are drafts until each agent confirms)
 // "Hebrew" includes the presentation forms (U+FB1D-FB4F) and \uXXXX or
 // \u{...} escapes that spell a Hebrew code point.
 // Pure detection lives in findLaunchBlockers and collect so both can be unit tested.
@@ -103,6 +105,17 @@ export function findLaunchBlockers(files) {
       const before = code.slice(0, m.index);
       if (/function\s+$/.test(before)) continue;
       out.push({ path, line: lineOf(text, m.index), reason: `${m[1]}( draft text still present` });
+    }
+    // f. agents' contact details not yet confirmed
+    if (path === "data/he/agents.ts") {
+      const m = code.match(/\bexport\s+const\s+AGENT_CONTACTS_CONFIRMED\b[^=]*=\s*(true|false)\b/);
+      if (!m || m[1] !== "true") {
+        out.push({
+          path,
+          line: m ? lineOf(text, m.index) : 1,
+          reason: "AGENT_CONTACTS_CONFIRMED is not true: agent contact details not yet confirmed by each agent",
+        });
+      }
     }
     // c. bare Hebrew literals in data
     if (isData) {

@@ -9,13 +9,42 @@ export type Agent = {
   nameHe: string;
   agency: string | null;
   email: string | null;
+  /** As the agent writes it, local Israeli form (e.g. 052-1234567). */
   phone: string | null;
+  /** WhatsApp number in international form, digits only, no plus sign. */
+  whatsapp: string | null;
 };
 
-// Contact details stay null until each agent confirms what may be published.
+/**
+ * False until each agent confirms the contact details below. While false:
+ * the launch gate (scripts/check-he-launch.mjs) reports a blocker, and booking
+ * enquiries go to the owner alone (lib/contact.ts recipientsFor). The details
+ * are DRAFT, taken from each agent's own public business details; see the
+ * source map, "Claims for Yossi to confirm".
+ */
+export const AGENT_CONTACTS_CONFIRMED: boolean = false;
+
 export const agents: Agent[] = [
-  { tag: "rafi", name: "Rafi Agiv", nameHe: draft("רפי אגיב"), agency: null, email: null, phone: null },
-  { tag: "gilat", name: "Gilat Aviv", nameHe: draft("גילת אביב"), agency: null, email: null, phone: null },
+  {
+    tag: "rafi",
+    name: "Rafi Agiv",
+    nameHe: draft("רפי אגיב"),
+    agency: null,
+    // From his business email signature. No WhatsApp number is known.
+    email: "office@rafiagiv.co.il",
+    phone: "077-7140000",
+    whatsapp: null,
+  },
+  {
+    tag: "gilat",
+    name: "Gilat Aviv",
+    nameHe: draft("גילת אביב"),
+    // From her agency's public website contact details.
+    agency: draft("גילת אביב, סוכנות מרצים"),
+    email: "info@gilataviv.co.il",
+    phone: "052-9066775",
+    whatsapp: "972529066775",
+  },
 ];
 
 export const DEFAULT_AGENT_TAG = "rafi";

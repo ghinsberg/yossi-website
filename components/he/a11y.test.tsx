@@ -15,7 +15,9 @@ import PratiyutPage, { metadata as priMeta } from "@/app/(he)/he/pratiyut/page";
 import NotFound from "@/app/(he)/he/not-found";
 import HeHeader from "./HeHeader";
 import HeFooter from "./HeFooter";
-import HeMobileCTA from "./HeMobileCTA";
+import HeMobileCTA, { MobileBar } from "./HeMobileCTA";
+import { resolveAgent } from "@/data/he/agents";
+import { heBooking } from "@/data/he/booking";
 import { heLegal } from "@/data/he/legal";
 import { PLACEHOLDER_MARK, heSite } from "@/data/he/site";
 import HeDraftBanner from "./HeDraftBanner";
@@ -109,6 +111,40 @@ describe("header", () => {
   });
   it("labels every nav landmark", () => {
     for (const nav of html.match(/<nav\b[^>]*>/g)!) expect(nav).toContain("aria-label=");
+  });
+});
+
+describe("mobile bar: agent call and WhatsApp buttons", () => {
+  const rafi = resolveAgent("rafi");
+  const gilat = resolveAgent("gilat");
+  const links = (html: string) => html.match(/<a\b[^>]*>/g) ?? [];
+  it("server render is the default agent: booking link and a named call button, no WhatsApp", () => {
+    const html = renderToStaticMarkup(<HeMobileCTA />);
+    expect(html).toContain('data-agent-bar="rafi"');
+    const call = links(html).find((l) => l.includes('href="tel:'))!;
+    expect(call).toContain('href="tel:+972777140000"');
+    expect(call).toContain(`aria-label="${heBooking.agentContact.callAria.replace("{name}", rafi.nameHe)}"`);
+    expect(html).not.toContain("wa.me");
+    expect(html).toContain('href="/hazmana"');
+  });
+  it("gilat: call and WhatsApp buttons, each a real link with a Hebrew accessible name", () => {
+    const html = renderToStaticMarkup(<MobileBar agent={gilat} />);
+    const call = links(html).find((l) => l.includes('href="tel:'))!;
+    expect(call).toContain('href="tel:+972529066775"');
+    expect(call).toMatch(/aria-label="[^"]*[֐-׿][^"]*"/);
+    const wa = links(html).find((l) => l.includes("wa.me"))!;
+    expect(wa).toContain(`href="https://wa.me/972529066775?text=${encodeURIComponent(heBooking.agentContact.whatsappText)}"`);
+    expect(wa).toContain(gilat.nameHe);
+    expect(wa).toMatch(/aria-label="[^"]*[֐-׿][^"]*"/);
+    expect(html).not.toContain(rafi.phone!);
+  });
+  it("icon buttons are at least 44px and their icons are hidden from assistive tech", () => {
+    const html = renderToStaticMarkup(<MobileBar agent={gilat} />);
+    for (const l of links(html).filter((x) => x.includes("tel:") || x.includes("wa.me"))) {
+      expect(l).toMatch(/min-w-\[(4[4-9]|[5-9]\d)px\]/);
+      expect(l).toMatch(/min-h-\[(4[4-9]|[5-9]\d)px\]/);
+    }
+    for (const svg of html.match(/<svg\b[^>]*>/g)!) expect(svg).toContain('aria-hidden="true"');
   });
 });
 
