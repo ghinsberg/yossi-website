@@ -114,8 +114,12 @@ describe("home proof strip", () => {
     const names = new Set(clients.map((c) => c.name));
     for (const c of heExtraClients) {
       expect(names.has(c.name), c.name).toBe(false);
-      expect(existsSync(`public/images/clients/${c.slug}.${c.ext}`), c.slug).toBe(true);
     }
+  });
+  it("every logo shown on the Hebrew wall has a light tile on disk", () => {
+    const shown = [...clients.filter((c) => (heProofClientNames as readonly string[]).includes(c.name)), ...heExtraClients];
+    expect(shown).toHaveLength(26);
+    for (const c of shown) expect(existsSync(`public/images/clients-light/${c.slug}.png`), c.slug).toBe(true);
   });
   it("every client name exists in the English client list", () => {
     expect(heProofClientNames.length).toBeGreaterThan(0);

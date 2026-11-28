@@ -481,3 +481,11 @@ The booking card and the mobile bar's call and WhatsApp buttons render only in t
 |---|---|---|---|
 | `data/he/booking.ts` noscript (new) | כדי לשלוח את הטופס ולראות את פרטי הנציג, יש להפעיל JavaScript בדפדפן. | To send the form and see the agent's details, turn on JavaScript in the browser. | interface; inside `<noscript>` in the agent card's slot |
 | `data/he/booking.ts` form.fields.message.placeholder (changed) | מה האירוע, באולם או מרחוק, ומה חשוב לכם שיקרה בו (was "מה האירוע, ומה חשוב לכם שיקרה בו") | What the event is, in the room or remote, and what matters to you that happens in it | interface; the form has no format field and the FAQ asks visitors to give the format |
+
+
+## More client logos, 2026-11-28 (Yossi's instruction)
+
+Yossi, on the organisations shown on his own client slide (`stage/logo-wall-stage.jpg`): "The internationally recognized ones do insert but Nikken, AMP, and Telstra are not known in Israel - omit."
+- Added to the home logo wall: IBM, HP, Philips, Nokia, P&G, Hilton, AXA, Bayer, Bristol Myers Squibb, Olympus, RE/MAX. Source for each being a client: his own client slide, by his instruction. Logo tiles: PNG renderings of the companies' logo files on Wikimedia Commons (`Philips logo new.svg`, `P&G logo.svg`, `IBM logo.svg`, `HiltonHotelsLogo.svg`, `Olympus Corporation logo.svg`, `HP logo 2012.svg`, `Nokia wordmark.svg`, `REMAX logo.svg`, `AXA Logo.svg`, `Logo Bayer.svg`, `Bristol-Myers Squibb logo (2020).svg`), each viewed, placed on a white tile in `public/images/clients/`.
+- Not added: Nikken, AMP, Telstra (his instruction). YPO: no real logo file exists; `public/images/logos/ypo.svg` is typed text, not the organisation's mark. Waiting for a real logo from Yossi.
+- The wall now shows 26 organisations. These logos are the companies' trademarks, shown to say he has spoken for them.

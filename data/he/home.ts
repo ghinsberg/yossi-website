@@ -31,6 +31,22 @@ export const heExtraClients = [
   { name: "Jeunesse", slug: "jeunesse", ext: "png" },
   { name: "Fuji Xerox", slug: "fuji-xerox", ext: "png" },
   { name: "Sigma", slug: "sigma", ext: "png" },
+  // Added 2026-11-28 on Yossi's instruction: the internationally recognised
+  // organisations from his own client slide (stage/logo-wall-stage.jpg). He
+  // asked to omit Nikken, AMP and Telstra (not known in Israel). Logo tiles were
+  // rendered from Wikimedia Commons files and each was viewed. YPO is not here:
+  // no real YPO logo file exists (the one in images/logos is typed text).
+  { name: "IBM", slug: "ibm", ext: "png" },
+  { name: "HP", slug: "hp", ext: "png" },
+  { name: "Philips", slug: "philips", ext: "png" },
+  { name: "Nokia", slug: "nokia", ext: "png" },
+  { name: "P&G", slug: "pg", ext: "png" },
+  { name: "Hilton", slug: "hilton", ext: "png" },
+  { name: "AXA", slug: "axa", ext: "png" },
+  { name: "Bayer", slug: "bayer", ext: "png" },
+  { name: "Bristol Myers Squibb", slug: "bms", ext: "png" },
+  { name: "Olympus", slug: "olympus", ext: "png" },
+  { name: "RE/MAX", slug: "remax", ext: "png" },
 ] as const;
 
 export const heHome = {

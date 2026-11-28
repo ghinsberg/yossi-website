@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Button from "@/components/ui/Button";
-import LogoWall from "@/components/ui/LogoWall";
+import HeLogoWall from "@/components/he/HeLogoWall";
 import HeText from "@/components/he/HeText";
 import HeVideoEmbed from "@/components/he/HeVideoEmbed";
 import { EndorsementFigure } from "@/components/he/EndorsementList";
@@ -73,15 +73,13 @@ export default function HeHome() {
         </section>
       ) : null}
 
-      {/* Proof strip: logos only, so the strip runs left-to-right like the English one (its marquee assumes LTR). */}
-      <section className="border-y border-brand-gold/20 py-12">
-        <div className="max-w-7xl mx-auto px-6">
-          <h2 className="text-xl md:text-2xl font-heading font-bold text-brand-text mb-8 text-center">{h.proof.title}</h2>
-          <div dir="ltr">
-            <LogoWall items={proofClients} variant="clients" />
-          </div>
+      {/* Proof: client logos on one light band (26 organisations, in colour). */}
+      <section className="bg-brand-light-bg py-12 md:py-16">
+        <div className="max-w-6xl mx-auto px-6">
+          <h2 className="text-xl md:text-2xl font-heading font-bold text-brand-bg mb-8 md:mb-10 text-center">{h.proof.title}</h2>
+          <HeLogoWall items={proofClients} />
           {h.proof.israelLine ? (
-            <p className="mt-8 text-center text-lg text-brand-text-secondary">
+            <p className="mt-8 text-center text-lg text-brand-bg">
               <HeText>{h.proof.israelLine}</HeText>
             </p>
           ) : null}
