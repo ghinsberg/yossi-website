@@ -558,3 +558,8 @@ Yossi: "Do the same format for both agents - I'll give you the whatsapp number a
 | `data/he/booking.ts` noscript (changed) | ...בטלפון או באימייל שמופיעים למעלה. (was "...שלמעלה.") | ...by the phone or email shown above. | | interface |
 | `data/he/faq.ts` "how to book" (changed) | see the FAQ table | | owner's instruction | fact (owner's instruction) |
 | `data/he/thanks.ts` body, `data/he/legal.ts` privacy.form[2] (unchanged) | | | true only once `AGENT_CONTACTS_CONFIRMED` is true; a code comment beside each, and the launch gate, say so | |
+
+
+## First approved string, 2026-11-28
+
+Home, logo wall heading (`heHome.proof.title`): "בין הארגונים שיוסי הרצה בהם בארץ וברחבי העולם". Yossi wrote this wording himself. It is marked `ok()`: the first string on the site approved by him. It replaces the draft "בין הארגונים שיוסי הרצה בהם ברחבי העולם".

@@ -1,4 +1,4 @@
-import { draft } from "./site";
+import { draft, ok } from "./site";
 
 // Home page strings. Every fact here traces to the English site; the source
 // map is docs/plans/2026-11-24-hebrew-content-sources.md. Every line is draft();
@@ -70,7 +70,8 @@ export const heHome = {
     // 2026-11-28 (benchmark item 6, review wording): says these are
     // organisations abroad, so an Israeli reader does not take the strip for a
     // local client list. No count.
-    title: draft("בין הארגונים שיוסי הרצה בהם ברחבי העולם"),
+    // Yossi's own wording, given 2026-11-28. Approved text: ok(), not draft().
+    title: ok("בין הארגונים שיוסי הרצה בהם בארץ וברחבי העולם"),
     // Israeli organisations, from a document in his files (census 2026-11-23).
     // Not yet confirmed by Yossi; each name is a row on the story page's list.
     // Removed 2026-11-28 with the Israeli list (Yossi's instruction).
