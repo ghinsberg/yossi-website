@@ -36,7 +36,7 @@ export default function Page() {
             </div>
           </section>
         </div>
-        <figure className="mx-auto w-full max-w-xs md:max-w-none">
+        <figure className="order-first md:order-none mx-auto w-full max-w-xs md:max-w-none">
           <Image
             src="/images/books/jungle-book-usa.jpg"
             alt={s.book.imageAlt}
