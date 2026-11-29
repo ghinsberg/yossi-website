@@ -568,3 +568,11 @@ Home, logo wall heading (`heHome.proof.title`): "בין הארגונים שיו�
 ## 1981 rescue photo removed, 2026-11-29 (Yossi's instruction)
 
 Yossi, on the photo beside the book paragraph on the story page (`adventure/rescue-1981.jpg`): "my image is miserable literally and 40 something years later not that relevant". The photo, its alt text and its caption are removed from the Hebrew site. Nothing replaces it: the only book images on file are English-language covers built around the film's actor, and whether the film appears at all is still his decision. Do not use the 1981 rescue photo on the Hebrew site again.
+
+## Film poster as the story page's hero, 2026-11-29 (Yossi's instruction)
+
+Yossi: "i'd like to have a picture of daniel poster of the movie - Big Hero Straight as they open - movie poster ... the left one".
+- The story page now opens with the Jungle film poster (`public/images/books/jungle-book-usa.jpg`, viewed: Daniel Radcliffe, bearded, in a checked shirt, standing in the jungle, the title JUNGLE in orange), large, beside the page title and the book paragraph. Caption "כרזת הסרט Jungle, 2017" (year from the English site). The same file is already used on the English site.
+- This settles the open proposal about the film: it is in, by his decision. The film sentence stays; the film is confined to the story page's book section (a test enforces it). Proposal 1 is closed.
+- Note for Yossi (Vandam's view, recorded): the first face on his story page is now the actor's, not his. He chose this knowingly; the stage photos of him follow lower on the page and on the home page.
+- The poster is the film distributor's artwork. It is shown on the English site already; continued use is Yossi's call.

@@ -18,13 +18,15 @@ export const heStory = {
     body: draft(
       "ב-1981, בגיל 22, יצא יוסי למסע באמזונס של בוליביה, מצא את עצמו לבד בנבכי הג'ונגל ושרד כנגד כל הסיכויים. את הסיפור כתב בספר \"בחזרה מטואיצ'י\", שיצא בעברית ב-1985 וקיבל בישראל מעמד של ספר קאלט. את החלק הזה אתם מכירים. העמוד הזה מתחיל איפה שהספר נגמר.",
     ),
-    // Proposal: whether the film appears on the Hebrew site is Yossi's call.
+    // The film is in, by Yossi's decision (2026-11-29): he asked for the Jungle
+    // film poster as the big image at the top of this page.
     film: draft("ב-2017 הספר הפך לסרט הוליוודי, Jungle, בכיכובו של דניאל רדקליף."),
-    // The 1981 rescue photo was removed on Yossi's instruction (2026-11-29):
-    // "my image is miserable literally and 40 something years later not that
-    // relevant". Keys kept for the copy deck; values blank.
-    imageAlt: "",
-    imageCaption: "",
+    // The image is the film poster, public/images/books/jungle-book-usa.jpg (the
+    // one he chose: "the left one"). It replaces the 1981 rescue photo, which he
+    // removed the same day ("my image is miserable literally and 40 something
+    // years later not that relevant"). Do not bring the 1981 photo back.
+    imageAlt: draft("כרזת הסרט Jungle: דניאל רדקליף, מזוקן ובחולצה משובצת, עומד בג'ונגל ומביט למעלה"),
+    imageCaption: draft("כרזת הסרט Jungle, 2017"),
   },
   stage: {
     title: draft("הבמה"),

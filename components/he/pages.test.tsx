@@ -116,11 +116,16 @@ describe("pages with content", () => {
 });
 
 describe("story and thanks", () => {
-  it("story has one h1, no placeholders, and the film once", () => {
+  it("story has one h1, no placeholders, the film poster at the top, and not the 1981 photo", () => {
     const html = renderToStaticMarkup(<HasipurPage />);
     expect(count(html, "<h1")).toBe(1);
     expect(html).not.toContain("data-placeholder");
-    expect(count(html, "רדקליף")).toBe(1);
+    // The film sentence and the poster's alt text.
+    expect(count(html, "רדקליף")).toBe(2);
+    expect(html).toContain("jungle-book-usa.jpg");
+    expect(html).not.toContain("rescue-1981");
+    // The poster comes before the stage section.
+    expect(html.indexOf("jungle-book-usa.jpg")).toBeLessThan(html.indexOf(heStory.stage.title));
   });
   it("story shows no Israeli list and no empty heading where it was (removed 2026-11-28)", () => {
     const html = renderToStaticMarkup(<HasipurPage />);

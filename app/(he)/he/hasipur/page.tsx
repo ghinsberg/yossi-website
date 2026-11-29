@@ -22,17 +22,37 @@ const israel = s.stage.israel.filter((line) => line.trim() !== "");
 
 export default function Page() {
   return (
-    <div className="max-w-3xl mx-auto px-6 py-16 md:py-24">
-      <PageIntro title={s.title} />
-
-      <section className="mt-12">
-        <h2 className={h2}>{s.book.title}</h2>
-        {/* No photo here: Yossi removed the 1981 rescue picture (2026-11-29). */}
-        <div className="mt-6">
-          <p className="text-lg leading-relaxed text-brand-text-secondary"><HeText>{s.book.body}</HeText></p>
-          <p className={body}><HeText>{s.book.film}</HeText></p>
+    <div className="py-16 md:py-24">
+      {/* Hero: the film poster, large, beside the title and the book paragraph
+          (Yossi, 2026-11-29: the Jungle poster as a big hero as the page opens). */}
+      <div className="max-w-5xl mx-auto px-6 grid gap-10 md:grid-cols-[1fr_minmax(0,22rem)] md:gap-14 items-start">
+        <div>
+          <PageIntro title={s.title} />
+          <section className="mt-12">
+            <h2 className={h2}>{s.book.title}</h2>
+            <div className="mt-6">
+              <p className="text-lg leading-relaxed text-brand-text-secondary"><HeText>{s.book.body}</HeText></p>
+              <p className={body}><HeText>{s.book.film}</HeText></p>
+            </div>
+          </section>
         </div>
-      </section>
+        <figure className="mx-auto w-full max-w-xs md:max-w-none">
+          <Image
+            src="/images/books/jungle-book-usa.jpg"
+            alt={s.book.imageAlt}
+            width={646}
+            height={956}
+            priority
+            sizes="(min-width: 768px) 22rem, 20rem"
+            className="w-full h-auto rounded-xl"
+          />
+          {s.book.imageCaption ? (
+            <figcaption className={caption}><HeText>{s.book.imageCaption}</HeText></figcaption>
+          ) : null}
+        </figure>
+      </div>
+
+      <div className="max-w-3xl mx-auto px-6">
 
       <section className="mt-16">
         <h2 className={h2}>{s.stage.title}</h2>
@@ -101,6 +121,7 @@ export default function Page() {
         <Button variant="outline" size="lg" href={s.cta.talksHref}>
           {s.cta.talks}
         </Button>
+      </div>
       </div>
     </div>
   );

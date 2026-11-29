@@ -223,10 +223,12 @@ describe("the film", () => {
   // "הסרט" as a whole word: "הסרטונים" (videos) is not the film.
   // "הוליווד" too: the sentence follows Yossi's own term for it, "סרט הוליוודי".
   const FILM = /רדקליף|(?<!the )Jungle|(^|[^א-ת])הסרט($|[^א-ת])|סרט קולנוע|הוליווד/;
-  it("is mentioned in exactly one string we wrote on the whole Hebrew site: the story proposal", () => {
+  // Yossi, 2026-11-29: the film is in, with its poster at the top of the story
+  // page. So the film lives in the story page's book section and nowhere else.
+  it("is mentioned only in the story page's book section: the sentence, the poster's alt text and its caption", () => {
     expect(Object.keys(modules).length).toBeGreaterThanOrEqual(10);
     const hits = strings.filter((s) => FILM.test(s) && !headlines.has(s));
-    expect(hits).toEqual([heStory.book.film]);
+    expect([...hits].sort()).toEqual([heStory.book.film, heStory.book.imageAlt, heStory.book.imageCaption].sort());
     expect(heStory.book.film).not.toContain(PLACEHOLDER_MARK);
   });
   // The first ynet headline is about the film, so the film appears twice on the
