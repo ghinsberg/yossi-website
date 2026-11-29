@@ -20,8 +20,11 @@ export const heStory = {
     ),
     // Proposal: whether the film appears on the Hebrew site is Yossi's call.
     film: draft("ב-2017 הספר הפך לסרט הוליוודי, Jungle, בכיכובו של דניאל רדקליף."),
-    imageAlt: draft("יוסי הצעיר, רזה ומזוקן, בחולצה משובצת ובמכנסיים קרועים, עומד על חול בשולי היער"),
-    imageCaption: draft("אחרי החילוץ, בוליביה, 1981"),
+    // The 1981 rescue photo was removed on Yossi's instruction (2026-11-29):
+    // "my image is miserable literally and 40 something years later not that
+    // relevant". Keys kept for the copy deck; values blank.
+    imageAlt: "",
+    imageCaption: "",
   },
   stage: {
     title: draft("הבמה"),

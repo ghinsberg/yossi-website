@@ -27,22 +27,10 @@ export default function Page() {
 
       <section className="mt-12">
         <h2 className={h2}>{s.book.title}</h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-[1fr_10rem] items-start">
-          <div>
-            <p className="text-lg leading-relaxed text-brand-text-secondary"><HeText>{s.book.body}</HeText></p>
-            <p className={body}><HeText>{s.book.film}</HeText></p>
-          </div>
-          <figure className="mx-auto w-40">
-            <Image
-              src="/images/adventure/rescue-1981.jpg"
-              alt={s.book.imageAlt}
-              width={425}
-              height={638}
-              sizes="10rem"
-              className="w-full h-auto rounded-xl"
-            />
-            <figcaption className={caption}><HeText>{s.book.imageCaption}</HeText></figcaption>
-          </figure>
+        {/* No photo here: Yossi removed the 1981 rescue picture (2026-11-29). */}
+        <div className="mt-6">
+          <p className="text-lg leading-relaxed text-brand-text-secondary"><HeText>{s.book.body}</HeText></p>
+          <p className={body}><HeText>{s.book.film}</HeText></p>
         </div>
       </section>
 

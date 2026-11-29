@@ -563,3 +563,8 @@ Yossi: "Do the same format for both agents - I'll give you the whatsapp number a
 ## First approved string, 2026-11-28
 
 Home, logo wall heading (`heHome.proof.title`): "בין הארגונים שיוסי הרצה בהם בארץ וברחבי העולם". Yossi wrote this wording himself. It is marked `ok()`: the first string on the site approved by him. It replaces the draft "בין הארגונים שיוסי הרצה בהם ברחבי העולם".
+
+
+## 1981 rescue photo removed, 2026-11-29 (Yossi's instruction)
+
+Yossi, on the photo beside the book paragraph on the story page (`adventure/rescue-1981.jpg`): "my image is miserable literally and 40 something years later not that relevant". The photo, its alt text and its caption are removed from the Hebrew site. Nothing replaces it: the only book images on file are English-language covers built around the film's actor, and whether the film appears at all is still his decision. Do not use the 1981 rescue photo on the Hebrew site again.
