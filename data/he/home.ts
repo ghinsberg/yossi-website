@@ -56,7 +56,7 @@ export const heHome = {
   hero: {
     title: draft("מכירים את הסיפור. עכשיו תכירו את מה שבא אחריו."),
     sub: draft(
-      "יוסי גינסברג מרצה לארגונים ולכנסים, בעברית ובאנגלית. הוא מדבר על מנהיגות כשאין ודאות, על חוסן ועל התמודדות עם מצבי לחץ ומשברים, מתוך מה שלמד בג'ונגל ובעשורים שאחריו.",
+      "יוסי גינסברג מרצה לארגונים ולכנסים כבר 25 שנה, בארץ וביותר מ-30 מדינות. הוא מדבר על מנהיגות כשאין ודאות, על חוסן ועל התמודדות עם מצבי לחץ ומשברים, מתוך מה שלמד בג'ונגל ובעשורים שאחריו.",
     ),
     primaryCta: draft("הזמנת הרצאה"),
     secondaryCta: draft("צפייה בסרטונים"),
@@ -96,6 +96,39 @@ export const heHome = {
     ),
     cta: draft("הסיפור המלא"),
     href: "/hasipur",
+    // Added 2026-11-30: the three pages about what came after.
+    linksTitle: draft("ועוד:"),
+    links: [
+      { label: draft("מעבר לבמה: צ'אלאלאן, השגרירות והקהילה"), href: "/meever-labama" },
+      { label: draft("חוקי הג'ונגל, עם המוזיקה המקורית"), href: "/hukei-hajungle" },
+      { label: draft("שתי הטכניקות לכיבוי הלחץ"), href: "/shtei-hatechnikot" },
+    ] as { label: string; href: string }[],
+  },
+  // Added 2026-11-30 (owner: "a hero's journey led by a hero"). The film, from
+  // components/sections/FilmSection.tsx and en/story. The clip is
+  // public/videos/the-ants.mp4 (47 s, viewed; transcribed with Whisper: no
+  // dialogue, only cries), so it plays here; its poster is the on-set photo.
+  film: {
+    title: draft("הסיפור הפך לסרט הוליוודי."),
+    body: draft("ב-2017 ביים גרג מקלין את Jungle, ודניאל רדקליף גילם בו את יוסי."),
+    festival: draft("הסרט פתח את פסטיבל הסרטים הבינלאומי של מלבורן."),
+    videoLabel: draft("קטע מהסרט Jungle, בלי דיאלוג"),
+    caption: draft("קטע מהסרט. בתמונה: יוסי ודניאל רדקליף על הסט, 2016."),
+    cta: draft("הטריילר וקטעים נוספים"),
+    href: "/video",
+  },
+  // Added 2026-11-30. One fact per line, quiet type (owner's tone). Figures:
+  // owner-confirmed 2026-11-30 (25 years, more than 30 countries, MDRT 6,000);
+  // CoreNet from en/story ("6.6 / 7.0, CoreNet Global rating"); the three names
+  // from en/story ("Clinton · Branson · Taleb, Same programmes"). No rank.
+  stature: {
+    title: draft("על הבמות בעולם"),
+    lines: [
+      draft("25 שנה על במות, ביותר מ-30 מדינות."),
+      draft("הבמה הראשית של כנס MDRT, מיאמי ביץ', 2025. 6,000 איש באולם."),
+      draft("דירוג 6.6 מתוך 7.0 ב-CoreNet Global."),
+      draft("באותן תוכניות הופיעו גם ביל קלינטון, ריצ'רד ברנסון ונסים טאלב."),
+    ] as string[],
   },
   keynotes: {
     title: draft("ההרצאות"),

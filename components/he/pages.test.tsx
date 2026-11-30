@@ -59,7 +59,8 @@ describe("pages with content", () => {
   }
   it("hartzaot renders every keynote with its English name in a Latin-isolated bdi", () => {
     const html = renderToStaticMarkup(<HartzaotPage />);
-    expect(count(html, "<li")).toBe(heKeynotes.length);
+    // One card per talk (each card also lists what it solves, and the page has three format cards).
+    expect(count(html, 'class="rounded-2xl border border-brand-gold/20 bg-brand-surface/30 p-6 md:p-8"')).toBe(heKeynotes.length);
     for (const k of heKeynotes) expect(html).toContain(`<bdi lang="en">${k.titleEn}</bdi>`);
   });
   it("hamlatzot renders every endorsement with the translated-from-English note", () => {
@@ -68,11 +69,12 @@ describe("pages with content", () => {
     expect(count(html, heEndorsementsPage.translatedNote)).toBe(heEndorsements.length);
     for (const e of heEndorsements) expect(html).toContain(`<bdi>${e.organization.replace("&", "&amp;")}</bdi>`);
   });
-  it("video renders one embed per clip, the Israeli group first, then the world group", () => {
+  it("video renders one embed per clip, the Israeli group first, then the world group, then the film", () => {
     const html = renderToStaticMarkup(<VideoPage />);
     expect(count(html, "<iframe")).toBe(heVideos.length);
-    expect(count(html, "<h2")).toBe(2);
+    expect(count(html, "<h2")).toBe(3);
     expect(html.indexOf(heVideosPage.hebrewHeading)).toBeLessThan(html.indexOf(heVideosPage.englishHeading));
+    expect(html.indexOf("embed/BDGQx1V1MK0")).toBeLessThan(html.indexOf("embed/Zlztb8QXGTg"));
     expect(html.indexOf("embed/4nKdAjljNhU")).toBeLessThan(html.indexOf("embed/BDGQx1V1MK0"));
     expect(heVideosPage.hebrewHeading).not.toBe("בעברית");
   });

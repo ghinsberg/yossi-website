@@ -5,6 +5,7 @@ import ListOrNothing from "@/components/he/ListOrNothing";
 import KeynoteList, { KeynoteFactLine } from "@/components/he/KeynoteList";
 import { heKeynotes, heKeynotesPage as p } from "@/data/he/keynotes";
 import { heSite } from "@/data/he/site";
+import { heEndorsementsPage } from "@/data/he/endorsements";
 import { hebrewAlternates, hebrewOpenGraph } from "@/lib/he/canonical";
 
 export const metadata: Metadata = {
@@ -30,10 +31,25 @@ export default function Page() {
               forWhomLabel={p.forWhomLabel}
               takeawayLabel={p.takeawayLabel}
               titleEnLabel={p.titleEnLabel}
+              solvesLabel={p.solvesLabel}
+              translatedNote={heEndorsementsPage.translatedNote}
             />
           </section>
         )}
       </ListOrNothing>
+      {p.formats.length > 0 ? (
+        <section className="mt-16">
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text">{p.formatsTitle}</h2>
+          <ul className="mt-6 grid gap-4 md:grid-cols-3">
+            {p.formats.map((f) => (
+              <li key={f.name} className="rounded-2xl border border-brand-gold/20 bg-brand-surface/30 p-5">
+                <h3 className="text-lg font-heading font-bold text-brand-text">{f.name}</h3>
+                <p className="mt-2 leading-relaxed text-brand-text-secondary">{f.body}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
       {p.workshopTitle ? (
         <section className="mt-16">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text">{p.workshopTitle}</h2>

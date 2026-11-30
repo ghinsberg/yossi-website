@@ -67,3 +67,34 @@ Never used: Hebrew equivalents of "comeback", "one of the top speakers in the wo
 
 Page slugs (Latin letters, so they survive WhatsApp and email):
 / home, /hasipur story, /hartzaot keynotes, /video videos, /hamlatzot endorsements, /tikshoret media, /sheelot FAQ, /hazmana booking, /toda thank you, /negishut accessibility, /pratiyut privacy.
+
+## Owner-confirmed figures (2026-11-30)
+
+Given by Yossi on 2026-11-30. They replace every "conservative form" and every "no number" rule above for these facts; a test in `data/he/content-lists.test.ts` ("owner-confirmed figures") fails on the contradicting forms.
+
+| Fact | Canonical value | Hebrew form used |
+|---|---|---|
+| Days alone in the jungle | 20 | עשרים יום (never 21, never "three weeks") |
+| Countries he has spoken in | more than 30 | ביותר מ-30 מדינות (nothing higher: not 55, not 70) |
+| Languages of the book | 20 | עשרים שפות (not 30) |
+| Years on stage | 25 | 25 שנה על במות ("more than forty years" only for the time since 1981, never for the speaking career) |
+| MDRT main stage, Miami Beach, 2025 | 6,000 in the room | 6,000 איש באולם |
+| The expedition | four men in all: he and three others | ארבעה: הוא ועוד שלושה |
+| Ranking ("top 3 most unforgettable speakers") | not published: source and attribution unconfirmed | none |
+
+## Terms added 2026-11-30 (hero pages)
+
+| English | Hebrew | Note |
+|---|---|---|
+| Laws of the Jungle (page) | חוקי הג'ונגל, `/hukei-hajungle` | law titles are drafts; his Hebrew book's titles win |
+| The Two Techniques | שתי הטכניקות, `/shtei-hatechnikot` | |
+| Full sensory activation | הפעלה מלאה של החושים | |
+| The snake breath | נשימת הנחש | |
+| Beyond the stage (en /yossi) | מעבר לבמה, `/meever-labama` | |
+| Inter-American Development Bank | בנק הפיתוח הבין-אמריקאי | |
+| Magna Asamblea | האספה הגדולה של השבט | |
+| Hermosillo | ארמוסיו | as on the story page |
+| Kevin Gale | קווין גייל | |
+| Greg McLean | גרג מקלין | |
+| Bill Clinton, Richard Branson, Nassim Taleb | ביל קלינטון, ריצ'רד ברנסון, נסים טאלב | "same programmes", never "shared the stage with" in the sense of a joint session |
+| Pattabhi Jois, Rom Kest | פטאבי ג'ויס, רום קסט | Latin shown beside them |

@@ -15,7 +15,8 @@ export type HeMediaItem = {
 
 // From app/(en)/media/page.tsx and app/(en)/story/page.tsx. Israeli items are
 // in heIsraelMedia below, from the librarian's census, not the English site.
-// The film is left out here on purpose: it is mentioned once, on the story page.
+// The film: left out of this list; since 2026-11-30 it has its own block on
+// the page (heMediaPage.film), with the trailer.
 export const heMedia: HeMediaItem[] = [
   {
     outlet: "Discovery Channel / Animal Planet",
@@ -96,4 +97,57 @@ export const heMediaPage = {
   // Cleared 2026-11-24: an empty list now renders nothing.
   empty: "",
   readCta: draft("לפריט המקורי"),
+  // Added 2026-11-30 (hero pages). Sources: en/media/page.tsx (books, film,
+  // television, music) and his Hebrew bios for the Hebrew titles and publisher.
+  // Covers: no Hebrew cover exists in public/, so the international covers are
+  // shown with a caption that says so.
+  booksTitle: draft("הספרים"),
+  books: [
+    {
+      title: draft("בחזרה מטואיצ'י"),
+      titleEn: "Jungle",
+      body: draft("הספר על המסע. יצא בעברית ב-1985, ותורגם לעשרים שפות."),
+      cover: "/images/books/jungle-book.jpg",
+      coverWidth: 660,
+      coverHeight: 1042,
+      coverAlt: draft("כריכת המהדורה הבינלאומית, Jungle: דניאל רדקליף מזוקן ורטוב בג'ונגל, ומעליו שם הספר באותיות גדולות"),
+      coverCaption: draft("כריכת המהדורה הבינלאומית, Jungle"),
+    },
+    {
+      title: draft("חוקי הג'ונגל"),
+      titleEn: "Laws of the Jungle",
+      body: draft("ספר תובנות, שיצא בעברית בהוצאת כנרת זמורה ביתן. תשעה עקרונות מהאמזונס, למנהיגות ולחיים."),
+      cover: "/images/books/laws-of-the-jungle-book.jpg",
+      coverWidth: 529,
+      coverHeight: 597,
+      coverAlt: draft("כריכה שחורה של Laws of the Jungle, עם השם באותיות בהירות וסימני שריטה זהובים"),
+      coverCaption: draft("כריכת המהדורה באנגלית"),
+    },
+  ],
+  filmTitle: draft("הסרט"),
+  film: {
+    titleEn: "Jungle",
+    year: 2017,
+    body: draft("סרט הוליוודי בבימוי גרג מקלין, בכיכובו של דניאל רדקליף בתפקיד יוסי, על פי הספר."),
+    trailerId: "Zlztb8QXGTg",
+    trailerTitle: draft("הטריילר של הסרט Jungle, באנגלית"),
+    trailerNote: draft("הטריילר באנגלית."),
+  },
+  // The episode's streaming links, as on en/media/page.tsx (Television).
+  tvLinksTitle: draft("הפרק זמין גם ב:"),
+  tvLinks: [
+    { label: "Tubi", url: "https://tubitv.com/tv-shows/540753/s01-e03-escape-from-the-amazon" },
+    { label: "Amazon Prime Video", url: "https://www.primevideo.com/detail/0MQBI5Y0ZM4LQ4P0UD5KKPLQZB" },
+    { label: "Apple TV", url: "https://tv.apple.com/show/i-shouldnt-be-alive/umc.cmc.198vh3o8m0352lj4f33whq4f" },
+  ],
+  albumTitle: draft("מוזיקה"),
+  album: {
+    titleEn: "Mr Sleep and the Flying Green Toad",
+    year: 2008,
+    body: draft("אלבום של מוזיקת עולם, עם המוזיקאים Avishai Barnatan ו-Amir Paiss. שלושה עשר שירים, ואת כל המילים כתב יוסי."),
+  },
+  albumLinks: [
+    { label: "Spotify", url: "https://open.spotify.com/track/5itX3vGLG1W2Ym8kEbisEB" },
+    { label: "Apple Music", url: "https://music.apple.com/au/album/mr-sleep-and-the-flying-green-toad/275222572" },
+  ],
 };

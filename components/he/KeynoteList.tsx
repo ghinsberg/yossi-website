@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { HeKeynote } from "@/data/he/keynotes";
+import { EndorsementFigure } from "@/components/he/EndorsementList";
 
 export type KeynoteFacts = {
   lengthLabel: string;
@@ -38,11 +39,15 @@ export default function KeynoteList({
   forWhomLabel,
   takeawayLabel,
   titleEnLabel,
+  solvesLabel = "",
+  translatedNote = "",
 }: {
   items: readonly HeKeynote[];
   forWhomLabel: string;
   takeawayLabel: string;
   titleEnLabel: string;
+  solvesLabel?: string;
+  translatedNote?: string;
 }) {
   return (
     <ul className="grid gap-8">
@@ -53,6 +58,8 @@ export default function KeynoteList({
           <p className="mt-1 text-xs text-brand-text-secondary">
             {titleEnLabel} <bdi lang="en">{k.titleEn}</bdi>
           </p>
+          {k.subtitle ? <p className="mt-4 text-xl font-heading font-semibold leading-snug text-brand-text">{k.subtitle}</p> : null}
+          {k.description ? <p className="mt-4 text-lg leading-relaxed text-brand-text-secondary">{k.description}</p> : null}
           <dl className="mt-4 grid gap-4">
             <div>
               <dt className="font-semibold text-brand-gold">{forWhomLabel}</dt>
@@ -62,7 +69,24 @@ export default function KeynoteList({
               <dt className="font-semibold text-brand-gold">{takeawayLabel}</dt>
               <dd className="mt-1 text-brand-text-secondary">{k.takeaway}</dd>
             </div>
+            {solvesLabel && k.solves && k.solves.some((x) => x.trim() !== "") ? (
+              <div>
+                <dt className="font-semibold text-brand-gold">{solvesLabel}</dt>
+                <dd className="mt-1 text-brand-text-secondary">
+                  <ul className="flex flex-wrap gap-2">
+                    {k.solves.filter((x) => x.trim() !== "").map((x) => (
+                      <li key={x} className="rounded-full border border-brand-gold/30 px-3 py-1 text-sm">{x}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            ) : null}
           </dl>
+          {k.endorsement && k.endorsement.quote.trim() !== "" ? (
+            <div className="mt-6">
+              <EndorsementFigure e={k.endorsement} translatedNote={translatedNote} />
+            </div>
+          ) : null}
           {k.link ? (
             <p className="mt-5">
               <Link href={k.link.href} className="font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-text">

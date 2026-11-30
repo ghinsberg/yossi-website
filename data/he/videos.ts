@@ -7,13 +7,14 @@ export type HeVideo = {
   titleEn?: string;
   language: "he" | "en";
   context: string;
+  /** Clips from the film, shown in their own group (added 2026-11-30). */
+  group?: "film";
 };
 
 // From data/videos.ts (every id is checked against it by a test), except the
 // ids in HE_ONLY_VIDEO_IDS below. Left out on purpose:
-//  - the three clips about the film (trailer, "The Turtle", behind the scenes):
-//    whether the film appears on the Hebrew site is Yossi's call, and it is
-//    mentioned once, on the story page, as a proposal;
+//  - (until 2026-11-30) the three clips about the film; they are now appended
+//    below in their own group, since the owner put the film on the site;
 //  - the reel in siteConfig.speakerReelId: data/videos.ts notes it was removed
 //    from the English site as bureau-branded.
 // The English site has no description per clip, only its section ("From the
@@ -38,6 +39,11 @@ export const heVideos: HeVideo[] = [
   // יוסי גינסברג". Not played: "he" here means an Israeli stage, and the
   // spoken language is NOT confirmed, so no text says it is in Hebrew.
   { youtubeId: "4nKdAjljNhU", title: draft("ועידת התיירות 2018"), language: "he", context: draft("הרצאה בוועידת התיירות של כלכליסט, 2018.") },
+  // Added 2026-11-30: the film clips, from data/videos.ts ("story" category),
+  // each on Yossi's own YouTube channel (oEmbed, 2026-11-30). In English.
+  { youtubeId: "Zlztb8QXGTg", titleEn: "Jungle — Official Trailer", title: draft("הטריילר של הסרט"), language: "en", context: draft("הטריילר הרשמי של הסרט, באנגלית."), group: "film" },
+  { youtubeId: "Tn-lbqRLdcE", titleEn: "Jungle — The Turtle", title: draft("הצב"), language: "en", context: draft("סצנה מהסרט, באנגלית."), group: "film" },
+  { youtubeId: "HruuP7Q90vg", titleEn: "Behind the Scenes with Daniel Radcliffe", title: draft("מאחורי הקלעים עם דניאל רדקליף"), language: "en", context: draft("יוסי ודניאל רדקליף על הסט, באנגלית."), group: "film" },
 ];
 
 /** Videos on the Hebrew site that are not on the English site, each with its
@@ -62,5 +68,7 @@ export const heVideosPage = {
   hebrewHeading: draft("בישראל"),
   englishHeading: draft("בעולם"),
   englishNote: draft("קטעים מהבמות בחו\"ל, מתוך הסיפור וקליפים קצרים. כל הסרטונים כאן באנגלית."),
+  filmHeading: draft("מתוך הסרט Jungle"),
+  filmNote: draft("הסרט ההוליוודי על פי הספר, 2017. הקטעים באנגלית."),
   embedTitlePrefix: draft("סרטון"),
 };

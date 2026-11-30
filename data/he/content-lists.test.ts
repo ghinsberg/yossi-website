@@ -3,11 +3,11 @@ import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { heKeynotes } from "./keynotes";
 import { heEndorsements, heFeaturedEndorsement } from "./endorsements";
-import { heAsSeenIn, heIsraelMedia, heMedia } from "./media";
+import { heAsSeenIn, heIsraelMedia, heMedia, heMediaPage } from "./media";
 import { heFaq } from "./faq";
 import { heHome, heProofClientNames, heExtraClients } from "./home";
 import { heStory } from "./story";
-import { HE_ONLY_VIDEO_IDS, heVideos, orderVideos, type HeVideo } from "./videos";
+import { HE_ONLY_VIDEO_IDS, heVideos, heVideosPage, orderVideos, type HeVideo } from "./videos";
 import { PLACEHOLDER_MARK } from "./site";
 import { keynotes } from "@/data/keynotes";
 import { testimonials } from "@/data/testimonials";
@@ -99,9 +99,14 @@ describe("videos", () => {
       expect(v.context.trim()).not.toBe("");
     }
   });
-  it("leaves out the film clips and the bureau-branded reel", () => {
+  it("shows the three film clips in their own group, in English, and leaves out the bureau-branded reel", () => {
     const ids = heVideos.map((v) => v.youtubeId);
-    for (const film of ["Zlztb8QXGTg", "Tn-lbqRLdcE", "HruuP7Q90vg"]) expect(ids).not.toContain(film);
+    const film = heVideos.filter((v) => v.group === "film");
+    expect(film.map((v) => v.youtubeId)).toEqual(["Zlztb8QXGTg", "Tn-lbqRLdcE", "HruuP7Q90vg"]);
+    for (const v of film) {
+      expect(v.language).toBe("en");
+      expect(v.context).toContain("באנגלית");
+    }
     expect(ids).not.toContain(siteConfig.speakerReelId);
   });
 });
@@ -205,34 +210,44 @@ describe("FAQ", () => {
 describe("the film", () => {
   // Every export of every data/he/*.ts module (tests excluded), walked to its strings.
   const modules = import.meta.glob(["./*.ts", "!./*.test.ts"], { eager: true }) as Record<string, Record<string, unknown>>;
-  const strings: string[] = [];
-  const walk = (v: unknown, seen = new Set<unknown>()) => {
-    if (typeof v === "string") strings.push(v);
+  const walk = (v: unknown, out: string[] = [], seen = new Set<unknown>()) => {
+    if (typeof v === "string") out.push(v);
     else if (v && typeof v === "object" && !seen.has(v)) {
       seen.add(v);
-      for (const x of Object.values(v)) walk(x, seen);
+      for (const x of Object.values(v)) walk(x, out, seen);
     }
+    return out;
   };
-  for (const mod of Object.values(modules)) walk(mod);
+  const strings: string[] = [];
+  for (const mod of Object.values(modules)) walk(mod, strings);
   // Published headlines (heIsraelMedia items flagged publishedHeadline) are
-  // copied from the press, not written by us, so a headline about the film is
-  // not a second mention. Everything else stays strict.
-  // A blanked (held-back) item has no title and exempts nothing.
+  // copied from the press, not written by us.
   const headlines = new Set(heIsraelMedia.filter((m) => m.publishedHeadline && m.title).map((m) => m.title));
-  // "Jungle" not preceded by "the ": "The Laws of the Jungle" is a keynote, not the film.
+  // "Jungle" not preceded by "the " or "Laws of the ": the keynote and the second book are not the film.
   // "הסרט" as a whole word: "הסרטונים" (videos) is not the film.
-  // "הוליווד" too: the sentence follows Yossi's own term for it, "סרט הוליוודי".
   const FILM = /רדקליף|(?<!the )Jungle|(^|[^א-ת])הסרט($|[^א-ת])|סרט קולנוע|הוליווד/;
-  // Yossi, 2026-11-29: the film is in, with its poster at the top of the story
-  // page. So the film lives in the story page's book section and nowhere else.
-  it("is mentioned only in the story page's book section: the sentence, the poster's alt text and its caption", () => {
+  // Since 2026-11-30 (owner: "a hero's journey led by a hero", the film with
+  // Daniel Radcliffe named among the facts to state) the film has its places:
+  // the story page's book section, the home film section, the media page's
+  // film and books blocks, and the film clips on the video page. Nowhere else.
+  const allowed = new Set(
+    walk([
+      heStory.book,
+      heHome.film,
+      heMediaPage.film,
+      heMediaPage.filmTitle,
+      heMediaPage.books,
+      heVideos.filter((v) => v.group === "film"),
+      heVideosPage.filmHeading,
+      heVideosPage.filmNote,
+    ]),
+  );
+  it("is mentioned only in its allowed places", () => {
     expect(Object.keys(modules).length).toBeGreaterThanOrEqual(10);
-    const hits = strings.filter((s) => FILM.test(s) && !headlines.has(s));
-    expect([...hits].sort()).toEqual([heStory.book.film, heStory.book.imageAlt, heStory.book.imageCaption].sort());
+    const stray = strings.filter((s) => FILM.test(s) && !headlines.has(s) && !allowed.has(s));
+    expect(stray).toEqual([]);
     expect(heStory.book.film).not.toContain(PLACEHOLDER_MARK);
   });
-  // The first ynet headline is about the film, so the film appears twice on the
-  // site (that headline and the story sentence); recorded for Yossi in the source map.
   it("exempts only published headlines shown on the site, now one", () => {
     expect(headlines.size).toBe(1);
     expect([...headlines]).toEqual([heIsraelMedia[1].title]);
@@ -252,5 +267,71 @@ describe("orderVideos", () => {
     orderVideos(input);
     expect(input[0].youtubeId).toBe("e1");
     expect(orderVideos([])).toEqual([]);
+  });
+});
+
+describe("keynote endorsements and new fields (2026-11-30)", () => {
+  it("each talk has a subtitle, a description, what it solves, and an endorsement tied to data/testimonials.ts", () => {
+    for (const k of heKeynotes) {
+      const en = keynotes.find((e) => e.slug === k.slug)!;
+      expect(k.subtitle?.trim(), k.slug).toBeTruthy();
+      expect(k.description?.trim(), k.slug).toBeTruthy();
+      expect(k.solves).toHaveLength(en.solves.length);
+      const e = k.endorsement!;
+      expect(e.name).toBe(en.testimonial.author);
+      const t = testimonials.find((x) => x.author === e.name && x.company === e.organization && x.category !== "result");
+      expect(t, e.name).toBeDefined();
+      expect(e.roleEn).toBe(t!.title);
+      expect(e.translatedFrom).toBe("en");
+    }
+  });
+  it("talk copy states no keynote length but 60 minutes, and has no exclamation mark", () => {
+    const text = JSON.stringify(heKeynotes);
+    expect(text).not.toMatch(/90|תשעים|45/);
+    expect(text).not.toContain("!");
+  });
+});
+
+describe("media additions (2026-11-30)", () => {
+  const enSource = readFileSync("app/(en)/media/page.tsx", "utf8") + readFileSync("app/(en)/story/page.tsx", "utf8");
+  it("every TV and album link appears in the English media or story page", () => {
+    for (const l of [...heMediaPage.tvLinks, ...heMediaPage.albumLinks]) expect(enSource.includes(l.url), l.url).toBe(true);
+  });
+  it("the trailer is the English media page's trailer", () => {
+    expect(enSource).toContain(heMediaPage.film.trailerId);
+  });
+  it("book covers exist and are captioned as non-Hebrew editions", () => {
+    for (const b of heMediaPage.books) {
+      expect(existsSync(`public${b.cover}`), b.cover).toBe(true);
+      expect(b.coverCaption).toMatch(/בינלאומית|באנגלית/);
+    }
+  });
+});
+
+describe("owner-confirmed figures (2026-11-30)", () => {
+  // The owner's figures: 20 days alone, more than 30 countries, 20 book
+  // languages, 25 years on stage, MDRT 6,000, four men in all. These catch the
+  // contradicting forms the English site still carries, in Hebrew data.
+  const modules = import.meta.glob(["./*.ts", "!./*.test.ts"], { eager: true }) as Record<string, Record<string, unknown>>;
+  const strings: string[] = [];
+  const walk = (v: unknown, seen = new Set<unknown>()) => {
+    if (typeof v === "string") strings.push(v);
+    else if (v && typeof v === "object" && !seen.has(v)) {
+      seen.add(v);
+      for (const x of Object.values(v)) walk(x, seen);
+    }
+  };
+  for (const m of Object.values(modules)) walk(m);
+  const WRONG: [string, RegExp][] = [
+    ["21 days or three weeks", /21\s*(יום|ימים)|עשרים ו?אחד (יום|ימים)|שלושה שבועות|three weeks|21 days/i],
+    ["55 or 70 countries", /(55|70|חמישים וחמש|שבעים)\+?\s*מדינות/],
+    ["30 languages", /(30|שלושים)\+?\s*שפות/],
+    ["a stage career of forty years", /(ארבעים|40)\s*שנ(ה|ים|ות)\s*(על במות|על הבמה|של הרצאות|כמרצה)/],
+  ];
+  it.each(WRONG)("no Hebrew data string says %s", (_name, re) => {
+    expect(strings.filter((s) => re.test(s))).toEqual([]);
+  });
+  it("MDRT is 6,000 wherever it is given a number", () => {
+    for (const s of strings.filter((x) => /MDRT/.test(x) && /\d,\d{3}/.test(x))) expect(s).toContain("6,000");
   });
 });

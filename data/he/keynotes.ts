@@ -1,4 +1,5 @@
 import { draft } from "./site";
+import type { HeEndorsement } from "./endorsements";
 
 export type HeKeynote = {
   /** The English keynote slug in data/keynotes.ts (checked by a test). */
@@ -11,6 +12,16 @@ export type HeKeynote = {
   takeaway: string;
   /** A page that goes deeper into this talk (added 2026-11-30). */
   link?: { label: string; href: string };
+  // Added 2026-11-30 from data/keynotes.ts (subtitle, description, solves,
+  // testimonial). Description: the English text, translated, with the lines
+  // that shout left out (see the source map, "Hero pages, 2026-11-30").
+  subtitle?: string;
+  description?: string;
+  solves?: string[];
+  /** The talk's featured endorsement. The quote is the version in the
+   *  `testimonials` list of data/testimonials.ts (the rule the endorsements
+   *  page follows); author, title and company exactly as there (tested). */
+  endorsement?: HeEndorsement;
 };
 
 // One entry per keynote in data/keynotes.ts, in the same order. Hebrew titles
@@ -30,6 +41,19 @@ export const heKeynotes: HeKeynote[] = [
     slug: "be-brave-in-a-new-world",
     title: draft(heKeynoteNames.map),
     titleEn: "The Map Has Run Out",
+    subtitle: draft("איך מובילים בבהירות, באומץ וביצירתיות כשהמפה נגמרת"),
+    description: draft(
+      "המפה נגמרה. כל ארגון מנווט היום בשטח שלא היה קיים לפני חמש שנים: טלטלות, תנודתיות, והתמוטטות שקטה של הוודאות ככלי ניהולי. ב-1981 היה יוסי גינסברג עשרים יום לבד באמזונס הבוליביאני. בלי מפה, בלי אוכל, בלי חילוץ בדרך. לא הייתה לו שיטה. היו לו אינסטינקט, רצון, וסירוב להפסיק לנוע. הוא יצא משם עם משהו שאף קורס לא מלמד. זה מה שההרצאה הזו נותנת: לא תיאוריה ולא אופטימיות, אלא דרך חשיבה שעובדת כשאין ודאות.",
+    ),
+    solves: [draft("חוסר יצירתיות"), draft("החלטות גרועות תחת לחץ"), draft("פחד משינוי"), draft("קיפאון בהנהגה")],
+    endorsement: {
+      quote: draft("הקהל שלנו היה נפעם מהסיפור שלך, ביראה מכל מה שעברת ומכל מה שגברת עליו. השארת רושם, בלי ספק."),
+      name: "Dee Knopp",
+      roleEn: "Executive Director",
+      organization: "Diversity Alliance for Science",
+      consentOnRecord: true,
+      translatedFrom: "en",
+    },
     forWhom: draft(
       "ארגונים שחיים בשינוי מתמיד: הייטק, פיננסים, שירותים מקצועיים, וכל ארגון שהוודאות של פעם כבר לא עובדת בו וחייב להתאים את עצמו לעולם החדש.",
     ),
@@ -41,6 +65,21 @@ export const heKeynotes: HeKeynote[] = [
     slug: "made-not-broken",
     title: draft(heKeynoteNames.laws),
     titleEn: "The Laws of the Jungle",
+    subtitle: draft("עקרונות הטבע למנהיגות, לתרבות ארגונית ולמורשת שנשארת אחריכם"),
+    description: draft(
+      "עשרים יום לבד באמזונס. בלי אוכל, בלי חילוץ, בלי ודאות שישרוד. מה שקרה בעשרים הימים האלה הפך לספר, לסרט, ול-25 שנה של עמידה מול אנשים שהיו צריכים לשמוע אותו. זו לא הרצאה על הג'ונגל. זו הרצאה עליכם. על הרגע שבו מפסיקים לחכות לחילוץ ומתחילים להועיל. על ההבדל בין כאב לסבל. על מה שעדיין אפשרי מעבר לדבר שהייתם בטוחים שישבור אתכם.",
+    ),
+    solves: [draft("מורל נמוך"), draft("שחיקה"), draft("לחץ וחרדה"), draft("חוסן נמוך"), draft("צוותים תחת לחץ קיצוני")],
+    endorsement: {
+      quote: draft("זו הייתה הרצאה מרגשת ונוגעת ללב, כנראה הטובה ביותר ששמעתי אי פעם. האורחים שלנו התרגשו, היו עצובים וקיבלו השראה, הכול בבת אחת."),
+      name: "Francesco Prandoni",
+      roleEn: "Event Producer",
+      role: draft("מפיק אירועים"),
+      organization: "DOC-Events",
+      consentOnRecord: true,
+      translatedFrom: "en",
+    },
+    link: { label: draft("תשעת החוקים, עם המוזיקה המקורית"), href: "/hukei-hajungle" },
     forWhom: draft(
       "כל קהל ארגוני: פיננסים, ביטוח, הייטק, בריאות, ארגונים מקצועיים. במיוחד צוותים שחוקים, צוותים שעובדים תחת לחץ קיצוני, ומקומות שהמורל בהם נמוך.",
     ),
@@ -52,6 +91,20 @@ export const heKeynotes: HeKeynote[] = [
     slug: "real-vs-imaginary-survival",
     title: draft(heKeynoteNames.realVsImaginary),
     titleEn: "Real Survival vs Imaginary Survival",
+    subtitle: draft("מבטו של שורד על לחץ כרוני, והדרך חזרה לביצועים מיטביים"),
+    description: draft(
+      "רוב ההרצאות על לחץ ניתנות על ידי מומחים. את זו נותן שורד. הישרדות אמיתית היא לא האויב: סכנה אמיתית מוציאה מאיתנו את הטוב ביותר. החושים מתחדדים, ההחלטות מהירות יותר, האומץ מופיע. מה שרובנו חווים הוא הישרדות מדומיינת. אין דוב. יש רק השחיקה של היומיום, והלחץ היומיומי שבא איתה. הגוף לא יודע להבדיל, ומערכת ההישרדות נדלקת בכל זאת. לזה אנחנו קוראים לחץ.",
+    ),
+    solves: [draft("שחיקה"), draft("לחץ כרוני"), draft("חרדה ועומס"), draft("צוותים שרצים על ריק"), draft("ניתוק")],
+    endorsement: {
+      quote: draft("ההרצאה של יוסי הייתה משב רוח רענן, מנה של חמצן שצוותי המכירות וההנהלה שלנו היו זקוקים לה מאוד."),
+      name: "Bert Wong",
+      roleEn: "CEO",
+      role: draft("מנכ\"ל"),
+      organization: "Fuji Xerox",
+      consentOnRecord: true,
+      translatedFrom: "en",
+    },
     forWhom: draft(
       "כל קהל ארגוני, ובמיוחד צוותי הנהלה, ארגוני מכירות, אנשי מקצועות הבריאות, וכל צוות שעובד על טורים גבוהים כבר יותר מדי זמן.",
     ),
@@ -101,4 +154,28 @@ export const heKeynotesPage = {
     "הרצאה סוחפת אולם לשעה. ביום שלם אנשים עוברים תהליך שנשאר איתם. לארגונים שרוצים יותר מהרצאה, יוסי בונה ומנחה יום סדנה סביב התוצאה שאתם רוצים להשיג, במשרדים שלכם או מחוצה להם. האורך, המקום והמבנה נקבעים יחד איתכם, אחרי תדריך מעמיק.",
   ),
   workshopFit: draft("מתאים לימי הנהלה, לכנסי מכירות ולצוותים שעוברים שינוי."),
+  // Added 2026-11-30.
+  solvesLabel: draft("מה זה פותר"),
+  // Three formats, from en/keynotes/page.tsx (format options, the workshop)
+  // and en/faq/page.tsx:48 (the pre-event brief). Audience range in the lowest
+  // form: the FAQ's wording without numbers (en/faq/page.tsx:52).
+  formatsTitle: draft("שלוש דרכים לעבוד יחד"),
+  formats: [
+    {
+      name: draft("הרצאה"),
+      body: draft(
+        "60 דקות, לבמה הראשית של כנס או לאירוע מנהלים, ממפגשי הנהלה קטנים ועד אולמות של אלפים. אפשר להוסיף שיחה מונחית של 20 עד 30 דקות.",
+      ),
+    },
+    {
+      name: draft("יום סדנה מלא"),
+      body: draft("יום שלם סביב התוצאה שאתם מחפשים. יוסי מוביל אותו, ומעביר בעצמו את שתי הטכניקות שלו."),
+    },
+    {
+      name: draft("תדריך לפני האירוע"),
+      body: draft(
+        "כל הזמנה מתחילה בתדריך. יוסי לומד את הקהל שלכם, את נושא האירוע ואת התוצאה שאתם רוצים, וההרצאה נבנית סביבם.",
+      ),
+    },
+  ],
 };

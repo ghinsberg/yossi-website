@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Button from "@/components/ui/Button";
 import HeLogoWall from "@/components/he/HeLogoWall";
 import HeText from "@/components/he/HeText";
@@ -86,6 +87,20 @@ export default function HeHome() {
         </div>
       </section>
 
+      {/* Stature: one quiet fact per line (owner's tone, 2026-11-30). */}
+      <section className="py-14 md:py-20 border-b border-white/10">
+        <div className="max-w-3xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text">{h.stature.title}</h2>
+          <ul className="mt-6 grid gap-3 text-lg text-brand-text-secondary">
+            {h.stature.lines.filter((l) => l.trim() !== "").map((l) => (
+              <li key={l} className="border-s-2 border-brand-gold/40 ps-4">
+                <HeText>{l}</HeText>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
       {/* Featured endorsement */}
       <section className="py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-6">
@@ -132,6 +147,37 @@ export default function HeHome() {
         </div>
       </section>
 
+      {/* The film. The clip has no dialogue (checked), so it plays here; the poster is the on-set photo. */}
+      <section className="bg-brand-surface/30 py-16 md:py-24">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+          <figure>
+            <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-black">
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster="/images/yossi/daniel-and-yossi.jpg"
+                aria-label={h.film.videoLabel}
+                className="w-full h-full object-cover"
+              >
+                <source src="/videos/the-ants.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption className="mt-3 text-sm text-brand-text-secondary">{h.film.caption}</figcaption>
+          </figure>
+          <div>
+            <h2 className="text-3xl md:text-4xl font-heading font-bold leading-snug text-brand-text">{h.film.title}</h2>
+            <p className="mt-6 text-lg leading-relaxed text-brand-text-secondary"><HeText>{h.film.body}</HeText></p>
+            <p className="mt-4 text-lg leading-relaxed text-brand-text-secondary">{h.film.festival}</p>
+            <div className="mt-8">
+              <Button variant="outline" href={h.film.href}>
+                {h.film.cta}
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* What came after */}
       <section className="py-16 md:py-24">
         <div className="max-w-3xl mx-auto px-6">
@@ -142,6 +188,20 @@ export default function HeHome() {
               {h.after.cta}
             </Button>
           </div>
+          {h.after.links.length > 0 ? (
+            <div className="mt-10">
+              <h3 className="text-lg font-heading font-bold text-brand-text">{h.after.linksTitle}</h3>
+              <ul className="mt-3 grid gap-2">
+                {h.after.links.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="text-lg text-brand-gold underline underline-offset-4 hover:text-brand-text">
+                      {l.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </section>
 

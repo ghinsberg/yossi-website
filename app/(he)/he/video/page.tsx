@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageIntro from "@/components/he/PageIntro";
 import ListOrNothing from "@/components/he/ListOrNothing";
 import VideoList from "@/components/he/VideoList";
+import HeText from "@/components/he/HeText";
 import { heVideos, heVideosPage as p, orderVideos } from "@/data/he/videos";
 import { hebrewAlternates, hebrewOpenGraph } from "@/lib/he/canonical";
 
@@ -19,7 +20,8 @@ const h2 = "text-2xl md:text-3xl font-heading font-bold text-brand-text";
 export default function Page() {
   const ordered = orderVideos(heVideos);
   const israel = ordered.filter((v) => v.language === "he");
-  const world = ordered.filter((v) => v.language !== "he");
+  const world = ordered.filter((v) => v.language !== "he" && v.group !== "film");
+  const film = ordered.filter((v) => v.group === "film");
   return (
     <div className="max-w-5xl mx-auto px-6 py-16 md:py-24">
       <PageIntro title={p.title} intro={p.intro} />
@@ -37,6 +39,15 @@ export default function Page() {
             <section>
               <h2 className={`mb-2 ${h2}`}>{p.englishHeading}</h2>
               {p.englishNote ? <p className="mb-6 text-brand-text-secondary">{p.englishNote}</p> : null}
+              <VideoList videos={items} embedTitlePrefix={p.embedTitlePrefix} />
+            </section>
+          )}
+        </ListOrNothing>
+        <ListOrNothing items={film}>
+          {(items) => (
+            <section>
+              <h2 className={`mb-2 ${h2}`}><HeText>{p.filmHeading}</HeText></h2>
+              {p.filmNote ? <p className="mb-6 text-brand-text-secondary">{p.filmNote}</p> : null}
               <VideoList videos={items} embedTitlePrefix={p.embedTitlePrefix} />
             </section>
           )}

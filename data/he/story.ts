@@ -16,7 +16,7 @@ export const heStory = {
   book: {
     title: draft("הספר"),
     body: draft(
-      "ב-1981, בגיל 22, יצא יוסי למסע באמזונס של בוליביה, מצא את עצמו לבד בנבכי הג'ונגל ושרד כנגד כל הסיכויים. את הסיפור כתב בספר \"בחזרה מטואיצ'י\", שיצא בעברית ב-1985 וקיבל בישראל מעמד של ספר קאלט. את החלק הזה אתם מכירים. העמוד הזה מתחיל איפה שהספר נגמר.",
+      "את הסיפור כתב בספר \"בחזרה מטואיצ'י\", שיצא בעברית ב-1985. בישראל קיבל הספר מעמד של ספר קאלט, ודור שלם גדל עליו. הוא תורגם לעשרים שפות. את החלק הזה אתם מכירים. העמוד הזה ממשיך מהמקום שבו הספר נגמר.",
     ),
     // The film is in, by Yossi's decision (2026-11-29): he asked for the Jungle
     // film poster as the big image at the top of this page.
@@ -28,6 +28,28 @@ export const heStory = {
     imageAlt: draft("כרזת הסרט Jungle: דניאל רדקליף, מזוקן ובחולצה משובצת, עומד בג'ונגל ומביט למעלה"),
     imageCaption: draft("כרזת הסרט Jungle, 2017"),
   },
+  // Added 2026-11-30 (owner: "a hero's journey led by a hero"). The journey,
+  // told without naming its stages: the call (1981), the ordeal (twenty days),
+  // the turn (his own line, HE4 2019), then the return (chalalan) and the gift
+  // (stage). Facts: en/story/page.tsx:108-160; owner-confirmed figures
+  // 2026-11-30 (twenty days, four men in all); "טיול שאחרי הצבא" is HE5 (2020).
+  journey: {
+    callTitle: draft("1981"),
+    call: draft(
+      "הוא היה בן 22, אחרי השירות בחיל הים, סטודנט לפילוסופיה באוניברסיטת תל אביב. בטיול שאחרי הצבא הגיע לבוליביה. זר אחד סיפר על זהב חבוי ועל שטח שלא מופה. יוסי נכנס לאמזונס הבוליביאני. הם היו ארבעה: הוא ועוד שלושה.",
+    ),
+    ordealTitle: draft("עשרים יום לבד"),
+    ordeal: draft(
+      "הקבוצה התפרקה. הרפסודה שלו נסחפה אל מפל. כשהנהר שחרר אותו, לא היה איש במרחק ימים של הליכה. בלי אוכל ובלי מחסה, בעונת גשמים קשה במיוחד. ביום השישי התעורר ומצא יגואר מביט בו, והבריח אותו בלהבה שיצר מתרסיס נגד יתושים ומצית. הוא המשיך ללכת, כי לעצור פירושו למות.",
+    ),
+    rescue: draft(
+      "אחרי עשרים יום מצא אותו קווין גייל, שסירב להפסיק לחפש, ואיתו ציידים מבני שבט האוצ'ופיאמונס.",
+    ),
+    // His own words (HE4 2019), left out until now (source map, "not used" #37).
+    turn: draft(
+      "רוב האנשים היו רואים במסע כזה אירוע טראומטי. יוסי הבין שהמסע הזה הוא רק ההקדמה לשליחות שלו.",
+    ),
+  },
   stage: {
     title: draft("הבמה"),
     body: draft(
@@ -36,6 +58,12 @@ export const heStory = {
     scale: draft(
       "הוא מדבר מול אולמות של 10,000 איש, ומול חדר ישיבות של שנים עשר איש. ב-2025 עלה לבמה הראשית של כנס MDRT במיאמי ביץ', מול 6,000 משתתפים.",
     ),
+    // Owner-confirmed figures, 2026-11-30: 25 years on stage, more than 30 countries.
+    years: draft("25 שנה הוא עומד על במות, בארץ וביותר מ-30 מדינות."),
+    // His own words (HE2 2018), left out until now (source map, "not used" #21).
+    heart: draft("יוסי מדבר מהלב, ודברים שיוצאים מהלב נכנסים ללב."),
+    // en/story/page.tsx: "Clinton · Branson · Taleb, Same programmes".
+    programmes: draft("באותן תוכניות שבהן הרצה הופיעו גם ביל קלינטון, ריצ'רד ברנסון ונסים טאלב."),
     workshop: draft(
       "לארגונים שרוצים יותר מהרצאה, הוא מעצב ומוביל גם יום סדנה מלא. האורך, המקום והמבנה נקבעים יחד עם הארגון, אחרי תדריך מעמיק.",
     ),
@@ -87,6 +115,9 @@ export const heStory = {
     ),
     ambassador: draft("ב-2025 מינו אותו בני השבט, באופן רשמי, לשגריר שבט האוצ'ופיאמונס בעולם."),
     imageAlt: draft("אגם שקט מוקף יער גשם. השמיים והעננים משתקפים במים"),
+    // Added 2026-11-30: the full telling is on the new page.
+    more: draft("הסיפור המלא של צ'אלאלאן, השגרירות וההרצאה לקהילה"),
+    moreHref: "/meever-labama",
   },
   ventures: {
     title: draft("מיזמים"),
@@ -105,6 +136,15 @@ export const heStory = {
     linoCambi: draft(
       "ב-2024 רכשו יוסי ופול טמפלר חלקת אדמה בדרום כרתים, מול הים הלובי. שם הם בונים את Lino Cambi, מקום נסתר לאנשים שרוצים להתרחק מהרעש ולחזור למה שחשוב.",
     ),
+  },
+  // Added 2026-11-30: where to go next.
+  next: {
+    title: draft("להמשיך לקרוא"),
+    links: [
+      { label: draft("מעבר לבמה"), href: "/meever-labama" },
+      { label: draft("חוקי הג'ונגל"), href: "/hukei-hajungle" },
+      { label: draft("שתי הטכניקות"), href: "/shtei-hatechnikot" },
+    ] as { label: string; href: string }[],
   },
   cta: {
     talks: draft("ההרצאות"),
