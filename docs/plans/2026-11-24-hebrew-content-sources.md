@@ -576,3 +576,121 @@ Yossi: "i'd like to have a picture of daniel poster of the movie - Big Hero Stra
 - This settles the open proposal about the film: it is in, by his decision. The film sentence stays; the film is confined to the story page's book section (a test enforces it). Proposal 1 is closed.
 - Note for Yossi (Vandam's view, recorded): the first face on his story page is now the actor's, not his. He chose this knowingly; the stage photos of him follow lower on the page and on the home page.
 - The poster is the film distributor's artwork. It is shown on the English site already; continued use is Yossi's call.
+
+
+## Owner-confirmed figures, 2026-11-30
+
+Given by Yossi on 2026-11-30 (relayed by the controller). They replace the "conservative forms" and the "no number" rules in "Conflicts" above, on every Hebrew page. Also in `data/he/glossary.md`; `data/he/content-lists.test.ts` ("owner-confirmed figures") fails on 21 days or three weeks, 55 or 70 countries, 30 languages, or forty years as a stage career.
+
+| Fact | Owner-confirmed value | Where the Hebrew uses it |
+|---|---|---|
+| Days alone in the jungle | 20 | story `journey.ordealTitle`, `journey.rescue`; keynotes [0] and [1] `description` |
+| Countries | more than 30 (nothing higher) | home `hero.sub`, `stature.lines[0]`; story `stage.years` |
+| Book languages | 20 | story `book.body`; media `books[0].body` |
+| Years on stage | 25 | home `hero.sub`, `stature.lines[0]`; story `stage.years`; keynotes [1] `description` |
+| MDRT main stage, Miami Beach 2025 | 6,000 in the room | home `stature.lines[1]`; story `stage.scale` (unchanged) |
+| Expedition | four men in all (he and three others) | story `journey.call` |
+| Ranking ("top 3 most unforgettable speakers") | NOT published: source and attribution unconfirmed | nowhere. The Derek Sweeney quote is also left out (see Tone) |
+
+"More than forty years" stays in two places, both about the time since 1981, not the speaking career: home `after.body`, media `intro`.
+
+## Tone direction, 2026-11-30
+
+Yossi: "Go minimal on each exclamation. I don't like shouting. I do like shining." No exclamation marks (tests on the new files), no superlatives or intensifiers of our own, one fact per line, no billboard number strips. What was toned down while writing:
+- English "Both are priceless" (techniques): left out. "'Don't worry' is the stupidest advice ever given": "\"אל תדאג\" היא עצה גרועה."
+- English "People who have spent years in therapy, on medication...": compressed to the mechanism ("זה לא קסם. זה פשוט פועל על המנגנון עצמו").
+- English "Teams walk out of this room changed. Not inspired for a day. Changed." (talk 2), "the biggest modern killer", "Life changing. Sometimes life saving." (talk 3): left out of the descriptions.
+- English laws close "The room goes quiet. Then it goes very loud.": left out.
+- Chalalan: "the poorest, most remote village", "the largest resort in the region", "still the biggest and most important eco-lodge", "two of the most significant conservation achievements": left out; the honours are separate lines.
+- English stat strips (1M+, 20 languages, #1, MIFF): not carried. Home stature list: four quiet lines in body type, the site's existing size.
+- The Derek Sweeney "top 5" quote, allowed by the brief, is left out: the later tone ruling says ranking stays out entirely. Question for Yossi below.
+
+## Hero pages, 2026-11-30
+
+Owner's direction (his words): "We want to give them a hero's journey led by a hero. I can carry that. When you come from humility and to serve, there is no need to play it modest and belittle oneself. I am an inspiration to millions and I should own it. Don't be afraid to depict it on the site." The journey shape (call, ordeal, return, gift) is used without naming the stages.
+
+### New pages
+
+| Page | Data | Sources |
+|---|---|---|
+| `/hukei-hajungle` Laws of the Jungle | `data/he/laws.ts` | `app/(en)/laws/page.tsx`, `components/sections/LawsPageClient.tsx`, `data/laws.ts`; audio `public/audio/laws/*.mp3` (shared); book line: HE4 2019, HE5 2020 (story `ventures.album`) |
+| `/shtei-hatechnikot` The two techniques | `data/he/techniques.ts` | `app/(en)/the-two-techniques/page.tsx` |
+| `/meever-labama` Beyond the stage | `data/he/beyond.ts` | `app/(en)/yossi/page.tsx`; Chalalan honours and community figures `app/(en)/story/page.tsx` (achievement grid, ambassador callout) |
+
+Navigation: the header keeps its six items (no room); a footer column "עוד מהסיפור" lists the three new pages (`heSite.footer.more`), which the sitemap includes (`lib/seo.ts`). In-page links: home `after.links`; story `chalalan.more`, `next.links`; keynotes [1] and [2] `link`; beyond links to `/hartzaot`, the techniques and the laws.
+
+### Laws: one passage per law, and the titles to replace
+
+The English page shows one of five passages at random; the Hebrew page shows one fixed passage (index `passageEn` in `data/laws.ts`, tested). Law 7's passage 3 (Amazon "home to almost 50 percent of the species on earth") was avoided as an unverified figure. The law-9 YouTube video (`t6C09HhI6wU`) is carried: YouTube oEmbed (2026-11-30) gives the title "The Purpose of Life is Death" and the author "Yossi Ghinsberg", his own channel. The share menu is not carried (English share text, English site URL).
+
+| # | English title | Hebrew title (our translation, to replace with his book's) | Passage used |
+|---|---|---|---|
+| 1 | If You Want to Be Human, Be a Beast First | כדי להיות אדם, צריך קודם להיות חיה | 3 |
+| 2 | Be the Music, Not the Conductor | להיות המוזיקה, לא המנצח | 3 |
+| 3 | The Fig Tree Will Never Bear Mangos | עץ התאנה לא יניב מנגו | 0 |
+| 4 | The Seasons Always Change | העונות תמיד מתחלפות | 3 |
+| 5 | The Cage Door Is Open | דלת הכלוב פתוחה | 3 |
+| 6 | Evolution Is Created | האבולוציה נבראת | 0 |
+| 7 | Life Is Perfectly Perfect | החיים שלמים בשלמותם | 0 |
+| 8 | The Time Is Now | הזמן הוא עכשיו | 0 |
+| 9 | The Purpose of Life Is Death | תכלית החיים היא המוות | 0 |
+
+### Figures used (all pages, this pass)
+
+| Figure | Hebrew | Source |
+|---|---|---|
+| 20 days alone | עשרים יום | owner 2026-11-30; data/keynotes.ts:34 |
+| four men in all | הם היו ארבעה: הוא ועוד שלושה | owner 2026-11-30 (en/story says "with four men") |
+| 22, Israeli Navy, philosophy at Tel Aviv University | בן 22, אחרי השירות בחיל הים, סטודנט לפילוסופיה | en/story/page.tsx (1981 section) |
+| Day 6, the jaguar | ביום השישי | en/story/page.tsx ("Day 6. A jaguar watched him sleep.") |
+| 1985 Hebrew edition | 1985 | en/story/page.tsx |
+| 20 languages | עשרים שפות | owner 2026-11-30; HE1-HE4 |
+| 25 years on stage | 25 שנה | owner 2026-11-30; data/keynotes.ts:80 |
+| more than 30 countries | יותר מ-30 מדינות | owner 2026-11-30; en/faq/page.tsx:65 |
+| MDRT 2025 Miami Beach, 6,000 | 6,000 איש באולם | owner 2026-11-30; en/story/page.tsx |
+| CoreNet Global 6.6 / 7.0 | דירוג 6.6 מתוך 7.0 | en/story/page.tsx stage stat |
+| Same programmes: Clinton, Branson, Taleb | באותן תוכניות הופיעו גם | en/story/page.tsx stage stat ("Same programmes"); the ticker's longer list (components/ui/CredentialTicker.tsx) not used: one name conflicts with his HE1 bio (Queen Rania vs Queen Noor) |
+| 2017 film, Greg McLean, Daniel Radcliffe; opened the Melbourne International Film Festival | | components/sections/FilmSection.tsx; en/story/page.tsx |
+| on set, 2016 | 2016 | en/story/page.tsx caption "On set, 2016" |
+| IDB funding $1.25 million | 1.25 מיליון דולר | en/yossi/page.tsx |
+| ~40 jobs; health services and schools for 750 people | כ-40; 750 | en/story/page.tsx ("Community impact") |
+| National Geographic Traveler 2002; UNDP Equator Prize 2008 | | en/story/page.tsx |
+| three years with the tribe; six hours upriver | | en/yossi/page.tsx |
+| "thirty years later" Chalalan still runs | שלושים שנה אחר כך | en/yossi/page.tsx |
+| Ambassador, 2025 | 2025 | en/yossi/page.tsx |
+| two decades of group work, hundreds of people | עשרים שנה; מאות אנשים | en/yossi/page.tsx (workshops) |
+| audience of five hundred learns both techniques | חמש מאות איש | en/the-two-techniques/page.tsx |
+| exhale sixty seconds | שישים שניות | en/the-two-techniques/page.tsx |
+| keynote 60 minutes, + 20-30 minute conversation | | en/faq/page.tsx:44; en/keynotes/page.tsx:27 |
+| album 2008, thirteen tracks | | en/story/page.tsx |
+| film clip on home: `videos/the-ants.mp4` | | 47 s; frames viewed (Radcliffe alone in the jungle); Whisper transcript has no dialogue, only cries, so the clip plays with the on-set photo as poster |
+
+### Conservative choices (this pass)
+
+- Audience range on the talks page: "ממפגשי הנהלה קטנים ועד אולמות של אלפים" (the FAQ's wording, no numbers), not "500 to 10,000" or "50 to 10,000+".
+- Keynote length: 60 minutes; the techniques page's "Ninety minutes" left out.
+- Chalalan: no return year ("ten years after"), no "four decades"; the relationship is "עשרות שנים" / "שנים רבות".
+- Lino Cambi: no plot size; Paul Templer is "שותפו" (the English "his brother" would read literally in Hebrew).
+- Book copies: no "1M+", no "millions of readers"; "דור שלם גדל עליו" is the brief's own phrase for the Israeli reach.
+- Keynote endorsements: the `testimonials` list version of each endorser's quote (the endorsements page's rule), not the different wording in `data/keynotes.ts` (Dee Knopp's two versions differ in substance). Dee Knopp's title shown in English (gender unknown).
+- Images: `yossi-canoe.jpg` / `bolivia-canoe.jpg` (the same canoe photo) not used: both are deleted, uncommitted, in the main working tree, which may be Yossi's intent. `ambassador.jpg` (the appointment document) not used: it shows a third party's ID number. Lino Cambi renders not used.
+- Media covers: no Hebrew cover in `public/`; the international covers are shown, captioned as such.
+
+### Strings from his own bios used for the first time
+
+- HE4 2019 (#37 above): story `journey.turn`.
+- HE2 2018 (#21 above, first half): story `stage.heart`.
+- HE5 2020 (#45 above, "טיול שאחרי הצבא"): story `journey.call`.
+- HE1-HE4 (#46, 20 languages): story `book.body`, now owner-confirmed.
+
+### Open questions for Yossi
+
+1. The nine law titles: replace with the titles in the Hebrew "חוקי הג'ונגל"?
+2. The ranking ("top 3 most unforgettable speakers"): which source, which year, which wording? Until then no rank, and the Derek Sweeney "top 5" quote stays off too. Publish that quote?
+3. The Hebrew edition of "בחזרה מטואיצ'י": publisher, and a Hebrew cover file, for the media page.
+4. Queen Rania (English ticker) or Queen Noor (his HE1 bio)? Until settled, neither is named.
+5. The "same programmes" line: right wording ("באותן תוכניות הופיעו גם")?
+6. The canoe photo: deleted on purpose in the main working tree?
+7. Hebrew spellings: פטאבי ג'ויס, רום קסט, קווין גייל, גרג מקלין, ארמוסיו.
+8. The techniques page's "five hundred" audience and the "Guardians of the Madidi" (founded by him): confirm both.
+9. "Paul Templer, שותפו": the English says "his brother".
