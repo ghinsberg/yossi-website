@@ -9,6 +9,6 @@ export default defineConfig({
   esbuild: { jsx: "automatic" },
   test: {
     environment: "node",
-    include: ["lib/**/*.test.ts", "data/**/*.test.ts", "scripts/**/*.test.ts", "components/he/**/*.test.tsx"],
+    include: ["lib/**/*.test.ts", "data/**/*.test.ts", "scripts/**/*.test.ts", "components/he/**/*.test.tsx", "components/he/**/*.test.ts"],
   },
 });

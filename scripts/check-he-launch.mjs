@@ -26,6 +26,11 @@ const HEBREW = new RegExp(
 );
 // Working notes in Hebrew, not shipped: the only file the gate skips on purpose.
 const EXCLUDED = new Set(["data/he/glossary.md"]);
+// The development-only copy editor (npm run he:edit). It never reaches a
+// production build (scripts/check-he-edit-absent.mjs proves it), it holds no
+// Hebrew (components/he/dev/dev-rules.test.ts checks), and its tooling must
+// not hold up or count toward the launch, so it is not part of the gate.
+const EXCLUDED_DIRS = ["components/he/dev/"];
 const DIRS = ["data/he", "app/(he)", "components/he"];
 const CODE_EXT = /\.(ts|tsx)$/;
 const OTHER_EXT = /\.(json|md|mdx|css|js)$/;
@@ -75,6 +80,7 @@ export function findLaunchBlockers(files) {
   for (const { path: raw, text } of files) {
     const path = raw.split(sep).join("/");
     if (/\.test\.tsx?$/.test(path) || EXCLUDED.has(path)) continue;
+    if (EXCLUDED_DIRS.some((d) => path.startsWith(d))) continue;
     if (!DIRS.some((d) => path.startsWith(`${d}/`))) continue;
     // e. Hebrew in any non-code file under the three directories
     if (OTHER_EXT.test(path)) {

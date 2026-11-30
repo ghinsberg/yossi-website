@@ -7,6 +7,7 @@ import HeFooter from "@/components/he/HeFooter";
 import HeMobileCTA from "@/components/he/HeMobileCTA";
 import HeStructuredData from "@/components/he/HeStructuredData";
 import HeDraftBanner from "@/components/he/HeDraftBanner";
+import HeEditSlot from "@/components/he/dev/HeEditSlot";
 import { heSite } from "@/data/he/site";
 import { AGENT_ORDER_SCRIPT } from "@/lib/he/agentOrder";
 import { HE_SHARE_DESCRIPTION, HE_SHARE_IMAGE, hebrewOpenGraphBase, shareTitle } from "@/lib/he/canonical";
@@ -68,6 +69,8 @@ export default function HebrewRootLayout({ children }: Readonly<{ children: Reac
         </main>
         <HeMobileCTA />
         <HeFooter />
+        {/* Development only (npm run he:edit): renders nothing in a production build. */}
+        <HeEditSlot />
       </body>
     </html>
   );

@@ -172,3 +172,12 @@ describe("collect", () => {
     ]);
   });
 });
+
+describe("development-only editor", () => {
+  it("skips components/he/dev, but still checks the rest of components/he", () => {
+    const text = 'const a = draft("x");\nconst h = "ש";\n';
+    expect(findLaunchBlockers([{ path: "components/he/dev/HeEditOverlay.tsx", text }])).toEqual([]);
+    expect(findLaunchBlockers([{ path: "components/he/devtools.tsx", text }]).length).toBeGreaterThan(0);
+    expect(findLaunchBlockers([{ path: "components/he/HeX.tsx", text }]).length).toBeGreaterThan(0);
+  });
+});
