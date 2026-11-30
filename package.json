@@ -8,7 +8,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run",
+    "he:edit": "node scripts/he-edit.mjs"
   },
   "dependencies": {
     "@elevenlabs/react": "^1.6.4",

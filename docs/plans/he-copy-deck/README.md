@@ -1,5 +1,17 @@
 # Hebrew copy deck (for Yossi's edit)
 
+## How Yossi edits (from 2026-11-30)
+
+Yossi edits the Hebrew copy on the site itself, where he sees each text in place with its heading and picture.
+
+- **Start:** `npm run he:edit` in this worktree. It starts the edit helper (`scripts/he-edit-server.mjs`, 127.0.0.1:3101) and the site in development mode (`next dev`, port 3100), and prints `Edit the site at http://he.localhost:3100/`. Ctrl+C stops both.
+- **On the page:** with "Edit text" on (the corner control), he clicks a text, changes it in the panel and saves, or presses "Approve as is". A save writes the text into `data/he/` as `ok("...")` (approved); an emptied text becomes `""` and disappears from the site. Image descriptions, tab titles and other text that is not shown as text are under "Hidden texts on this page". "What changed" lists this session's saves, each with Undo (the old text comes back as a draft).
+- **Record:** `docs/plans/he-copy-deck/edits-log.jsonl`, one line per save (`time, file, path, before, after, status`), is the record of what he approved.
+- **After a session:** Vandam reviews the changes in `data/he/` and commits them (the helper never runs git).
+- **The Google Doc below is superseded.** It is no longer kept in step with the site. It was not deleted or changed.
+
+The rest of this file describes the earlier Google Doc workflow, kept for its history.
+
 Yossi edits the Hebrew site copy in a Google Doc, not in code.
 
 - **Doc:** https://docs.google.com/document/d/1BRNVS7wIkA7vedef8Q0NdSQfAxXQ-HnHc6JrpEfK3Us/edit (in his Drive, created 2026-11-24).
