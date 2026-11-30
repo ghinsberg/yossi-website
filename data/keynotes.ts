@@ -33,19 +33,19 @@ export const keynotes: Keynote[] = [
       "The map has run out. Every organisation is navigating terrain that didn't exist five years ago: disruption, volatility, the quiet collapse of certainty as a management tool.\n\nIn 1981, Yossi Ghinsberg spent 20 days alone in the Bolivian Amazon. No map. No food. No rescue coming. He did not have a framework. He had instinct, will, and the refusal to stop moving. He came out the other side with something no course teaches.\n\nThat is what this keynote offers. Not theory. Not optimism. A way of thinking that works when nothing is certain. Leaders leave making faster decisions and trusting their own judgment. Teams stop waiting for the map to reappear and start navigating the terrain in front of them.",
     takeaways: [
       {
-        title: "Redefining Stress",
+        title: "The Map Is a Memory",
         description:
-          "Redefining stress as a misdirected survival instinct, the clarity tool no framework teaches",
+          "Every plan describes ground that has already moved. Leaders who wait for certainty to return are reading a map of a place that no longer exists.",
       },
       {
-        title: "The Illusion of Control",
+        title: "You Build from the Fall",
         description:
-          "Why adaptability beats certainty as a leadership strategy",
+          "Losing the plan is the starting point, not the end. What you build after it is the only thing that was ever yours.",
       },
       {
-        title: "Innovation Under Pressure",
+        title: "Move Before You Are Sure",
         description:
-          "The creative muscle every organisation needs now",
+          "Alone in the Amazon, standing still was the danger. Deciding without full information is a skill, and it can be learned.",
       },
     ],
     bestFor:
