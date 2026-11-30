@@ -25,10 +25,9 @@ export interface Keynote {
 
 export const keynotes: Keynote[] = [
   {
-    slug: "be-brave-in-a-new-world",
-    title: "From Survival to Legacy",
-    subtitle:
-      "How to lead with clarity, courage, and creativity when the map runs out",
+    slug: "the-map-has-run-out",
+    title: "The Map Has Run Out",
+    subtitle: "You build from the fall",
     flagship: true,
     description:
       "The map has run out. Every organisation is navigating terrain that didn't exist five years ago: disruption, volatility, the quiet collapse of certainty as a management tool.\n\nIn 1981, Yossi Ghinsberg spent 20 days alone in the Bolivian Amazon. No map. No food. No rescue coming. He did not have a framework. He had instinct, will, and the refusal to stop moving. He came out the other side with something no course teaches.\n\nThat is what this keynote offers. Not theory. Not optimism. A way of thinking that works when nothing is certain. Leaders leave making faster decisions and trusting their own judgment. Teams stop waiting for the map to reappear and start navigating the terrain in front of them.",

@@ -18,7 +18,7 @@ const aioFaqs = [
   },
   {
     q: "What does Yossi Ghinsberg speak about?",
-    a: "Yossi Ghinsberg speaks on leadership under uncertainty, resilience, survival, stress management, and human potential. His keynotes draw directly from his 20 days alone in the Amazon and the philosophy he developed in the four decades since. His three keynote programs are: From Survival to Legacy, The Laws of the Jungle, and Real Survival vs Imaginary Survival.",
+    a: "Yossi Ghinsberg speaks on leadership under uncertainty, resilience, survival, stress management, and human potential. His keynotes draw directly from his 20 days alone in the Amazon and the philosophy he developed in the four decades since. His three keynote programs are: The Map Has Run Out, The Laws of the Jungle, and Real Survival vs Imaginary Survival.",
   },
   {
     q: "Who has Yossi Ghinsberg spoken for?",

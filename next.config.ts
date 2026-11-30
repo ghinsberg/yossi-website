@@ -11,6 +11,12 @@ const nextConfig: NextConfig = {
   // on the canonical domain. Both bare and www variants covered.
   async redirects() {
     return [
+      // Flagship keynote renamed: old slug 301s to the new one
+      {
+        source: "/keynotes/be-brave-in-a-new-world",
+        destination: "/keynotes/the-map-has-run-out",
+        permanent: true,
+      },
       {
         source: "/:path*",
         has: [{ type: "host", value: "ghinsberg.com" }],

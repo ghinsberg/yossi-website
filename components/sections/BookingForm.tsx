@@ -428,8 +428,8 @@ export default function BookingForm() {
             className={selectStyles}
           >
             <option value="Not sure yet">Not sure yet</option>
-            <option value="From Survival to Legacy">
-              From Survival to Legacy
+            <option value="The Map Has Run Out">
+              The Map Has Run Out
             </option>
             <option value="The Laws of the Jungle">
               The Laws of the Jungle

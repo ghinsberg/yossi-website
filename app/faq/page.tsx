@@ -37,7 +37,7 @@ const faqs = [
     items: [
       {
         q: "What keynotes does Yossi offer?",
-        a: "Three programs: 'From Survival to Legacy' — the flagship; 'The Laws of the Jungle' — nine principles distilled from the Amazon and four decades of applying them; and 'Real Survival vs Imaginary Survival' — the stress and resilience keynote, which includes two unique somatic techniques taught nowhere else.",
+        a: "Three programs: 'The Map Has Run Out' — the flagship; 'The Laws of the Jungle' — nine principles distilled from the Amazon and four decades of applying them; and 'Real Survival vs Imaginary Survival' — the stress and resilience keynote, which includes two unique somatic techniques taught nowhere else.",
       },
       {
         q: "How long is a keynote?",

@@ -1541,7 +1541,7 @@ A WORD ON YOSSI GHINSBERG
 
 Yossi Ghinsberg speaks to audiences worldwide and travels from California for North American events. In 1981, at age 22, he survived 20 days alone in the Bolivian Amazon rainforest with no food, no fire, and no tools. His memoir Jungle became the 2017 film "Jungle" starring Daniel Radcliffe.
 
-Booking him follows the same path as the timeline above. Enquiries go through regional bureau contacts, and every enquiry receives a tailored proposal within 48 hours. His three keynotes, "From Survival to Legacy", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", are customized per event, so the earlier you share your brief, the better the fit. Availability for any specific date is something to ask the bureau directly.
+Booking him follows the same path as the timeline above. Enquiries go through regional bureau contacts, and every enquiry receives a tailored proposal within 48 hours. His three keynotes, "The Map Has Run Out", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", are customized per event, so the earlier you share your brief, the better the fit. Availability for any specific date is something to ask the bureau directly.
 
 THE SHORT VERSION
 
@@ -1680,7 +1680,7 @@ That runs to about 75 words. It has a hook, a fact, a link to the event, and a c
 
 A WORD ON YOSSI GHINSBERG
 
-Yossi Ghinsberg speaks to audiences worldwide and travels from California for North American events. His memoir Jungle became the 2017 film "Jungle" starring Daniel Radcliffe. He offers three keynotes, "From Survival to Legacy", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", each customized per event.
+Yossi Ghinsberg speaks to audiences worldwide and travels from California for North American events. His memoir Jungle became the 2017 film "Jungle" starring Daniel Radcliffe. He offers three keynotes, "The Map Has Run Out", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", each customized per event.
 
 If you are booking him, ask the bureau contact for the preferred introduction early. Details about format, such as keynote only or keynote plus a fireside chat, shape what the host says, so agree that first. Booking enquiries go through the regional contacts listed on the booking page, and every enquiry receives a tailored proposal within 48 hours.
 
@@ -1797,7 +1797,7 @@ WHERE YOSSI GHINSBERG FITS
 
 Yossi Ghinsberg is a keynote speaker, author, and survivor. In 1981, at age 22, he survived 20 days alone in the Bolivian Amazon rainforest with no food, no fire, and no tools. His memoir Jungle became the 2017 film "Jungle" starring Daniel Radcliffe.
 
-For leadership audiences, he speaks on survival, resilience, adaptation, and leadership, drawing on what he lived rather than on theory. His framework, The Laws of the Jungle, takes principles he observed in the Amazon and applies them to business and life. His keynotes include "From Survival to Legacy", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", and each is customized per event.
+For leadership audiences, he speaks on survival, resilience, adaptation, and leadership, drawing on what he lived rather than on theory. His framework, The Laws of the Jungle, takes principles he observed in the Amazon and applies them to business and life. His keynotes include "The Map Has Run Out", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", and each is customized per event.
 
 He speaks worldwide and travels from California for North American events. Formats include a 60 minute keynote, a keynote with a 20 to 30 minute fireside chat, and half-day or full-day workshops. Audiences leave with practical tools, including the Snake Breath technique for acute stress and the Real vs Imaginary Survival framework for separating true threats from manufactured stress.
 
@@ -1914,7 +1914,7 @@ Yossi Ghinsberg is a keynote speaker, author, and survivor. In 1981, at age 22, 
 
 He is not a safety professional and does not present himself as one. What he brings is a lived story about how people behave when things go wrong, and what separates a real threat from a manufactured one. His keynote "Real Survival vs Imaginary Survival" is built around that idea, and audiences leave with the Snake Breath technique for acute stress and Full Sensory Activation for presence under pressure.
 
-His keynotes are "From Survival to Legacy", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", and each is customized per event. He speaks worldwide and travels from California for North American events. Formats include a 60 minute keynote, a keynote with a 20 to 30 minute fireside chat, and half-day or full-day workshops.
+His keynotes are "The Map Has Run Out", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", and each is customized per event. He speaks worldwide and travels from California for North American events. Formats include a 60 minute keynote, a keynote with a 20 to 30 minute fireside chat, and half-day or full-day workshops.
 
 Whether he suits your event depends on what your people need. If your audience needs technical safety training, book a technical expert. If they need a story that gets them thinking about risk, judgment, and staying calm, he may be one option to consider.
 
