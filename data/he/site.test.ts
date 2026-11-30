@@ -14,6 +14,13 @@ describe("heSite", () => {
   it("every nav href has a page under app/(he)/he", () => {
     for (const item of heSite.nav) expect(routeExists(item.href), item.href).toBe(true);
   });
+  it("every footer 'more' href has a page and a page name", () => {
+    expect(heSite.footer.more.length).toBeGreaterThan(0);
+    for (const item of heSite.footer.more) {
+      expect(routeExists(item.href), item.href).toBe(true);
+      expect(heSite.pageNames[item.href.slice(1)], item.href).toBeTruthy();
+    }
+  });
   it("booking href has a page", () => {
     expect(heSite.bookingHref).toBe("/hazmana");
     expect(routeExists(heSite.bookingHref)).toBe(true);

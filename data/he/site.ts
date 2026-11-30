@@ -50,6 +50,13 @@ export const heSite = {
     // the contact column only while this is non-empty.
     contactPlaceholder: "",
     rights: draft("כל הזכויות שמורות ליוסי גינסברג"),
+    // Added 2026-11-30: the pages beyond the six in the header (the header has
+    // no room for more). Rendered as a second footer column; also in the
+    // sitemap (lib/seo.ts) and linked from inside the pages.
+    moreTitle: draft("עוד מהסיפור"),
+    more: [
+      { label: draft("חוקי הג'ונגל"), href: "/hukei-hajungle" },
+    ] as { label: string; href: string }[],
   },
   ui: {
     homeAria: draft("יוסי גינסברג, לעמוד הראשי"),
@@ -97,6 +104,7 @@ export const heSite = {
     toda: draft("תודה"),
     negishut: draft("הצהרת נגישות"),
     pratiyut: draft("מדיניות פרטיות"),
+    "hukei-hajungle": draft("חוקי הג'ונגל"),
   } as Record<string, string>,
 };
 

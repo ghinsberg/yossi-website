@@ -48,7 +48,7 @@ describe("page map", () => {
     const cases: [string, string][] = [
       ["/", "home"], ["/hasipur", "story"], ["/hartzaot", "keynotes"], ["/video", "videos"],
       ["/hamlatzot", "endorsements"], ["/tikshoret", "media"], ["/sheelot", "faq"], ["/hazmana", "booking"],
-      ["/hazmana", "agents"], ["/toda", "thanks"],
+      ["/hazmana", "agents"], ["/toda", "thanks"], ["/hukei-hajungle", "laws"],
     ];
     for (const [p, f] of cases) expect(onPage(s(f, "x.y", "t"), p)).toBe(true);
     expect(onPage(s("home", "x", "t"), "/hasipur")).toBe(false);

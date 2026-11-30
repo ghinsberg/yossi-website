@@ -12,10 +12,11 @@ export const EN_BASE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://yossighinsberg.com";
 
 // Single source of truth for the Hebrew pages: home, then the same nav,
-// booking and legal links the header and footer render. /toda is left out.
+// footer "more", booking and legal links the header and footer render. /toda is left out.
 export const HE_SITEMAP_PATHS: string[] = [
   "/",
   ...heSite.nav.map((n) => n.href),
+  ...heSite.footer.more.map((n) => n.href),
   heSite.bookingHref,
   ...heSite.footer.legalLinks.map((l) => l.href),
 ];

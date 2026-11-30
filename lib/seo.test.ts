@@ -6,6 +6,8 @@ import { speakerLocations } from "@/data/locations";
 
 const EN = "https://yossighinsberg.com";
 const HE = "https://he.example.co.il";
+// The pages in the footer's "more" column (added 2026-11-30), in order.
+const HE_MORE = ["/hukei-hajungle"];
 
 describe("sitemapFor", () => {
   // The English sitemap as it was before the Hebrew work: a fixed list of
@@ -58,13 +60,14 @@ describe("sitemapFor", () => {
   it("english never lists a Hebrew path", () => {
     expect(en.some((e) => /\/he(\/|$)/.test(e.url.slice(EN.length)))).toBe(false);
   });
-  it("hebrew lists the ten pages on the Hebrew base and no English path", () => {
+  it("hebrew lists the indexable pages on the Hebrew base and no English path", () => {
     const urls = sitemapFor("he", HE).map((e) => e.url);
     expect(urls).toEqual([
       `${HE}/`, `${HE}/hasipur`, `${HE}/hartzaot`, `${HE}/video`, `${HE}/hamlatzot`,
-      `${HE}/tikshoret`, `${HE}/sheelot`, `${HE}/hazmana`, `${HE}/negishut`, `${HE}/pratiyut`,
+      `${HE}/tikshoret`, `${HE}/sheelot`, ...HE_MORE.map((p) => `${HE}${p}`),
+      `${HE}/hazmana`, `${HE}/negishut`, `${HE}/pratiyut`,
     ]);
-    expect(urls).toHaveLength(10);
+    expect(urls).toHaveLength(10 + HE_MORE.length);
     expect(urls.some((u) => u.includes("yossighinsberg.com"))).toBe(false);
     expect(urls.some((u) => u.endsWith("/toda"))).toBe(false);
   });

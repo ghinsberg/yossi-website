@@ -34,6 +34,7 @@ const PAGE_SOURCES: Record<string, Source[]> = {
   "/toda": [{ file: "data/he/thanks.ts" }],
   "/negishut": [{ file: "data/he/legal.ts", prefix: "heLegal.accessibility" }],
   "/pratiyut": [{ file: "data/he/legal.ts", prefix: "heLegal.privacy" }],
+  "/hukei-hajungle": [{ file: "data/he/laws.ts" }],
 };
 
 /** The page key for a browser pathname, on the Hebrew host or under /he. */

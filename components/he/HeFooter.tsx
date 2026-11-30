@@ -6,7 +6,7 @@ export default function HeFooter() {
   return (
     <footer className="bg-brand-bg border-t border-brand-gold/20 pt-16 pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-16">
       <div className="max-w-7xl mx-auto px-6">
-        <div className={`grid grid-cols-1 gap-12 ${f.contactPlaceholder ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
+        <div className={`grid grid-cols-1 gap-12 ${f.contactPlaceholder ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
           <div>
             <Link href="/" className="font-heading font-extrabold text-2xl text-brand-text">
               {heSite.name}
@@ -27,6 +27,21 @@ export default function HeFooter() {
             </ul>
             </nav>
           </div>
+
+          {f.more.length > 0 ? (
+            <div>
+              <h2 className="text-sm text-brand-text-secondary mb-4">{f.moreTitle}</h2>
+              <ul className="space-y-3">
+                {f.more.map((link) => (
+                  <li key={link.href}>
+                    <Link href={link.href} className="inline-block py-1 text-sm text-brand-text-secondary hover:text-brand-text transition">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
 
           {/* Shown only while contactPlaceholder has text (cleared 2026-11-24). Both agents' phone, WhatsApp and email live on the booking page cards. */}
           {f.contactPlaceholder ? (
