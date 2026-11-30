@@ -7,7 +7,7 @@ import { speakerLocations } from "@/data/locations";
 const EN = "https://yossighinsberg.com";
 const HE = "https://he.example.co.il";
 // The pages in the footer's "more" column (added 2026-11-30), in order.
-const HE_MORE = ["/hukei-hajungle", "/shtei-hatechnikot"];
+const HE_MORE = ["/hukei-hajungle", "/shtei-hatechnikot", "/meever-labama"];
 
 describe("sitemapFor", () => {
   // The English sitemap as it was before the Hebrew work: a fixed list of

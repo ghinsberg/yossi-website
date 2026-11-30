@@ -14,6 +14,7 @@ import NegishutPage, { metadata as negMeta } from "@/app/(he)/he/negishut/page";
 import PratiyutPage, { metadata as priMeta } from "@/app/(he)/he/pratiyut/page";
 import LawsPage from "@/app/(he)/he/hukei-hajungle/page";
 import TechniquesPage from "@/app/(he)/he/shtei-hatechnikot/page";
+import BeyondPage from "@/app/(he)/he/meever-labama/page";
 import NotFound from "@/app/(he)/he/not-found";
 import HeHeader from "./HeHeader";
 import HeFooter from "./HeFooter";
@@ -28,7 +29,7 @@ import { findLaunchBlockers } from "../../scripts/check-he-launch.mjs";
 const pages = {
   home: HomePage, hasipur: HasipurPage, hartzaot: HartzaotPage, video: VideoPage,
   hamlatzot: HamlatzotPage, tikshoret: TikshoretPage, sheelot: SheelotPage,
-  hazmana: HazmanaPage, toda: TodaPage, negishut: NegishutPage, pratiyut: PratiyutPage, laws: LawsPage, techniques: TechniquesPage, notFound: NotFound,
+  hazmana: HazmanaPage, toda: TodaPage, negishut: NegishutPage, pratiyut: PratiyutPage, laws: LawsPage, techniques: TechniquesPage, beyond: BeyondPage, notFound: NotFound,
 };
 const count = (html: string, needle: string) => html.split(needle).length - 1;
 const layoutSrc = readFileSync("app/(he)/he/layout.tsx", "utf8");

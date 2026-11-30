@@ -36,6 +36,7 @@ const PAGE_SOURCES: Record<string, Source[]> = {
   "/pratiyut": [{ file: "data/he/legal.ts", prefix: "heLegal.privacy" }],
   "/hukei-hajungle": [{ file: "data/he/laws.ts" }],
   "/shtei-hatechnikot": [{ file: "data/he/techniques.ts" }],
+  "/meever-labama": [{ file: "data/he/beyond.ts" }],
 };
 
 /** The page key for a browser pathname, on the Hebrew host or under /he. */
