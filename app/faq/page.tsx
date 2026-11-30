@@ -79,7 +79,7 @@ const faqs = [
       },
       {
         q: "Can these techniques be learned in a single session?",
-        a: "Yes. Both are learnable in a single session — and immediately applicable. Audiences of 500 have learned and practised both in a single keynote.",
+        a: "Yes. Both are learnable in a single session — and immediately applicable. Whole audiences have learned and practised both in a single keynote.",
       },
     ],
   },

@@ -298,7 +298,7 @@ export default function TheTwoTechniquesPage() {
             What happens in the room.
           </h2>
           <p className="text-brand-bg/70 text-lg leading-relaxed">
-            Within a single session, an audience of five hundred people learns both techniques.
+            Within a single session, a whole audience learns both techniques.
             Not lectures about them. The actual techniques. Practiced together in the room.
             The shift is physical and it is immediate.
           </p>
