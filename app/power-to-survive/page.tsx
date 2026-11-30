@@ -77,7 +77,7 @@ export default function PowerToSurvivePage() {
             Power to Survive
           </h1>
           <p className="text-xl text-brand-text-secondary mt-6 max-w-3xl leading-relaxed">
-            Survival is not about physical strength. Yossi Ghinsberg spent 21
+            Survival is not about physical strength. Yossi Ghinsberg spent 20
             days alone in the Bolivian Amazon with no food, no shelter, and no
             guarantee of rescue. What kept him alive was not fitness. It was the
             power to choose.
@@ -107,7 +107,7 @@ export default function PowerToSurvivePage() {
           <div className="max-w-3xl space-y-6 text-brand-text-secondary text-lg leading-relaxed">
             <p>
               Power to Survive is Yossi Ghinsberg&apos;s proprietary keynote
-              concept, developed over four decades of speaking to leaders,
+              concept, developed over 25 years of speaking to leaders,
               teams, and organisations under pressure. It is not a framework
               invented in a conference room. It was extracted from 20 days
               of actual survival in the Bolivian Amazon and refined through

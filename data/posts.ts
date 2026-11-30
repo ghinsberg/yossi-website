@@ -70,7 +70,7 @@ WHAT A GREAT SPEAKER LOOKS LIKE
 
 They have a story that is genuinely theirs. They can tell you specifically how it connects to what your audience is facing. They ask questions about your people before they talk about their content. They make it easy on you logistically. They show up early, stay late if you need them to, and leave the room in better shape than they found it.
 
-Yossi Ghinsberg survived 20 days alone in the Amazon with no food, no rescue, and no way out. He has been briefing his talk for four decades and still asks every organiser the same question: what do your people actually need to hear right now? That is the starting point. The rest follows from the answer.
+Yossi Ghinsberg survived 20 days alone in the Amazon with no food, no rescue, and no way out. He has been briefing his talk for 25 years and still asks every organiser the same question: what do your people actually need to hear right now? That is the starting point. The rest follows from the answer.
 
 For a full overview of Yossi's keynote programs, visit yossighinsberg.com/keynotes.`,
   },
@@ -104,7 +104,7 @@ That is not theatre. It is physiology. Real stories activate a different part of
 
 This is why audiences still talk about certain talks months later and cannot remember what the speaker wore or what their key points were. They remember how they felt. And how they felt was real.
 
-THE AMAZON. THE 21 DAYS. WHAT IT PRODUCED.
+THE AMAZON. THE 20 DAYS. WHAT IT PRODUCED.
 
 In 1981, Yossi Ghinsberg walked into the Bolivian Amazon with three other men. The group separated. The guide disappeared. When the raft hit a waterfall on the Tuichi River, Yossi and his companion Kevin Gale were split apart. Kevin made it out. Yossi did not know that. He was alone, on the wrong side of an impassable waterfall, in a rainforest with no trail and no way to signal for help.
 
@@ -126,7 +126,7 @@ Learn more about Yossi's survival story at yossighinsberg.com/story.`,
   },
   {
     slug: "amazon-survival-leadership-lessons",
-    title: "21 Days Alone in the Amazon: What It Taught Me About Leadership",
+    title: "20 Days Alone in the Amazon: What It Taught Me About Leadership",
     date: "2025-05-08",
     readTime: "8 min read",
     category: "Leadership",
@@ -138,7 +138,7 @@ Learn more about Yossi's survival story at yossighinsberg.com/story.`,
       "Yossi Ghinsberg",
       "jungle leadership",
     ],
-    content: `21 DAYS ALONE IN THE AMAZON: WHAT IT TAUGHT ME ABOUT LEADERSHIP
+    content: `20 DAYS ALONE IN THE AMAZON: WHAT IT TAUGHT ME ABOUT LEADERSHIP
 
 October 1981. I was 22 years old. I had been in the Bolivian Amazon for several weeks with three other men — Marcus Stamm, Karl Ruchprecher, and Kevin Gale. The four of us had walked into the jungle together on the word of a man called Karl, who claimed to know where uncharted gold was and where indigenous tribes had never seen outsiders. We followed him. We should not have.
 
@@ -184,7 +184,7 @@ Kevin found me on day 21. He had not given up. He had organised a search with lo
 
 The lesson that has stayed with me longest is not about strength. It is about the specific people who do not give up on you. Kevin could have declared me lost. The villagers had their own lives. They kept searching because they had made a decision that the search was not over.
 
-Find people who do not give up on the search. Be someone who does not give up on the search. In 40 years of speaking, I have never found a more useful definition of what a team is supposed to do.`,
+Find people who do not give up on the search. Be someone who does not give up on the search. In 25 years of speaking, I have never found a more useful definition of what a team is supposed to do.`,
   },
   {
     slug: "resilience-speaker-what-to-look-for",
@@ -467,7 +467,7 @@ A fair fee reflects the supply-demand reality for that specific speaker. It refl
 
 The honest question to ask is not whether the fee is high. It is whether the return on investment closes the gap. If a speaker at $40,000 generates $200,000 in business because of how the room felt after the keynote, the fee is not a cost. If a speaker at $5,000 delivers something generic that is forgotten by Tuesday, the fee was not actually low.
 
-Yossi Ghinsberg has been speaking professionally for over 30 years. His fee reflects a talk that is genuinely customised for every event, preparation calls included, with full travel transparency upfront. To discuss fees and availability, contact this office or reach out through his bureau representatives.`,
+Yossi Ghinsberg has been speaking professionally for 25 years. His fee reflects a talk that is genuinely customised for every event, preparation calls included, with full travel transparency upfront. To discuss fees and availability, contact this office or reach out through his bureau representatives.`,
   },
   {
     slug: "mdrt-keynote-speaker",
@@ -476,7 +476,7 @@ Yossi Ghinsberg has been speaking professionally for over 30 years. His fee refl
     readTime: "6 min read",
     category: "Speaking",
     excerpt:
-      "10,000 of the top financial professionals in the world. One main stage. What it is like to stand in front of that room, and why the Amazon story lands with people who understand risk for a living.",
+      "6,000 of the top financial professionals in the world. One main stage. What it is like to stand in front of that room, and why the Amazon story lands with people who understand risk for a living.",
     keywords: [
       "MDRT keynote speaker",
       "MDRT main stage",
@@ -490,11 +490,11 @@ MDRT is not a regular industry conference. To qualify for membership, financial 
 
 That last part is the thing you feel most as a speaker. This audience does not give you the benefit of the doubt. They are professional evaluators. Risk assessment is their daily work. They listen for the gap between what someone is saying and what is actually true.
 
-WHAT 10,000 PEOPLE IN A ROOM ACTUALLY FEELS LIKE
+WHAT 6,000 PEOPLE IN A ROOM ACTUALLY FEELS LIKE
 
 The main stage at MDRT has held up to 10,000 attendees. That number does not prepare you for the physical reality of standing on that stage. The room has a sound and a weight that smaller venues do not. When it goes quiet, the quiet is enormous.
 
-The first time I stood on a stage of that scale, what I noticed was not nerves but calibration. Everything needs to land differently at that scale. The pauses are longer. The silence between sentences does the work. A story that moves 300 people will move 10,000 differently, not more or less, but differently, with a particular collective quality that you can feel from the stage.
+The first time I stood on a stage of that scale, what I noticed was not nerves but calibration. Everything needs to land differently at that scale. The pauses are longer. The silence between sentences does the work. A story that moves 300 people will move 6,000 differently, not more or less, but differently, with a particular collective quality that you can feel from the stage.
 
 When I told the Amazon story in 2025, the separation on the river, the 20 days, the decision on day eleven when I almost stopped, the room went to a place that I have come to recognise after decades of telling this story. Not silence as absence. Silence as presence. The audience is somewhere else for a period of time, and then they come back, and what they bring back with them is the thing that makes this work meaningful.
 
@@ -510,7 +510,7 @@ The Amazon story is not an analogy for the financial services world. But for a r
 
 THE PRIVILEGE OF THE ROOM
 
-I have spoken to a lot of audiences over 40 years. MDRT remains one of the ones I think about most carefully before I walk on stage. Not because the room is large. I have spoken to larger. Because the room has earned the right to demand something genuine.
+I have spoken to a lot of audiences over 25 years. MDRT remains one of the ones I think about most carefully before I walk on stage. Not because the room is large. I have spoken to larger. Because the room has earned the right to demand something genuine.
 
 There is no better incentive for a speaker to be at their best.
 
@@ -536,7 +536,7 @@ October 1981. The Tuichi River, Bolivia. The raft went over a waterfall. When Yo
 
 What followed was 20 days of decision-making under conditions that removed every scaffold we usually rely on: information, advisors, feedback loops, precedent. Every decision was made with incomplete data, in real time, with physical consequences that could not be reversed.
 
-Those 20 days produced three observations about leading under uncertainty that have not changed in 40 years of being tested against boardrooms, strategy sessions, and crisis conversations.
+Those 20 days produced three observations about leading under uncertainty that have not changed in 25 years of being tested against boardrooms, strategy sessions, and crisis conversations.
 
 OBSERVATION ONE: THE COST OF WAITING COMPOUNDS
 
@@ -664,9 +664,9 @@ Yossi Ghinsberg speaks exclusively in keynote format: opening or closing plenary
 
 In October 1981, a 22-year-old Israeli traveller named Yossi Ghinsberg walked into the Bolivian Amazon with three companions. He came out alone, six weeks later, having spent 20 days without food, shelter, or any knowledge that anyone was looking for him. He weighed 18 kilograms less than when he had entered. He was alive, which had not seemed likely for most of those 20 days.
 
-That story became a book, published in Hebrew in 1985 and eventually translated into more than 30 languages. It became a Hollywood film in 2017, Jungle, directed by Greg McLean and starring Daniel Radcliffe as Yossi. And it became the foundation of a speaking career that has taken Yossi to more than 70 countries and to the main stages of some of the largest conferences in the world.
+That story became a book, published in Hebrew in 1985 and eventually translated into 20 languages. It became a Hollywood film in 2017, Jungle, directed by Greg McLean and starring Daniel Radcliffe as Yossi. And it became the foundation of a speaking career that has taken Yossi to more than 30 countries and to the main stages of some of the largest conferences in the world.
 
-But the story started with four men and a guide who may not have been who he claimed to be.
+But the story started with four men, one of them a guide who may not have been who he claimed to be.
 
 HOW IT BEGAN
 
@@ -704,7 +704,7 @@ Yossi returned to Israel. He wrote about what had happened. The book reached rea
 
 The film, released in 2017, brought the story to an audience that had not read the book. Daniel Radcliffe's portrayal of Yossi was developed in close collaboration with him. McLean's direction placed the physical reality of the jungle at the centre of the film, which is the correct choice.
 
-What the film cannot fully capture is what came after. The 40 years of standing on stages around the world and working out, in conversation with audiences from every industry and culture, what the Amazon experience actually meant. Not what it felt like. What it meant for other people facing their own situations where the expected outcome disappears and the only option is to decide what to do next.
+What the film cannot fully capture is what came after. The 25 years of standing on stages around the world and working out, in conversation with audiences from every industry and culture, what the Amazon experience actually meant. Not what it felt like. What it meant for other people facing their own situations where the expected outcome disappears and the only option is to decide what to do next.
 
 That is the work Yossi has been doing since 1981. The Amazon was the beginning of it.
 
@@ -911,7 +911,7 @@ The difference is not the scale of the adventure. It is what happened afterward.
 
 A speaker who summited Everest in 2010, wrote a book about it, and has been delivering the same keynote since 2011 has not developed the content. The story is the same. The audience is different every time. The relationship between the experience and its meaning has not deepened.
 
-A speaker who has spent 40 years in conversation with audiences about what a survival experience actually means, across dozens of industries and cultures, has developed something that the initial experience alone could not produce. The content is alive. It has been refined by thousands of conversations. It has been tested against real situations that real audiences have brought to it.
+A speaker who has spent 25 years in conversation with audiences about what a survival experience actually means, across dozens of industries and cultures, has developed something that the initial experience alone could not produce. The content is alive. It has been refined by thousands of conversations. It has been tested against real situations that real audiences have brought to it.
 
 This is the distinction that matters. Not what happened. What was done with it.
 
@@ -919,9 +919,9 @@ THE AMAZON WAS NOT THE POINT
 
 Yossi Ghinsberg spent 20 days alone in the Bolivian Amazon in 1981. That story is extraordinary. It became a book. It became a film. It has been told on main stages at MDRT, at global insurance conferences, at leadership summits, at technology companies and banks and health systems. The story travels.
 
-But the Amazon is not the point of Yossi's speaking. It is the context. The point is what 40 years of examining that experience, in conversation with audiences from every background and industry, has produced in terms of specific, transferable observations about how human beings behave under genuine pressure.
+But the Amazon is not the point of Yossi's speaking. It is the context. The point is what 25 years of examining that experience, in conversation with audiences from every background and industry, has produced in terms of specific, transferable observations about how human beings behave under genuine pressure.
 
-The Laws of the Jungle, nine principles drawn from how the Amazon ecosystem actually works, took decades to develop. Not because they are complicated but because testing an idea against thousands of people in dozens of contexts takes time. The Real versus Imaginary Survival keynote is built from observations about how the nervous system functions that were not in any book in 1981 but that Yossi has arrived at through 40 years of watching what lands with audiences and why.
+The Laws of the Jungle, nine principles drawn from how the Amazon ecosystem actually works, took decades to develop. Not because they are complicated but because testing an idea against thousands of people in dozens of contexts takes time. The Real versus Imaginary Survival keynote is built from observations about how the nervous system functions that were not in any book in 1981 but that Yossi has arrived at through 25 years of watching what lands with audiences and why.
 
 The adventure was the beginning of the work. The work is what followed.
 
@@ -935,7 +935,7 @@ Ask: what would you change about your keynote for our audience specifically? The
 
 The adventure speaker market has room for both types. But only one of them is worth the investment when your event needs a keynote that produces something that stays in the room long after the lights go up.
 
-Yossi Ghinsberg has been speaking professionally since the mid-1980s. His content has been developed in active conversation with audiences for four decades. To discuss whether he is right for your event, contact this office or reach out through his bureau representatives.`,
+Yossi Ghinsberg has been speaking professionally for 25 years. His content has been developed in active conversation with audiences ever since. To discuss whether he is right for your event, contact this office or reach out through his bureau representatives.`,
   },
   {
     slug: "how-to-brief-a-keynote-speaker",

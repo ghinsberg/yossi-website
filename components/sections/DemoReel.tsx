@@ -32,7 +32,7 @@ export default function DemoReel() {
             { stat: "Most Unforgettable", label: "Speaker, The Sweeney Agency" },
             { stat: "Top 10", label: "Highest-Rated Inspirational Speakers, The Sweeney Agency" },
             { stat: "Jungle", label: "Film starring Daniel Radcliffe" },
-            { stat: "55+", label: "Countries" },
+            { stat: "30+", label: "Countries" },
           ].map(({ stat, label }) => (
             <div key={label}>
               <p className="text-brand-gold font-bold text-xl">{stat}</p>

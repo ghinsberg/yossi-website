@@ -112,7 +112,7 @@ export default function MediaPage() {
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-brand-gold mt-1">&#9679;</span>
-                  Published in 20+ languages
+                  Published in 20 languages
                 </li>
                 <li className="flex items-start gap-2">
                   <span className="text-brand-gold mt-1">&#9679;</span>
@@ -201,7 +201,7 @@ export default function MediaPage() {
               </p>
               <p className="text-brand-text-secondary leading-relaxed mb-6">
                 Directed by Greg McLean, this feature film brings Yossi&apos;s
-                harrowing 21-day survival in the Bolivian Amazon to vivid
+                harrowing 20-day survival in the Bolivian Amazon to vivid
                 cinematic life. Daniel Radcliffe delivers a raw, physical
                 performance that captures the terror and triumph of one
                 man&apos;s fight to stay alive against impossible odds.

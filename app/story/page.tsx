@@ -38,7 +38,7 @@ export const metadata = {
 const articleSchema = {
   "@context": "https://schema.org",
   "@type": "Article",
-  headline: "The Story of Yossi Ghinsberg — 21 Days Alone in the Amazon",
+  headline: "The Story of Yossi Ghinsberg — 20 Days Alone in the Amazon",
   description:
     "From 20 days alone in the Bolivian Amazon in 1981 to a bestselling memoir, a Hollywood film, and four decades of building. The biography of Yossi Ghinsberg.",
   url: `${BASE_URL}/story`,
@@ -90,7 +90,7 @@ export default function StoryPage() {
       {/* ── HERO ── */}
       <section className="bg-brand-bg py-24 md:py-32 text-center px-6">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-brand-text">
-          Three weeks alone in the Amazon.
+          Twenty days alone in the Amazon.
         </h1>
         <p className="text-2xl md:text-3xl text-brand-text-secondary mt-4 font-heading">
           No food. No shelter. No rescue coming.
@@ -108,7 +108,7 @@ export default function StoryPage() {
             Yossi Ghinsberg was 22, fresh from the Israeli Navy, studying
             philosophy at Tel Aviv University. He found his way to Bolivia.
             A stranger claimed to know of hidden gold and uncharted land.
-            Yossi walked into the Bolivian Amazon with four men and no way
+            Yossi walked into the Bolivian Amazon with three other men and no way
             back.
           </p>
         </div>

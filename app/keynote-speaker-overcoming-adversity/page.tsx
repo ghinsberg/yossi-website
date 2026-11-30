@@ -127,7 +127,7 @@ export default function KeynoteSpeakerOvercomingAdversityPage() {
               more capacity than they thought.
             </p>
             <p>
-              Yossi speaks to audiences of 10,000 at MDRT, to senior leadership
+              Yossi speaks to audiences of 6,000 at MDRT, to senior leadership
               teams at Google, to corporate groups at Microsoft and BMW. The
               question he is always answering is the same one: how do you keep
               going when conditions are genuinely bad and you don&apos;t know

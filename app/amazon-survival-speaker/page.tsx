@@ -55,7 +55,7 @@ const serviceSchema = {
   "@type": "Service",
   name: "Amazon Survival Keynote Speaker",
   description:
-    "Yossi Ghinsberg delivers keynotes grounded in 20 days of real survival alone in the Bolivian Amazon in 1981. Not a story about adventure in general. The Tuichi River. The waterfall. Twenty-one days before rescue.",
+    "Yossi Ghinsberg delivers keynotes grounded in 20 days of real survival alone in the Bolivian Amazon in 1981. Not a story about adventure in general. The Tuichi River. The waterfall. Twenty days before rescue.",
   serviceType: "Keynote Speaking",
   provider: {
     "@type": "Person",
