@@ -63,7 +63,7 @@ export const heStory = {
     // His own words (HE2 2018), left out until now (source map, "not used" #21).
     heart: draft("יוסי מדבר מהלב, ודברים שיוצאים מהלב נכנסים ללב."),
     // en/story/page.tsx: "Clinton · Branson · Taleb, Same programmes".
-    programmes: draft("באותן תוכניות שבהן הרצה הופיעו גם ביל קלינטון, ריצ'רד ברנסון ונסים טאלב."),
+    programmes: draft("באותן תוכניות שבהן הרצה הופיעו גם ביל קלינטון, ראניה מלכת ירדן, ריצ'רד ברנסון ונסים טאלב."),
     workshop: draft(
       "לארגונים שרוצים יותר מהרצאה, הוא מעצב ומוביל גם יום סדנה מלא. האורך, המקום והמבנה נקבעים יחד עם הארגון, אחרי תדריך מעמיק.",
     ),
