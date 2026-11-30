@@ -9,6 +9,8 @@ export type HeKeynote = {
   titleEn: string;
   forWhom: string;
   takeaway: string;
+  /** A page that goes deeper into this talk (added 2026-11-30). */
+  link?: { label: string; href: string };
 };
 
 // One entry per keynote in data/keynotes.ts, in the same order. Hebrew titles
@@ -56,6 +58,7 @@ export const heKeynotes: HeKeynote[] = [
     takeaway: draft(
       "ההבחנה בין סכנה אמיתית לבין הלחץ היומיומי שהגוף מפרש כסכנה. כלים מעשיים להתמודדות עם מצבי לחץ: לכבות את תגובת הלחץ בזמן אמת, דרך הגוף ולא דרך המחשבה, כולל שתי טכניקות שיוסי מלמד רק בהרצאה הזו ובסדנה. מנהלים מורידים עומס מהצוות בלי לוותר על ביצועים, והארגון מקבל שפה משותפת להבין מה זה לחץ באמת.",
     ),
+    link: { label: draft("שתי הטכניקות, מקרוב"), href: "/shtei-hatechnikot" },
   },
 ];
 

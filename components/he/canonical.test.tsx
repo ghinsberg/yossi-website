@@ -6,7 +6,7 @@ const og = (m: Metadata) => m.openGraph as unknown as OG;
 
 // Every indexable Hebrew page declares its own clean path as canonical once
 // the Hebrew host is known; the thank-you page stays noindex with none.
-const PAGES = ["hasipur", "hartzaot", "video", "hamlatzot", "tikshoret", "sheelot", "negishut", "pratiyut", "hazmana", "hukei-hajungle"];
+const PAGES = ["hasipur", "hartzaot", "video", "hamlatzot", "tikshoret", "sheelot", "negishut", "pratiyut", "hazmana", "hukei-hajungle", "shtei-hatechnikot"];
 
 describe("Hebrew page canonicals", () => {
   beforeAll(() => {

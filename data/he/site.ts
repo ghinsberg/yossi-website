@@ -56,6 +56,7 @@ export const heSite = {
     moreTitle: draft("עוד מהסיפור"),
     more: [
       { label: draft("חוקי הג'ונגל"), href: "/hukei-hajungle" },
+      { label: draft("שתי הטכניקות"), href: "/shtei-hatechnikot" },
     ] as { label: string; href: string }[],
   },
   ui: {
@@ -105,6 +106,7 @@ export const heSite = {
     negishut: draft("הצהרת נגישות"),
     pratiyut: draft("מדיניות פרטיות"),
     "hukei-hajungle": draft("חוקי הג'ונגל"),
+    "shtei-hatechnikot": draft("שתי הטכניקות"),
   } as Record<string, string>,
 };
 

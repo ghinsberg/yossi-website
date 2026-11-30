@@ -16,6 +16,7 @@ import TodaPage from "@/app/(he)/he/toda/page";
 import NegishutPage from "@/app/(he)/he/negishut/page";
 import PratiyutPage from "@/app/(he)/he/pratiyut/page";
 import LawsPage from "@/app/(he)/he/hukei-hajungle/page";
+import TechniquesPage from "@/app/(he)/he/shtei-hatechnikot/page";
 import NotFound from "@/app/(he)/he/not-found";
 import HeHeader from "./HeHeader";
 import HeFooter from "./HeFooter";
@@ -26,7 +27,7 @@ import { collect, findLaunchBlockers } from "../../scripts/check-he-launch.mjs";
 const pages = {
   home: HomePage, hasipur: HasipurPage, hartzaot: HartzaotPage, video: VideoPage,
   hamlatzot: HamlatzotPage, tikshoret: TikshoretPage, sheelot: SheelotPage,
-  hazmana: HazmanaPage, toda: TodaPage, negishut: NegishutPage, pratiyut: PratiyutPage, laws: LawsPage, notFound: NotFound,
+  hazmana: HazmanaPage, toda: TodaPage, negishut: NegishutPage, pratiyut: PratiyutPage, laws: LawsPage, techniques: TechniquesPage, notFound: NotFound,
 };
 
 describe("no placeholder and no stamp in any Hebrew page's content", () => {

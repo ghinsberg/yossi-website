@@ -15,6 +15,7 @@ import HazmanaPage from "@/app/(he)/he/hazmana/page";
 import NegishutPage from "@/app/(he)/he/negishut/page";
 import PratiyutPage from "@/app/(he)/he/pratiyut/page";
 import LawsPage from "@/app/(he)/he/hukei-hajungle/page";
+import TechniquesPage from "@/app/(he)/he/shtei-hatechnikot/page";
 import HeHeader from "./HeHeader";
 import HeFooter from "./HeFooter";
 import { heStory } from "@/data/he/story";
@@ -27,7 +28,7 @@ const GOOGLE = /Google|גוגל/i;
 
 const pages = {
   home: HomePage, hasipur: HasipurPage, hartzaot: HartzaotPage, video: VideoPage, hamlatzot: HamlatzotPage,
-  tikshoret: TikshoretPage, sheelot: SheelotPage, hazmana: HazmanaPage, negishut: NegishutPage, pratiyut: PratiyutPage, laws: LawsPage,
+  tikshoret: TikshoretPage, sheelot: SheelotPage, hazmana: HazmanaPage, negishut: NegishutPage, pratiyut: PratiyutPage, laws: LawsPage, techniques: TechniquesPage,
   header: HeHeader, footer: HeFooter,
 };
 

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { HeKeynote } from "@/data/he/keynotes";
 
 export type KeynoteFacts = {
@@ -62,6 +63,13 @@ export default function KeynoteList({
               <dd className="mt-1 text-brand-text-secondary">{k.takeaway}</dd>
             </div>
           </dl>
+          {k.link ? (
+            <p className="mt-5">
+              <Link href={k.link.href} className="font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-text">
+                {k.link.label}
+              </Link>
+            </p>
+          ) : null}
         </li>
       ))}
     </ul>
