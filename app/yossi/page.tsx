@@ -262,7 +262,7 @@ export default function YossiPage() {
               </h2>
               <div className="text-white/55 text-base leading-relaxed space-y-5">
                 <p>
-                  Lino Cambi is the dream Yossi shares with his brother, Paul Templer. Together, they are building a sanctuary for transformation in the heart of South Crete.
+                  Lino Cambi is the dream Yossi shares with his partner, Paul Templer. Together, they are building a sanctuary for transformation in the heart of South Crete.
                 </p>
                 <p>
                   Isolated enough to feel like a world apart. Close enough to be reached by those who are called to it.

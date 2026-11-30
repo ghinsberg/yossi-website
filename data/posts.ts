@@ -110,7 +110,7 @@ In 1981, Yossi Ghinsberg walked into the Bolivian Amazon with three other men. T
 
 He spent 20 days alone. He lost 18 kilograms. He hallucinated. He built shelters from leaves and branches. He ate what he could find. He woke one night to find a jaguar watching him — and drove it back with a mosquito repellent flamethrower. He kept moving because he understood that stopping meant accepting he would not be found.
 
-He was found. Kevin and a group of local villagers, who refused to abandon the search, pulled him from the bank of the river on day 21.
+He was found. Kevin and a group of local villagers, who refused to abandon the search, pulled him from the bank of the river on the evening of day 20.
 
 When Yossi tells that story on stage, the room does not just listen. The room enters. And what comes next — the part where he draws the connection between what kept him alive and what it means for the person sitting in that seat — lands in a completely different place than it would have from anyone else.
 
@@ -180,7 +180,7 @@ The leaders I most admire have answered the same question I answered on that log
 
 THE LESSON THAT STAYED LONGEST
 
-Kevin found me on day 21. He had not given up. He had organised a search with local villagers who knew the river better than anyone. When they pulled me from the bank, I weighed 18 kilograms less than when I had entered the jungle.
+Kevin found me on the evening of day 20. He had not given up. He had organised a search with local villagers who knew the river better than anyone. When they pulled me from the bank, I weighed 18 kilograms less than when I had entered the jungle.
 
 The lesson that has stayed with me longest is not about strength. It is about the specific people who do not give up on you. Kevin could have declared me lost. The villagers had their own lives. They kept searching because they had made a decision that the search was not over.
 
@@ -576,7 +576,7 @@ Find the specific thing. Return to it when the general resources run out.
 
 THE LIMITS OF ANALOGY
 
-The Amazon is not a metaphor for a difficult quarter or a challenging market. Yossi was 21 years old, alone, and genuinely at risk of dying. The comparison to organisational leadership should not be made cheaply.
+The Amazon is not a metaphor for a difficult quarter or a challenging market. Yossi was 22 years old, alone, and genuinely at risk of dying. The comparison to organisational leadership should not be made cheaply.
 
 What is accurate is this: the structure of the decisions, made with insufficient information, under physical and psychological duress, with real and irreversible consequences, is the same structure that leaders face under genuine uncertainty. Not the scale. Not the stakes. The structure.
 
@@ -694,7 +694,7 @@ THE SEARCH AND THE RESCUE
 
 Kevin Gale had survived the waterfall. He had made it to the bank, waited, and eventually walked out to find help. When he reached Apolo, the nearest town, he reported what had happened. The local response was to organise a search. Kevin, local men who knew the river, and eventually a small party in a motorboat began working upstream.
 
-On day 21, Yossi heard a motor. He was too weak to move quickly. He made it to the riverbank. Kevin saw him.
+On the evening of day 20, Yossi heard a motor. He was too weak to move quickly. He made it to the riverbank. Kevin saw him.
 
 Marcus Stamm also survived, though in very poor condition. Karl was never seen again. What happened to him remains unknown.
 

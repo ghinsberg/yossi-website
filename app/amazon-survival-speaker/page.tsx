@@ -128,7 +128,7 @@ export default function AmazonSurvivalSpeakerPage() {
               What followed was 20 days without food, without contact, and
               without any certainty he would be found. He built fires. He ate
               what he could. He hallucinated. He moved when moving was all he
-              had. On day 21, Kevin Gale and a group of indigenous villagers
+              had. On the evening of day 20, Kevin Gale and a group of indigenous villagers
               who refused to stop searching found him alive.
             </p>
             <p>
