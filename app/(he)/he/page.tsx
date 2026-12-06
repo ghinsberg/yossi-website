@@ -39,7 +39,7 @@ export default function HeHome() {
               {h.hero.title}
             </h1>
             <p className="mt-6 text-lg md:text-xl text-brand-text-secondary max-w-xl">{h.hero.sub}</p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            <div className="mt-10 md:mt-8 flex flex-col sm:flex-row gap-4">
               <Button variant="gold" size="lg" href={heSite.bookingHref}>
                 {h.hero.primaryCta}
               </Button>
