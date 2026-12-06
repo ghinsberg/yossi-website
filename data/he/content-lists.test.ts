@@ -240,11 +240,15 @@ describe("the film", () => {
       heVideos.filter((v) => v.group === "film"),
       heVideosPage.filmHeading,
       heVideosPage.filmNote,
+      // The home hero is the film's window (owner, 2026-12-06).
+      heHome.hero.title,
+      heHome.hero.lead,
     ]),
   );
   it("is mentioned only in its allowed places", () => {
     expect(Object.keys(modules).length).toBeGreaterThanOrEqual(10);
-    const stray = strings.filter((s) => FILM.test(s) && !headlines.has(s) && !allowed.has(s));
+    // "Three years in Hollywood" is where he lived, not the film (owner's own words, 2026-12-06).
+    const stray = strings.filter((s) => FILM.test(s.replace(/שנים בהוליווד/g, "")) && !headlines.has(s) && !allowed.has(s));
     expect(stray).toEqual([]);
     expect(heStory.book.film).not.toContain(PLACEHOLDER_MARK);
   });

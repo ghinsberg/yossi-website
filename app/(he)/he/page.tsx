@@ -4,7 +4,6 @@ import Link from "next/link";
 import Button from "@/components/ui/Button";
 import HeLogoWall from "@/components/he/HeLogoWall";
 import HeText from "@/components/he/HeText";
-import HeVideoEmbed from "@/components/he/HeVideoEmbed";
 import { EndorsementFigure } from "@/components/he/EndorsementList";
 import { heHome, heProofClientNames, heExtraClients } from "@/data/he/home";
 import { heKeynotes } from "@/data/he/keynotes";
@@ -80,16 +79,7 @@ export default function HeHome() {
         </div>
       </section>
 
-      {/* The talk from an Israeli stage (Calcalist's tourism conference, 2018). */}
-      {h.israelVideo.youtubeId ? (
-        <section className="py-12 md:py-16">
-          <div className="max-w-5xl mx-auto px-6">
-            {/* Heading strip removed (owner, 2026-12-06); the title and caption stay as the video's accessible name. */}
-            <h2 className="sr-only">{h.israelVideo.title}</h2>
-            <HeVideoEmbed youtubeId={h.israelVideo.youtubeId} title={h.israelVideo.caption} />
-          </div>
-        </section>
-      ) : null}
+      {/* The Israeli-stage video and the English reel moved to /video: all excerpts in one place (owner, 2026-12-06). */}
 
       {/* Proof: client logos on one light band (26 organisations, in colour). */}
       <section className="bg-brand-light-bg py-12 md:py-16">
@@ -190,28 +180,6 @@ export default function HeHome() {
               </ul>
             </div>
           ) : null}
-        </div>
-      </section>
-
-      {/* English speaker reel, the same file the English home page plays. No poster: hero-2 is already the keynotes image above, and the first frame is Yossi on stage. */}
-      <section className="bg-brand-surface/30 py-16 md:py-24">
-        <div className="max-w-5xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-brand-text">{h.reel.title}</h2>
-          <p className="mt-4 text-lg text-brand-text-secondary">
-            {h.reel.caption}
-            {h.reel.duration ? <> {h.reel.duration}</> : null}
-          </p>
-          <div className="mt-8 rounded-2xl overflow-hidden aspect-video bg-black">
-            <video
-              controls
-              playsInline
-              preload="metadata"
-              aria-label={h.reel.videoLabel}
-              className="w-full h-full object-cover"
-            >
-              <source src="/videos/speaker-reel.mp4" type="video/mp4" />
-            </video>
-          </div>
         </div>
       </section>
 

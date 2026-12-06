@@ -143,7 +143,7 @@ export const heStory = {
     ] as { label: string; href: string }[],
   },
   cta: {
-    talks: draft("ההרצאות"),
+    talks: ok("ההרצאות"),
     talksHref: "/hartzaot",
     book: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   },

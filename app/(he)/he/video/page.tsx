@@ -4,6 +4,7 @@ import ListOrNothing from "@/components/he/ListOrNothing";
 import VideoList from "@/components/he/VideoList";
 import HeText from "@/components/he/HeText";
 import { heVideos, heVideosPage as p, orderVideos } from "@/data/he/videos";
+import { heHome } from "@/data/he/home";
 import { hebrewAlternates, hebrewOpenGraph } from "@/lib/he/canonical";
 
 export const metadata: Metadata = {
@@ -39,6 +40,18 @@ export default function Page() {
             <section>
               <h2 className={`mb-2 ${h2}`}>{p.englishHeading}</h2>
               {p.englishNote ? <p className="mb-6 text-brand-text-secondary">{p.englishNote}</p> : null}
+              {/* The speaker reel, moved here from the home page (owner, 2026-12-06). */}
+              <figure className="mb-10">
+                <div className="rounded-2xl overflow-hidden aspect-video bg-black">
+                  <video controls playsInline preload="metadata" aria-label={heHome.reel.videoLabel} className="w-full h-full object-cover">
+                    <source src="/videos/speaker-reel.mp4" type="video/mp4" />
+                  </video>
+                </div>
+                <figcaption className="mt-3 text-brand-text-secondary">
+                  {heHome.reel.caption}
+                  {heHome.reel.duration ? <> {heHome.reel.duration}</> : null}
+                </figcaption>
+              </figure>
               <VideoList videos={items} embedTitlePrefix={p.embedTitlePrefix} />
             </section>
           )}

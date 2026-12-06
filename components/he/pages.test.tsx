@@ -195,12 +195,14 @@ describe("FAQ: how a quote works (benchmark item 4)", () => {
 
 describe("video captions and the logo heading (benchmark items 5 and 6)", () => {
   const home = renderToStaticMarkup(<HomePage />);
-  it("home captions both videos: the Israeli one with event and year, the reel with its measured length", () => {
-    expect(home).toContain(heHome.israelVideo.caption);
-    expect(heHome.israelVideo.caption).toMatch(/כלכליסט.*2018/);
+  it("the reel sits on the videos page with its measured length (all excerpts in one place, owner 2026-12-06)", () => {
+    const videos = renderToStaticMarkup(<VideoPage />);
     const esc = (t: string) => t.replace(/"/g, "&quot;");
-    expect(home).toContain(esc(heHome.reel.caption));
-    expect(home).toContain(heHome.reel.duration);
+    expect(videos).toContain(esc(heHome.reel.caption));
+    expect(videos).toContain(heHome.reel.duration);
+    expect(videos).toContain("/videos/speaker-reel.mp4");
+    expect(home).not.toContain("/videos/speaker-reel.mp4");
+    expect(home).not.toContain(heHome.israelVideo.youtubeId);
     // ffprobe on public/videos/speaker-reel.mp4: 75.32 s.
     expect(heHome.reel.duration).toBe("אורך: דקה ורבע.");
   });

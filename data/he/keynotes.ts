@@ -31,7 +31,7 @@ export type HeKeynote = {
 /** Hebrew title proposals, unstamped, so other pages (the FAQ) can name a talk
  *  without a second literal. heKeynotes wraps them in draft(). */
 export const heKeynoteNames = {
-  map: ok("איך מנווטים כשאין מפה?"),
+  map: ok("כשהמפה נגמרה"),
   laws: ok("תשעת חוקי הג'ונגל"),
   realVsImaginary: draft("הישרדות אמיתית, הישרדות מדומיינת"),
 };
