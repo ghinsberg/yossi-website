@@ -48,16 +48,26 @@ export default function HeHome() {
               </Button>
             </div>
           </div>
-          <div className="relative aspect-video rounded-2xl overflow-hidden bg-black">
-            <Image
-              src="/images/stage/carousel-4.jpg"
-              alt={h.hero.imageAlt}
-              fill
-              priority
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover object-center"
-            />
-          </div>
+          {/* The film in the window (owner, 2026-12-06): the clip has no dialogue; the cover is the on-set photo with Daniel Radcliffe. */}
+          <figure>
+            <div className="rounded-2xl overflow-hidden aspect-video bg-black">
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster="/images/yossi/daniel-and-yossi.jpg"
+                aria-label={h.film.videoLabel}
+                className="w-full h-full object-cover object-[center_25%]"
+              >
+                <source src="/videos/the-ants.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption className="mt-4">
+              <p className="text-lg font-semibold text-brand-text">{h.film.title}</p>
+              <p className="mt-1 text-brand-text-secondary"><HeText>{h.film.body}</HeText></p>
+              <p className="mt-1 text-sm text-brand-text-secondary">{h.film.caption}</p>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
@@ -145,37 +155,6 @@ export default function HeHome() {
               sizes="(min-width: 768px) 50vw, 100vw"
               className="object-cover"
             />
-          </div>
-        </div>
-      </section>
-
-      {/* The film. The clip has no dialogue (checked), so it plays here; the poster is the on-set photo. */}
-      <section className="bg-brand-surface/30 py-16 md:py-24">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
-          <figure>
-            <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-black">
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster="/images/yossi/daniel-and-yossi.jpg"
-                aria-label={h.film.videoLabel}
-                className="w-full h-full object-cover"
-              >
-                <source src="/videos/the-ants.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <figcaption className="mt-3 text-sm text-brand-text-secondary">{h.film.caption}</figcaption>
-          </figure>
-          <div>
-            <h2 className="text-3xl md:text-4xl font-heading font-bold leading-snug text-brand-text">{h.film.title}</h2>
-            <p className="mt-6 text-lg leading-relaxed text-brand-text-secondary"><HeText>{h.film.body}</HeText></p>
-            <p className="mt-4 text-lg leading-relaxed text-brand-text-secondary">{h.film.festival}</p>
-            <div className="mt-8">
-              <Button variant="outline" href={h.film.href}>
-                {h.film.cta}
-              </Button>
-            </div>
           </div>
         </div>
       </section>
