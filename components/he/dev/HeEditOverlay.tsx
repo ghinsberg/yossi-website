@@ -326,6 +326,17 @@ export default function HeEditOverlay() {
           onSaved={async (items) => {
             pushHistory(items);
             await load();
+            // Hot reload can lag badly on a busy machine. If the new text is
+            // not on the page a few seconds after a save, reload the page so
+            // the owner always sees what he saved.
+            const changed = items.filter((i) => i.after && i.after !== i.before);
+            if (changed.length) {
+              window.setTimeout(() => {
+                const squash = (t: string) => t.replace(/\s+/g, " ");
+                const page = squash(document.body.textContent ?? "") + " " + squash(document.title);
+                if (!changed.some((i) => page.includes(squash(i.after)))) window.location.reload();
+              }, 3000);
+            }
           }}
           reload={load}
         />
