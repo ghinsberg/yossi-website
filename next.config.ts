@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    // Local edit mode only (npm run he:edit): serve photos as they are. The dev
+    // image resizer stalls on large sizes on this machine and leaves black boxes.
+    unoptimized: process.env.NEXT_PUBLIC_HE_EDIT === "1",
     // Vercel handles optimisation natively — no unoptimized flag needed
     remotePatterns: [],
   },
