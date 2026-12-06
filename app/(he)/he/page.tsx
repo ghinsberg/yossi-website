@@ -88,6 +88,7 @@ export default function HeHome() {
       </section>
 
       {/* Stature: one quiet fact per line (owner's tone, 2026-11-30). */}
+      {h.stature.lines.some((l) => l.trim() !== "") ? (
       <section className="py-14 md:py-20 border-b border-white/10">
         <div className="max-w-3xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text">{h.stature.title}</h2>
@@ -100,6 +101,7 @@ export default function HeHome() {
           </ul>
         </div>
       </section>
+      ) : null}
 
       {/* Featured endorsement */}
       <section className="py-16 md:py-20">

@@ -120,9 +120,9 @@ export const heHome = {
   // CoreNet from en/story ("6.6 / 7.0, CoreNet Global rating"); the three names
   // from en/story ("Clinton · Branson · Taleb, Same programmes"). No rank.
   stature: {
-    title: draft("על הבמות בעולם"),
+    title: "",
     lines: [
-      draft("25 שנה על במות, ביותר מ-30 מדינות."),
+      "",
       "",
       "",
       "",
