@@ -1,11 +1,11 @@
-import { draft } from "./site";
+import { draft, ok } from "./site";
 
 // Booking page, form, agent card and the notification email (read by Yossi and
 // the agent, in Hebrew). Everything here is draft until Yossi approves it.
 export const heBooking = {
-  metaTitle: draft("הזמנת הרצאה"),
+  metaTitle: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   metaDescription: draft("הזמנת הרצאה של יוסי גינסברג, בעברית."),
-  title: draft("הזמנת הרצאה"),
+  title: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   // Changed 2026-11-28 (two agents, owner's instruction). Was "ספרו לנו על
   // האירוע ונחזור אליכם.", which implied one party replies. Reworded the same
   // day (review): it now carries the one sentence about the two agencies, so

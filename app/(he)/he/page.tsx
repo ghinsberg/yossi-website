@@ -33,7 +33,7 @@ export default function HeHome() {
     <>
       {/* Hero. The photo stands alone until a Hebrew talk film exists (hero.footagePlaceholder is empty). */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-surface/40 to-brand-bg">
-        <div className="max-w-7xl mx-auto px-6 pt-10 pb-16 md:pt-16 md:pb-24 grid md:grid-cols-2 gap-10 items-center">
+        <div className="max-w-7xl mx-auto px-6 pt-10 pb-4 md:pt-16 md:pb-8 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold leading-tight text-brand-text">
               {h.hero.title}
@@ -63,7 +63,7 @@ export default function HeHome() {
 
       {/* The talk from an Israeli stage (Calcalist's tourism conference, 2018). */}
       {h.israelVideo.youtubeId ? (
-        <section className="py-12 md:py-16">
+        <section className="pt-6 pb-12 md:pt-8 md:pb-16">
           <div className="max-w-5xl mx-auto px-6">
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text">{h.israelVideo.title}</h2>
             <p className="mt-3 text-lg text-brand-text-secondary">{h.israelVideo.caption}</p>

@@ -36,7 +36,7 @@ export const heSite = {
   // Added 2026-11-28 (review). The mobile bar goes straight to the form, which
   // also works on the booking page itself (id "tofes" in HeBookingForm).
   bookingFormHref: "/hazmana#tofes" as const,
-  bookingLabel: draft("הזמנת הרצאה"),
+  bookingLabel: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   englishSiteLabel: draft("האתר הבינלאומי, באנגלית"),
   englishSiteUrl: "https://yossighinsberg.com" as const,
   footer: {
@@ -45,7 +45,7 @@ export const heSite = {
       { label: draft("הצהרת נגישות"), href: "/negishut" },
       { label: draft("מדיניות פרטיות"), href: "/pratiyut" },
     ],
-    contactTitle: draft("הזמנת הרצאה"),
+    contactTitle: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
     // Cleared 2026-11-24. A contact note under contactTitle; the footer shows
     // the contact column only while this is non-empty.
     contactPlaceholder: "",
@@ -55,7 +55,7 @@ export const heSite = {
     // sitemap (lib/seo.ts) and linked from inside the pages.
     moreTitle: draft("עוד מהסיפור"),
     more: [
-      { label: draft("חוקי הג'ונגל"), href: "/hukei-hajungle" },
+      { label: ok("תשעת חוקי הג'ונגל"), href: "/hukei-hajungle" },
       { label: draft("שתי הטכניקות"), href: "/shtei-hatechnikot" },
       { label: draft("מעבר לבמה"), href: "/meever-labama" },
     ] as { label: string; href: string }[],
@@ -85,7 +85,7 @@ export const heSite = {
     title: draft("העמוד לא נמצא"),
     body: draft("הכתובת שחיפשתם לא קיימת, או שהיא עברה למקום אחר."),
     home: draft("חזרה לעמוד הראשי"),
-    book: draft("הזמנת הרצאה"),
+    book: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   },
   placeholder: {
     stub: draft("העמוד הזה עוד לא נכתב"),
@@ -102,11 +102,11 @@ export const heSite = {
     hamlatzot: draft("המלצות"),
     tikshoret: draft("בתקשורת"),
     sheelot: draft("שאלות ותשובות"),
-    hazmana: draft("הזמנת הרצאה"),
+    hazmana: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
     toda: draft("תודה"),
     negishut: draft("הצהרת נגישות"),
     pratiyut: draft("מדיניות פרטיות"),
-    "hukei-hajungle": draft("חוקי הג'ונגל"),
+    "hukei-hajungle": ok("תשעת חוקי הג'ונגל"),
     "shtei-hatechnikot": draft("שתי הטכניקות"),
     "meever-labama": draft("מעבר לבמה"),
   } as Record<string, string>,

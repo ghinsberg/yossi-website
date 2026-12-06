@@ -138,13 +138,13 @@ export const heStory = {
     title: draft("להמשיך לקרוא"),
     links: [
       { label: draft("מעבר לבמה"), href: "/meever-labama" },
-      { label: draft("חוקי הג'ונגל"), href: "/hukei-hajungle" },
+      { label: ok("תשעת חוקי הג'ונגל"), href: "/hukei-hajungle" },
       { label: draft("שתי הטכניקות"), href: "/shtei-hatechnikot" },
     ] as { label: string; href: string }[],
   },
   cta: {
     talks: draft("ההרצאות"),
     talksHref: "/hartzaot",
-    book: draft("הזמנת הרצאה"),
+    book: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   },
 };

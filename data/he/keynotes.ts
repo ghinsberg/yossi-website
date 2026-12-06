@@ -1,4 +1,4 @@
-import { draft } from "./site";
+import { draft, ok } from "./site";
 import type { HeEndorsement } from "./endorsements";
 
 export type HeKeynote = {
@@ -31,15 +31,15 @@ export type HeKeynote = {
 /** Hebrew title proposals, unstamped, so other pages (the FAQ) can name a talk
  *  without a second literal. heKeynotes wraps them in draft(). */
 export const heKeynoteNames = {
-  map: draft("המפה נגמרה"),
-  laws: draft("חוקי הג'ונגל"),
+  map: ok("איך מנווטים כשאין מפה?"),
+  laws: ok("תשעת חוקי הג'ונגל"),
   realVsImaginary: draft("הישרדות אמיתית, הישרדות מדומיינת"),
 };
 
 export const heKeynotes: HeKeynote[] = [
   {
     slug: "be-brave-in-a-new-world",
-    title: draft(heKeynoteNames.map),
+    title: ok(heKeynoteNames.map),
     titleEn: "The Map Has Run Out",
     subtitle: draft("בונים מתוך הנפילה"),
     description: draft(
@@ -63,7 +63,7 @@ export const heKeynotes: HeKeynote[] = [
   },
   {
     slug: "made-not-broken",
-    title: draft(heKeynoteNames.laws),
+    title: ok(heKeynoteNames.laws),
     titleEn: "The Laws of the Jungle",
     subtitle: draft("עקרונות הטבע למנהיגות, לתרבות ארגונית ולמורשת שנשארת אחריכם"),
     description: draft(
@@ -147,7 +147,7 @@ export const heKeynotesPage = {
   // "main-stage plenary"). No occasion, season or holiday.
   eventsLabel: draft("סוגי אירועים"),
   events: draft("כנסים, הרצאות מליאה ואירועי מנהלים"),
-  bookCta: draft("הזמנת הרצאה"),
+  bookCta: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   // The full-day workshop, from app/(en)/keynotes/page.tsx (section "workshop").
   workshopTitle: draft("יום סדנה מלא"),
   workshopBody: draft(

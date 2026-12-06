@@ -1,4 +1,4 @@
-import { draft } from "./site";
+import { draft, ok } from "./site";
 
 // Beyond the stage (/meever-labama). Source: app/(en)/yossi/page.tsx, plus the
 // Chalalan and honours passages of app/(en)/story/page.tsx. Vocabulary from his
@@ -125,7 +125,7 @@ export const heBeyond = {
       ),
     ] as string[],
     imageAlt: draft("יוסי גינסברג מביט הצידה, ברקע מים וצמחייה ירוקה מטושטשת"),
-    lawsLabel: draft("חוקי הג'ונגל"),
+    lawsLabel: ok("תשעת חוקי הג'ונגל"),
     lawsHref: "/hukei-hajungle",
   },
   linoCambi: {
@@ -139,6 +139,6 @@ export const heBeyond = {
   },
   cta: {
     body: draft("להזמנת יוסי להרצאה, ליום סדנה, או לשיחה על מה שאפשר לעשות יחד."),
-    book: draft("הזמנת הרצאה"),
+    book: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   },
 };

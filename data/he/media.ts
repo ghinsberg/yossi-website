@@ -1,4 +1,4 @@
-import { draft } from "./site";
+import { draft, ok } from "./site";
 
 export type HeMediaItem = {
   /** Latin outlet name, as the English site writes it (rendered in <bdi>). */
@@ -114,7 +114,7 @@ export const heMediaPage = {
       coverCaption: draft("כריכת המהדורה הבינלאומית, Jungle"),
     },
     {
-      title: draft("חוקי הג'ונגל"),
+      title: ok("תשעת חוקי הג'ונגל"),
       titleEn: "Laws of the Jungle",
       body: draft("ספר תובנות, שיצא בעברית בהוצאת כנרת זמורה ביתן. תשעה עקרונות מהאמזונס, למנהיגות ולחיים."),
       cover: "/images/books/laws-of-the-jungle-book.jpg",

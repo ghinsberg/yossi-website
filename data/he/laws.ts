@@ -1,4 +1,4 @@
-import { draft } from "./site";
+import { draft, ok } from "./site";
 
 // The Laws of the Jungle page (/hukei-hajungle). Source: app/(en)/laws/page.tsx,
 // components/sections/LawsPageClient.tsx and data/laws.ts. The English page
@@ -142,12 +142,12 @@ export const heLaws: HeLaw[] = [
 ];
 
 export const heLawsPage = {
-  metaTitle: draft("חוקי הג'ונגל"),
+  metaTitle: ok("תשעת חוקי הג'ונגל"),
   metaDescription: draft(
     "תשעה חוקים מהג'ונגל של יוסי גינסברג, לכל אחד מוזיקה מקורית. העקרונות שעליהם נשענות ההרצאות שלו.",
   ),
   eyebrow: draft("יוסי גינסברג"),
-  title: draft("חוקי הג'ונגל"),
+  title: ok("תשעת חוקי הג'ונגל"),
   intro: draft(
     "לא מטפורות, ולא פילוסופיה שאולה מספרים. תשעה עקרונות שכתובים בקוד של החיים עצמם. יוסי למד אותם בשנים שחי בלב האמזונס, וליווה אותם במוזיקה שנושאת את מה שמילים לבדן לא מצליחות לשאת.",
   ),
@@ -165,7 +165,7 @@ export const heLawsPage = {
     eyebrow: draft("לשמוע אותם בהרצאה"),
     title: draft("החוקים נשמעים אחרת כשיוסי אומר אותם."),
     body: draft("כל הרצאה של יוסי נשענת על תשעת העקרונות האלה."),
-    cta: draft("הזמנת הרצאה"),
+    cta: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
     talksCta: draft("ההרצאה חוקי הג'ונגל"),
     talksHref: "/hartzaot",
   },
