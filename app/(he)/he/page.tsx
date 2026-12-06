@@ -84,11 +84,9 @@ export default function HeHome() {
       {h.israelVideo.youtubeId ? (
         <section className="py-12 md:py-16">
           <div className="max-w-5xl mx-auto px-6">
-            <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text">{h.israelVideo.title}</h2>
-            <p className="mt-3 text-lg text-brand-text-secondary">{h.israelVideo.caption}</p>
-            <div className="mt-6">
-              <HeVideoEmbed youtubeId={h.israelVideo.youtubeId} title={h.israelVideo.caption} />
-            </div>
+            {/* Heading strip removed (owner, 2026-12-06); the title and caption stay as the video's accessible name. */}
+            <h2 className="sr-only">{h.israelVideo.title}</h2>
+            <HeVideoEmbed youtubeId={h.israelVideo.youtubeId} title={h.israelVideo.caption} />
           </div>
         </section>
       ) : null}

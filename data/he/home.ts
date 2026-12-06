@@ -54,9 +54,9 @@ export const heHome = {
     "יוסי גינסברג מרצה לארגונים ולכנסים, בעברית ובאנגלית. ההרצאות, הסרטונים, ההמלצות והזמנת הרצאה.",
   ),
   hero: {
-    title: ok("\"בחזרה מטואיצ׳י״ מכירים את הסיפור?! צפיתם בסרט?"),
+    title: ok("\"בחזרה מטואיצ׳י״ קראתם את הספר?! צפיתם בסרט?"),
     // Second line under the headline, lighter type (owner split it, 2026-12-06).
-    lead: ok("הגיע הזמן לשמוע אותו מדבר ישירות אליכם - יוסי הוא מספר מוכשר ושמעביר את הקהל בחוויה מרתקת ובלתי נשכחת."),
+    lead: ok("הגיע הזמן לשמוע את יוסי מדבר ישירות אליכם - יוסי הוא מספר מוכשר ושמעביר את הקהל חוויה מרתקת ובלתי נשכחת."),
     sub: ok("יוסי גינסברג מרצה לחברות ולארגונים בכנסים בארץ ובכל רחבי העולם כבר 25 שנה. הוא מדבר על מנהיגות כשאין ודאות, על חוסן ועל התמודדות עם מצבי לחץ ומשברים, מתוך מה שלמד באמזונאס ובעשורים שאחריו."),
     primaryCta: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
     secondaryCta: ok("קטעי וידאו מהרצאות של יוסי בארץ ובעולם "),
@@ -80,7 +80,7 @@ export const heHome = {
   // The talk at Calcalist's tourism conference, 2018 (public YouTube video on
   // Calcalist's channel; also in data/he/videos.ts). Spoken language not confirmed.
   israelVideo: {
-    title: draft("מהבמה בישראל"),
+    title: ok("מהבמה בישראל"),
     caption: draft("ועידת התיירות של כלכליסט, 2018"),
     youtubeId: "4nKdAjljNhU",
   },
