@@ -395,8 +395,13 @@ function Control(p: {
         <span style={{ padding: "4px 6px" }}>{DOWN}</span>
       ) : (
         <>
-          <button type="button" aria-pressed={p.on} onClick={p.onToggle} style={btn(p.on)}>
-            {p.on ? "Edit text: on" : "Edit text: off"}
+          <button
+            type="button"
+            aria-pressed={p.on}
+            onClick={p.onToggle}
+            style={p.on ? btn(true) : { ...btn(false), background: "#b91c1c", color: "#fff", fontWeight: 700, fontSize: 14, padding: "8px 12px" }}
+          >
+            {p.on ? "Edit text: on" : "Editing is OFF. Click here to edit text"}
           </button>
           <span style={{ color: C.muted, padding: "0 4px" }}>
             {phone ? `${p.approved}/${p.total} approved` : `Approved ${p.approved} of ${p.total}`}
