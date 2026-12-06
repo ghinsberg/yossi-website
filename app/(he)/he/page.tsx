@@ -33,20 +33,11 @@ export default function HeHome() {
     <>
       {/* Hero. The photo stands alone until a Hebrew talk film exists (hero.footagePlaceholder is empty). */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-surface/40 to-brand-bg">
-        <div className="max-w-7xl mx-auto px-6 pt-10 pb-4 md:pt-16 md:pb-8 grid md:grid-cols-2 gap-10 items-center">
+        <div className="max-w-7xl mx-auto px-6 pt-10 pb-12 md:pt-16 md:pb-16 grid md:grid-cols-2 gap-10 items-center">
           <div>
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold leading-tight text-brand-text">
               {h.hero.title}
             </h1>
-            <p className="mt-6 text-lg md:text-xl text-brand-text-secondary max-w-xl">{h.hero.sub}</p>
-            <div className="mt-10 md:mt-8 flex flex-col sm:flex-row gap-4">
-              <Button variant="gold" size="lg" href={heSite.bookingHref}>
-                {h.hero.primaryCta}
-              </Button>
-              <Button variant="outline" size="lg" href={h.hero.secondaryHref}>
-                {h.hero.secondaryCta}
-              </Button>
-            </div>
           </div>
           {/* The film in the window (owner, 2026-12-06): the clip has no dialogue; the cover is the on-set photo with Daniel Radcliffe. */}
           <figure>
@@ -71,9 +62,24 @@ export default function HeHome() {
         </div>
       </section>
 
+      {/* Who he is and the two calls to action, as their own section under the film (owner, 2026-12-06). */}
+      <section className="py-12 md:py-16 border-b border-white/10">
+        <div className="max-w-3xl mx-auto px-6">
+          <p className="text-lg md:text-xl leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
+          <div className="mt-8 flex flex-col sm:flex-row gap-4">
+            <Button variant="gold" size="lg" href={heSite.bookingHref}>
+              {h.hero.primaryCta}
+            </Button>
+            <Button variant="outline" size="lg" href={h.hero.secondaryHref}>
+              {h.hero.secondaryCta}
+            </Button>
+          </div>
+        </div>
+      </section>
+
       {/* The talk from an Israeli stage (Calcalist's tourism conference, 2018). */}
       {h.israelVideo.youtubeId ? (
-        <section className="pt-6 pb-12 md:pt-8 md:pb-16">
+        <section className="py-12 md:py-16">
           <div className="max-w-5xl mx-auto px-6">
             <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text">{h.israelVideo.title}</h2>
             <p className="mt-3 text-lg text-brand-text-secondary">{h.israelVideo.caption}</p>
