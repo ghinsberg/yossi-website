@@ -35,7 +35,7 @@ export default function HeHome() {
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-surface/40 to-brand-bg">
         <div className="max-w-7xl mx-auto px-6 pt-10 pb-12 md:pt-16 md:pb-16 grid md:grid-cols-2 gap-10 items-start">
           <div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-extrabold leading-tight text-brand-text md:-mt-2">
+            <h1 className="text-[1.6rem] md:text-[2.1rem] lg:text-[2.6rem] font-heading font-extrabold leading-tight text-brand-text md:-mt-1">
               {h.hero.title}
             </h1>
           </div>
