@@ -292,7 +292,8 @@ export default function HeBookingForm() {
         </noscript>
       ) : null}
       <form ref={formRef} method="post" onSubmit={onSubmit} noValidate aria-label={f.ariaLabel} className="relative">
-        <p className="text-sm text-brand-text-secondary mb-6">{f.requiredNote}</p>
+        {/* Hidden from view at the owner's request (2026-12-06); kept for screen readers, as accessibility rules expect the asterisk to be explained. */}
+        <p className="sr-only">{f.requiredNote}</p>
         {errorSummaryFor(attempt, summaryCount)}
         <Honeypot value={trap} onChange={(e) => setTrap(e.target.value)} />
         <AgentChoice list={list} selected={agentTag} error={errors.agent} onSelect={onSelectAgent} />
