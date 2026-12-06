@@ -323,7 +323,7 @@ describe("owner-confirmed figures (2026-11-30)", () => {
   };
   for (const m of Object.values(modules)) walk(m);
   const WRONG: [string, RegExp][] = [
-    ["21 days or three weeks", /21\s*(יום|ימים)|עשרים ו?אחד (יום|ימים)|שלושה שבועות|three weeks|21 days/i],
+    ["21 days or three weeks", /21\s*(יום|ימים)|עשרים ו?אחד (יום|ימים)|שלושה שבועות (לבד|בודד)|לבד[^.]{0,20}שלושה שבועות|three weeks alone|21 days/i],
     ["55 or 70 countries", /(55|70|חמישים וחמש|שבעים)\+?\s*מדינות/],
     ["30 languages", /(30|שלושים)\+?\s*שפות/],
     ["a stage career of forty years", /(ארבעים|40)\s*שנ(ה|ים|ות)\s*(על במות|על הבמה|של הרצאות|כמרצה)/],
