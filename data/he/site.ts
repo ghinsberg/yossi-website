@@ -25,7 +25,7 @@ export function ok(text: string): string {
 export const heSite = {
   name: draft("יוסי גינסברג"),
   nav: [
-    { label: draft("הסיפור"), href: "/hasipur" },
+    { label: ok("הסיפור"), href: "/hasipur" },
     { label: draft("הרצאות"), href: "/hartzaot" },
     { label: draft("סרטונים"), href: "/video" },
     { label: draft("המלצות"), href: "/hamlatzot" },
@@ -96,7 +96,7 @@ export const heSite = {
     label: draft("הודעה על גרסת טיוטה"),
   },
   pageNames: {
-    hasipur: draft("הסיפור"),
+    hasipur: ok("הסיפור"),
     hartzaot: draft("הרצאות"),
     video: draft("סרטונים"),
     hamlatzot: draft("המלצות"),

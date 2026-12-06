@@ -8,7 +8,7 @@ import { draft, ok } from "./site";
 // sentence (a proposal he may strike) are listed in the source map; until
 // 2026-11-24 they carried a visible stamp, ph().
 export const heStory = {
-  metaTitle: draft("הסיפור"),
+  metaTitle: ok("הסיפור"),
   metaDescription: draft(
     "מה שבא אחרי הספר \"בחזרה מטואיצ'י\": הבמות, צ'אלאלאן באמזונס הבוליביאני, ומיזמים שלא שינו את העולם.",
   ),
