@@ -38,6 +38,9 @@ export default function HeHome() {
             <h1 className="text-[1.6rem] md:text-[2.1rem] lg:text-[2.6rem] font-heading font-extrabold leading-tight text-brand-text md:-mt-1">
               {h.hero.title}
             </h1>
+            {h.hero.lead ? (
+              <p className="mt-5 text-lg md:text-xl leading-relaxed text-brand-text-secondary">{h.hero.lead}</p>
+            ) : null}
           </div>
           {/* The film in the window (owner, 2026-12-06): the clip has no dialogue; the cover is the on-set photo with Daniel Radcliffe. */}
           <figure>
