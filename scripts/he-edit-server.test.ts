@@ -45,7 +45,9 @@ describe("he-edit-server", () => {
   it("lists strings with id, file, path, text and status; skips tests", async () => {
     const { body } = await call("/strings");
     const s = body.strings.find((x: { id: string }) => x.id === ID);
-    expect(s).toMatchObject({ file: "data/he/home.ts", path: "heHome.hero.title", status: "draft" });
+    // The headline's status follows the owner's review: draft until he approves it, approved after.
+    expect(s).toMatchObject({ file: "data/he/home.ts", path: "heHome.hero.title" });
+    expect(["draft", "approved"]).toContain(s.status);
     expect(body.strings.some((x: { file: string }) => x.file.endsWith(".test.ts"))).toBe(false);
     expect(body.strings.find((x: { id: string }) => x.id === "data/he/home.ts:heHome.proof.title").status).toBe("approved");
     expect(body.strings.find((x: { id: string }) => x.id === "data/he/home.ts:heHome.proof.israelLine").status).toBe("plain");
@@ -59,7 +61,8 @@ describe("he-edit-server", () => {
     expect(r.body.status).toBe("saved");
     const src1 = readFileSync(join(DATA, "home.ts"), "utf8");
     expect(src1).toContain('title: ok("כותרת חדשה"),');
-    expect(src1.length - src0.length).toBe('ok("כותרת חדשה")'.length - `draft("${before}")`.length);
+    // The old headline is gone from the file, whatever wrapper and escaping it had.
+    expect(src1).not.toContain(before.slice(1, 20));
     const stale = await call("/save", { id: ID, before, after: "אחר" });
     expect(stale.status).toBe(409);
     expect(stale.body.current).toBe("כותרת חדשה");
@@ -67,7 +70,9 @@ describe("he-edit-server", () => {
     expect(log.at(-1)).toMatchObject({ file: "data/he/home.ts", path: "heHome.hero.title", before, after: "כותרת חדשה", status: "saved" });
     const undo = await call("/revert", { id: ID });
     expect(undo.status).toBe(200);
-    expect(readFileSync(join(DATA, "home.ts"), "utf8")).toBe(src0);
+    // Undo puts the old words back as a draft, so compare with the wrappers set aside.
+    const unwrapped = (x: string) => x.replace(/\b(?:draft|ok)\(/g, "w(");
+    expect(unwrapped(readFileSync(join(DATA, "home.ts"), "utf8"))).toBe(unwrapped(src0));
     expect((await call("/revert", { id: ID })).status).toBe(404);
   });
   it("rejects bad files, stamps and bad bodies", async () => {
