@@ -136,17 +136,17 @@ export const heKeynotesPage = {
   // Technical needs: the English site states none, so none here.
   facts: {
     lengthLabel: draft("אורך"),
-    length: draft("60 דקות, ואפשר להוסיף שיחה מונחית של 20 עד 30 דקות"),
+    length: ok("60 דקות, (אפשר להוסיף זמן שאלות עד 20 דקות)"),
     languagesLabel: draft("שפה"),
     languages: draft("עברית או אנגלית"),
     formatsLabel: draft("פורמט"),
-    formats: draft("באולם, מרחוק או בשילוב של השניים"),
+    formats: ok("על במת האירוע, או מרחוק ב online"),
   },
   // Event types, only those the English site names for his talks in general
   // (en/book-yossi: "keynote, conference, or leadership event"; en/keynotes:
   // "main-stage plenary"). No occasion, season or holiday.
   eventsLabel: draft("סוגי אירועים"),
-  events: draft("כנסים, הרצאות מליאה ואירועי מנהלים"),
+  events: ok("כנסים, הרצאות העשרה והשראה ואירועי מנהלים"),
   bookCta: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   // The full-day workshop, from app/(en)/keynotes/page.tsx (section "workshop").
   workshopTitle: draft("יום סדנה מלא"),

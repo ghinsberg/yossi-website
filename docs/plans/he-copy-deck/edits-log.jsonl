@@ -55,3 +55,6 @@
 {"time":"2026-12-06T19:47:17.413Z","file":"data/he/site.ts","path":"heSite.nav[0].label","before":"הסיפור","after":"הסיפור","status":"approved"}
 {"time":"2026-12-06T19:47:17.418Z","file":"data/he/site.ts","path":"heSite.pageNames.hasipur","before":"הסיפור","after":"הסיפור","status":"approved"}
 {"time":"2026-12-06T19:47:17.421Z","file":"data/he/story.ts","path":"heStory.metaTitle","before":"הסיפור","after":"הסיפור","status":"approved"}
+{"time":"2026-12-06T19:50:17.260Z","file":"data/he/keynotes.ts","path":"heKeynotesPage.facts.formats","before":"באולם, מרחוק או בשילוב של השניים","after":"על במת האירוע, או מרחוק ב online","status":"saved"}
+{"time":"2026-12-06T19:51:25.809Z","file":"data/he/keynotes.ts","path":"heKeynotesPage.facts.length","before":"60 דקות, ואפשר להוסיף שיחה מונחית של 20 עד 30 דקות","after":"60 דקות, (אפשר להוסיף זמן שאלות עד 20 דקות)","status":"saved"}
+{"time":"2026-12-06T19:52:04.207Z","file":"data/he/keynotes.ts","path":"heKeynotesPage.events","before":"כנסים, הרצאות מליאה ואירועי מנהלים","after":"כנסים, הרצאות העשרה והשראה ואירועי מנהלים","status":"saved"}
