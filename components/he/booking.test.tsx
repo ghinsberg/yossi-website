@@ -146,11 +146,15 @@ describe("both agents on the booking page (server render)", () => {
     expect(li("rafi")).not.toContain("order-first");
     expect(li("gilat")).toContain("[[data-agent-order=reversed]_&amp;]:order-first");
   });
-  it("cards, then the quote note, then the form", () => {
-    expect(heBooking.quoteNote).not.toBe("");
-    expect(count1(html, "data-quote-note")).toBe(1);
-    expect(html.lastIndexOf("data-agent-card")).toBeLessThan(html.indexOf("data-quote-note"));
-    expect(html.indexOf("data-quote-note")).toBeLessThan(html.indexOf("<form"));
+  it("cards, then the form; the quote note shows only when it has text (owner removed it, 2026-12-06)", () => {
+    expect(html.lastIndexOf("data-agent-card")).toBeLessThan(html.indexOf("<form"));
+    if (heBooking.quoteNote) {
+      expect(count1(html, "data-quote-note")).toBe(1);
+      expect(html.lastIndexOf("data-agent-card")).toBeLessThan(html.indexOf("data-quote-note"));
+      expect(html.indexOf("data-quote-note")).toBeLessThan(html.indexOf("<form"));
+    } else {
+      expect(html).not.toContain("data-quote-note");
+    }
   });
   it("the reserved slot and the 'JavaScript to see the agent' line are gone; the noscript note is only about the form and points at the details above", () => {
     expect(html).not.toContain("data-agent-slot");

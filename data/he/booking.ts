@@ -44,7 +44,7 @@ export const heBooking = {
   },
   // Added 2026-11-28 (benchmark, item 4). Shown between the agent card and the
   // form. No reply time: the English site gives two (24 and 48 hours).
-  quoteNote: draft("המחיר משתנה לפי סוג האירוע, המיקום והפורמט, וכל הצעת מחיר נבנית לאירוע עצמו."),
+  quoteNote: "",
   // Inside <noscript>, above the form. Reworded 2026-11-28: both agents' details
   // are now in the page itself, so only the form needs JavaScript.
   noscript: draft("כדי לשלוח את הטופס יש להפעיל JavaScript בדפדפן. אפשר גם לפנות ישירות לאחת הסוכנויות, בטלפון או באימייל שמופיעים למעלה."),
