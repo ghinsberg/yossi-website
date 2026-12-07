@@ -39,9 +39,10 @@ describe("keynotes", () => {
 });
 
 describe("endorsements", () => {
-  it("is non-empty and at most about nine", () => {
+  // Owner, 2026-12-07: the Hebrew page carries every person on the English site, each once.
+  it("is non-empty and names each person once", () => {
     expect(heEndorsements.length).toBeGreaterThan(0);
-    expect(heEndorsements.length).toBeLessThanOrEqual(9);
+    expect(new Set(heEndorsements.map((e) => e.name)).size).toBe(heEndorsements.length);
   });
   it.each(heEndorsements.map((e) => [e.name, e] as const))("%s: complete, translated, and published on the English site", (_n, e) => {
     expect(e.name.trim()).not.toBe("");
