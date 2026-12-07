@@ -26,6 +26,18 @@ export default function Page() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-16 md:py-24">
       <PageIntro title={p.title} intro={p.intro} />
+      {/* The top screen: the English speaker reel, until his Hebrew film replaces it. The Israeli talk follows in the list (owner, 2026-12-07). */}
+      <figure className="mt-10">
+        <div className="rounded-2xl overflow-hidden aspect-video bg-black">
+          <video controls playsInline preload="metadata" aria-label={heHome.reel.videoLabel} className="w-full h-full object-cover">
+            <source src="/videos/speaker-reel.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption className="mt-3 text-brand-text-secondary">
+          {heHome.reel.caption}
+          {heHome.reel.duration ? <> {heHome.reel.duration}</> : null}
+        </figcaption>
+      </figure>
       <div className="mt-12 grid gap-16">
         <ListOrNothing items={israel}>
           {(items) => (
@@ -40,18 +52,6 @@ export default function Page() {
             <section>
               <h2 className={`mb-2 ${h2}`}>{p.englishHeading}</h2>
               {p.englishNote ? <p className="mb-6 text-brand-text-secondary">{p.englishNote}</p> : null}
-              {/* The speaker reel, moved here from the home page (owner, 2026-12-06). */}
-              <figure className="mb-10">
-                <div className="rounded-2xl overflow-hidden aspect-video bg-black">
-                  <video controls playsInline preload="metadata" aria-label={heHome.reel.videoLabel} className="w-full h-full object-cover">
-                    <source src="/videos/speaker-reel.mp4" type="video/mp4" />
-                  </video>
-                </div>
-                <figcaption className="mt-3 text-brand-text-secondary">
-                  {heHome.reel.caption}
-                  {heHome.reel.duration ? <> {heHome.reel.duration}</> : null}
-                </figcaption>
-              </figure>
               <VideoList videos={items} embedTitlePrefix={p.embedTitlePrefix} />
             </section>
           )}
