@@ -69,13 +69,13 @@ describe("pages with content", () => {
     expect(count(html, heEndorsementsPage.translatedNote)).toBe(heEndorsements.length);
     for (const e of heEndorsements) expect(html).toContain(`<bdi>${e.organization.replace("&", "&amp;")}</bdi>`);
   });
-  it("video renders one embed per clip, the Israeli group first, then the world group, then the film", () => {
+  // Owner, 2026-12-07: the lone 2018 Israeli talk is hidden (its row is blanked), so the Israeli group does not render.
+  it("video renders one embed per shown clip, the world group first, then the film", () => {
     const html = renderToStaticMarkup(<VideoPage />);
-    expect(count(html, "<iframe")).toBe(heVideos.length);
-    expect(count(html, "<h2")).toBe(3);
-    expect(html.indexOf(heVideosPage.hebrewHeading)).toBeLessThan(html.indexOf(heVideosPage.englishHeading));
+    expect(count(html, "<iframe")).toBe(heVideos.filter((v) => v.title.trim() !== "").length);
+    expect(count(html, "<h2")).toBe(2);
+    expect(html).not.toContain("embed/4nKdAjljNhU");
     expect(html.indexOf("embed/BDGQx1V1MK0")).toBeLessThan(html.indexOf("embed/Zlztb8QXGTg"));
-    expect(html.indexOf("embed/4nKdAjljNhU")).toBeLessThan(html.indexOf("embed/BDGQx1V1MK0"));
     expect(heVideosPage.hebrewHeading).not.toBe("בעברית");
   });
   it("video shows English titles with a comma where the English data has an em dash", () => {
@@ -206,10 +206,10 @@ describe("video captions and the logo heading (benchmark items 5 and 6)", () => 
     // ffprobe on public/videos/speaker-reel.mp4: 75.32 s.
     expect(heHome.reel.duration).toBe("אורך: דקה ורבע.");
   });
-  it("the videos page carries the same Calcalist 2018 caption", () => {
+  it("the Calcalist 2018 talk is on neither page (owner, 2026-12-07)", () => {
     const v = heVideos.find((x) => x.youtubeId === heHome.israelVideo.youtubeId)!;
-    expect(v.context).toMatch(/כלכליסט.*2018/);
-    expect(renderToStaticMarkup(<VideoPage />)).toContain(v.context);
+    expect(v.title).toBe("");
+    expect(renderToStaticMarkup(<VideoPage />)).not.toContain(heHome.israelVideo.youtubeId);
   });
   it("the logo heading says abroad and carries no count", () => {
     expect(home).toContain(heHome.proof.title);

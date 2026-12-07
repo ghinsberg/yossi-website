@@ -19,7 +19,8 @@ const h2 = "text-2xl md:text-3xl font-heading font-bold text-brand-text";
 // Two groups: clips from Israeli stages ("he") first, then the rest. Each group
 // renders only when it has clips, so no heading ever stands alone.
 export default function Page() {
-  const ordered = orderVideos(heVideos);
+  // A row whose title was blanked is hidden.
+  const ordered = orderVideos(heVideos).filter((v) => v.title.trim() !== "");
   const israel = ordered.filter((v) => v.language === "he");
   const world = ordered.filter((v) => v.language !== "he" && v.group !== "film");
   const film = ordered.filter((v) => v.group === "film");

@@ -96,6 +96,8 @@ describe("videos", () => {
     expect(new Set(heVideos.map((v) => v.youtubeId)).size).toBe(heVideos.length);
     for (const v of heVideos) {
       if (!(v.youtubeId in HE_ONLY_VIDEO_IDS)) expect(v.language).toBe("en");
+      // A blanked row is hidden from the page (owner, 2026-12-07).
+      if (v.title === "") continue;
       expect(v.title).toMatch(/[֐-׿]/);
       expect(v.context.trim()).not.toBe("");
     }

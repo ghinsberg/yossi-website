@@ -38,7 +38,8 @@ export const heVideos: HeVideo[] = [
   // public YouTube video on Calcalist's channel, title "ועידת התיירות 2018 -
   // יוסי גינסברג". Not played: "he" here means an Israeli stage, and the
   // spoken language is NOT confirmed, so no text says it is in Hebrew.
-  { youtubeId: "4nKdAjljNhU", title: draft("ועידת התיירות 2018"), language: "he", context: draft("הרצאה בוועידת התיירות של כלכליסט, 2018.") },
+  // Blanked 2026-12-07 (owner): one lone talk from 2018 looks poor. A row with no title is not shown.
+  { youtubeId: "4nKdAjljNhU", title: "", language: "he", context: "" },
   // Added 2026-11-30: the film clips, from data/videos.ts ("story" category),
   // each on Yossi's own YouTube channel (oEmbed, 2026-11-30). In English.
   { youtubeId: "Zlztb8QXGTg", titleEn: "Jungle — Official Trailer", title: draft("הטריילר של הסרט"), language: "en", context: draft("הטריילר הרשמי של הסרט, באנגלית."), group: "film" },
@@ -59,9 +60,9 @@ export function orderVideos(videos: readonly HeVideo[]): HeVideo[] {
 
 export const heVideosPage = {
   metaTitle: draft("סרטונים"),
-  metaDescription: draft("קטעים מהרצאות של יוסי גינסברג, מהבמה בישראל ומהבמות בעולם."),
+  metaDescription: draft("קטעים מהרצאות של יוסי גינסברג, מהבמות בעולם."),
   title: draft("סרטונים"),
-  intro: draft("קטעים מהרצאות של יוסי, מהבמה בישראל ומהבמות בעולם."),
+  intro: draft("קטעים מהרצאות של יוסי, מהבמות בעולם."),
   // Cleared 2026-11-24: an empty list now renders nothing.
   empty: "",
   // "בישראל", not "בעברית": the spoken language of the clip is not confirmed.
