@@ -102,6 +102,7 @@ export default function Page() {
           />
         </section>
 
+        {b.give.title ? (
         <section className="mt-20">
           <p className={eyebrow}>{b.give.eyebrow}</p>
           <h2 className={h2}>{b.give.title}</h2>
@@ -118,6 +119,7 @@ export default function Page() {
             <p className="mt-6 text-xl leading-relaxed font-medium text-brand-text">{b.give.close}</p>
           </div>
         </section>
+        ) : null}
 
         <section className="mt-20 grid gap-10 md:grid-cols-2 md:gap-14 items-center">
           <div>

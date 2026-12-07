@@ -30,9 +30,11 @@ describe("beyond the stage", () => {
     for (const s of srcs) expect(existsSync(`public${s}`), s).toBe(true);
     expect(page).not.toMatch(/rescue-1981|ambassador\.jpg|yossi-rescue-beni/);
   });
-  it("the first-person essay keeps its places", () => {
+  // Owner, 2026-12-07: the community work is shown, the free-talk offer is not (he is asked to volunteer all the time in Israel).
+  it("shows the community work without offering a free talk", () => {
     expect(all).toContain("ארמוסיו");
     expect(all).toContain("אל סלבדור");
-    expect(all).toContain("בית אבות בתל אביב");
+    expect(all).not.toContain("לתרום הרצאה");
+    expect(all).not.toContain("בית אבות");
   });
 });

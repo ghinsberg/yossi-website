@@ -125,8 +125,12 @@ export default function Page() {
             </ul>
           </>
         ) : null}
-        <h3 className={h3}>{s.stage.giveTitle}</h3>
-        <p className={body}><HeText>{s.stage.give}</HeText></p>
+        {s.stage.give ? (
+          <>
+            <h3 className={h3}>{s.stage.giveTitle}</h3>
+            <p className={body}><HeText>{s.stage.give}</HeText></p>
+          </>
+        ) : null}
         {s.stage.shalva ? <p className={body}><HeText>{s.stage.shalva}</HeText></p> : null}
       </section>
 

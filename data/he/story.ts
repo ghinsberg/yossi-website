@@ -63,10 +63,9 @@ export const heStory = {
     workshop: draft(
       "לארגונים שרוצים יותר מהרצאה, הוא מעצב ומוביל גם יום סדנה מלא. האורך, המקום והמבנה נקבעים יחד עם הארגון, אחרי תדריך מעמיק.",
     ),
-    giveTitle: draft("הרצאה אחת, ועוד אחת לקהילה"),
-    give: draft(
-      "ארגון שמזמין את יוסי מוזמן גם לתרום הרצאה נוספת שלו לכל מטרה קהילתית שיבחר. זה יכול להיות אולם הקולנוע של ארמוסיו שבמקסיקו, כשכל העיר מוזמנת, יוזמה לבני נוער באל סלבדור, בית ספר בשווייץ או בית אבות בתל אביב.",
-    ),
+    // Blanked 2026-12-07 (owner): the give-one offer is not shown in Israel.
+    giveTitle: "",
+    give: "",
     imageAlt: draft("אולם ענק וחשוך מלא קהל. יוסי גינסברג עומד במרכז במה רחבה מתחת למסך גדול, ודמותו מוקרנת גם על שני מסכי צד"),
     // Cleared 2026-11-24: the caption belonged to an old photo (on-stage.jpg) that
     // Yossi had replaced. No verified caption exists for the new photo.
