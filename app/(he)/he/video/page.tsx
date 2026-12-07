@@ -29,7 +29,7 @@ export default function Page() {
       {/* The top screen: the English speaker reel, until his Hebrew film replaces it. The Israeli talk follows in the list (owner, 2026-12-07). */}
       <figure className="mt-10">
         <div className="rounded-2xl overflow-hidden aspect-video bg-black">
-          <video controls playsInline preload="metadata" aria-label={heHome.reel.videoLabel} className="w-full h-full object-cover">
+          <video controls playsInline preload="none" poster="/images/stage/carousel_bkk_for_website.jpg" aria-label={heHome.reel.videoLabel} className="w-full h-full object-cover">
             <source src="/videos/speaker-reel.mp4" type="video/mp4" />
           </video>
         </div>
