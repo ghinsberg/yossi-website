@@ -36,16 +36,16 @@ function Paras({ items }: { items: readonly string[] }) {
 export default function Page() {
   return (
     <div className="pb-16 md:pb-24">
-      {/* Hero: Yossi on the river, as he is today. */}
+      {/* Hero: Yossi paddling on Chalalán lake (owner rejected the sun-squint river portrait, 2026-12-07). */}
       <section className="relative overflow-hidden">
         <div className="relative h-[55vh] min-h-[22rem] max-h-[40rem]">
           <Image
-            src="/images/yossi/yossi-amazon-river.jpg"
+            src="/images/yossi/chalalan/yossi-canoe.jpg"
             alt={b.hero.imageAlt}
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[center_30%]"
+            className="object-cover object-[center_60%] md:object-[center_85%]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-brand-bg via-brand-bg/50 to-transparent" />
         </div>
