@@ -143,10 +143,10 @@ export default function Page() {
 
         <section className="mt-20 grid gap-10 md:grid-cols-2 md:gap-14 items-center">
           <Image
-            src="/images/yossi/yossi-river-portrait.jpg"
+            src="/images/adventure/community-house-sjdu.jpg"
             alt={b.amazon.imageAlt}
-            width={1920}
-            height={1281}
+            width={1600}
+            height={1066}
             sizes="(min-width: 768px) 32rem, 100vw"
             className="w-full h-auto rounded-xl md:order-last"
           />
