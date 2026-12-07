@@ -41,23 +41,24 @@ export default function HeHome() {
               <p className="mt-5 text-lg md:text-xl leading-relaxed text-brand-text-secondary">{h.hero.lead}</p>
             ) : null}
           </div>
-          {/* The main screen: the English speaker reel from the international site, until his Hebrew film replaces it (owner, 2026-12-07). The Jungle film clip lives on /video. */}
+          {/* The film in the window (owner, 2026-12-06): the clip has no dialogue; the cover is the on-set photo with Daniel Radcliffe. */}
           <figure>
             <div className="rounded-2xl overflow-hidden aspect-video bg-black">
               <video
                 controls
                 playsInline
                 preload="none"
-                poster="/images/stage/carousel_bkk_for_website.jpg"
-                aria-label={h.reel.videoLabel}
-                className="w-full h-full object-cover"
+                poster="/images/yossi/daniel-and-yossi.jpg"
+                aria-label={h.film.videoLabel}
+                className="w-full h-full object-cover object-[center_25%]"
               >
-                <source src="/videos/speaker-reel.mp4" type="video/mp4" />
+                <source src="/videos/the-ants.mp4" type="video/mp4" />
               </video>
             </div>
-            <figcaption className="mt-4 text-brand-text-secondary">
-              {h.reel.caption}
-              {h.reel.duration ? <> {h.reel.duration}</> : null}
+            <figcaption className="mt-4">
+              <p className="text-lg font-semibold text-brand-text">{h.film.title}</p>
+              <p className="mt-1 text-brand-text-secondary"><HeText>{h.film.body}</HeText></p>
+              <p className="mt-1 text-sm text-brand-text-secondary">{h.film.caption}</p>
             </figcaption>
           </figure>
         </div>
@@ -78,7 +79,30 @@ export default function HeHome() {
         </div>
       </section>
 
-      {/* The Israeli-stage video and the English reel moved to /video: all excerpts in one place (owner, 2026-12-06). */}
+      {/* On stage: the international speaker reel, until his Hebrew stage film replaces it (owner, 2026-12-07). The film above is a different story. */}
+      <section className="py-12 md:py-16 border-b border-white/10">
+        <div className="max-w-4xl mx-auto px-6">
+          <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text mb-6">{h.reel.title}</h2>
+          <figure>
+            <div className="rounded-2xl overflow-hidden aspect-video bg-black">
+              <video
+                controls
+                playsInline
+                preload="none"
+                poster="/images/stage/carousel_bkk_for_website.jpg"
+                aria-label={h.reel.videoLabel}
+                className="w-full h-full object-cover"
+              >
+                <source src="/videos/speaker-reel.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption className="mt-3 text-brand-text-secondary">
+              {h.reel.caption}
+              {h.reel.duration ? <> {h.reel.duration}</> : null}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
       {/* Proof: client logos on one light band (26 organisations, in colour). */}
       <section className="bg-brand-light-bg py-12 md:py-16">
