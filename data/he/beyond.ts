@@ -129,6 +129,8 @@ export const heBeyond = {
     body: draft(
       "Lino Cambi הוא החלום שיוסי חולק עם שותפו, פול טמפלר. יחד הם בונים בדרום כרתים, מול הים הלובי, מקום מבודד מספיק כדי להרגיש כמו עולם בפני עצמו, וקרוב מספיק למי שנקרא אליו.",
     ),
+    // A real aerial photograph of the land and the sea (2022), not a render.
+    imageAlt: draft("צילום מהאוויר של האדמה של Lino Cambi: גבעות חומות ומטעי זיתים יורדים אל הים הלובי הכחול, ובאופק שני איים קטנים מתחת לשמיים של שעת ערב"),
     linkLabel: draft("לאתר של Lino Cambi"),
     linkHref: "https://linocambi.com",
   },

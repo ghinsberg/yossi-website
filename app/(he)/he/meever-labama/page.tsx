@@ -82,7 +82,8 @@ export default function Page() {
             width={1201}
             height={1800}
             sizes="(min-width: 768px) 20rem, 100vw"
-            className="w-full h-auto rounded-xl"
+            // The photo starts level with the section title, below the small label (owner, 2026-12-07).
+            className="w-full h-auto rounded-xl md:mt-10"
           />
         </section>
 
@@ -160,14 +161,25 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="mt-20 max-w-3xl">
+        <section className="mt-20">
           <p className={eyebrow}><HeText>{b.linoCambi.eyebrow}</HeText></p>
-          <p className={body}><HeText>{b.linoCambi.body}</HeText></p>
-          <p className="mt-6">
-            <a href={b.linoCambi.linkHref} className={textLink} rel="noopener">
-              <HeText>{b.linoCambi.linkLabel}</HeText>
-            </a>
-          </p>
+          {/* The land and the sea as they are: a real aerial photograph, not a render (owner asked for the beauty of the place, 2026-12-07). */}
+          <Image
+            src="/images/yossi/lino-cambi/view-from-lino-cambi.jpg"
+            alt={b.linoCambi.imageAlt}
+            width={1920}
+            height={1437}
+            sizes="(min-width: 1024px) 64rem, 100vw"
+            className="mt-6 w-full h-auto max-h-[34rem] object-cover rounded-xl"
+          />
+          <div className="max-w-3xl">
+            <p className={body}><HeText>{b.linoCambi.body}</HeText></p>
+            <p className="mt-6">
+              <a href={b.linoCambi.linkHref} className={textLink} rel="noopener">
+                <HeText>{b.linoCambi.linkLabel}</HeText>
+              </a>
+            </p>
+          </div>
         </section>
 
         <section className="mt-20 border-t border-white/10 pt-12 text-center">
