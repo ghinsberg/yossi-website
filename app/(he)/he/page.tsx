@@ -40,6 +40,16 @@ export default function HeHome() {
             {h.hero.lead ? (
               <p className="mt-5 text-lg md:text-xl leading-relaxed text-brand-text-secondary">{h.hero.lead}</p>
             ) : null}
+            {/* Who he is and the two calls to action sit in the hero, under the lead, in the same size (owner, 2026-12-09). */}
+            <p className="mt-5 text-lg md:text-xl leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
+            <div className="mt-8 flex flex-col sm:flex-row gap-4">
+              <Button variant="gold" size="lg" href={heSite.bookingHref}>
+                {h.hero.primaryCta}
+              </Button>
+              <Button variant="outline" size="lg" href={h.hero.secondaryHref}>
+                {h.hero.secondaryCta}
+              </Button>
+            </div>
           </div>
           {/* The film in the window (owner, 2026-12-06): the clip has no dialogue; the cover is the on-set photo with Daniel Radcliffe. */}
           <figure>
@@ -61,21 +71,6 @@ export default function HeHome() {
               <p className="mt-1 text-sm text-brand-text-secondary">{h.film.caption}</p>
             </figcaption>
           </figure>
-        </div>
-      </section>
-
-      {/* Who he is and the two calls to action, as their own section under the film (owner, 2026-12-06). */}
-      <section className="py-12 md:py-16 border-b border-white/10">
-        <div className="max-w-3xl mx-auto px-6">
-          <p className="text-lg md:text-xl leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
-          <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <Button variant="gold" size="lg" href={heSite.bookingHref}>
-              {h.hero.primaryCta}
-            </Button>
-            <Button variant="outline" size="lg" href={h.hero.secondaryHref}>
-              {h.hero.secondaryCta}
-            </Button>
-          </div>
         </div>
       </section>
 
