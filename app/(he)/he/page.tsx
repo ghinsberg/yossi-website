@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Button from "@/components/ui/Button";
 import HeLogoWall from "@/components/he/HeLogoWall";
+import HeReelVideo from "@/components/he/HeReelVideo";
 import HeText from "@/components/he/HeText";
 import { EndorsementFigure } from "@/components/he/EndorsementList";
 import { heHome, heProofClientNames, heExtraClients } from "@/data/he/home";
@@ -84,18 +85,7 @@ export default function HeHome() {
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text mb-6">{h.reel.title}</h2>
           <figure>
-            <div className="rounded-2xl overflow-hidden aspect-video bg-black">
-              <video
-                controls
-                playsInline
-                preload="none"
-                poster="/images/stage/carousel_bkk_for_website.jpg"
-                aria-label={h.reel.videoLabel}
-                className="w-full h-full object-cover"
-              >
-                <source src="/videos/speaker-reel.mp4" type="video/mp4" />
-              </video>
-            </div>
+            <HeReelVideo src="/videos/speaker-reel.mp4" poster="/images/stage/carousel_bkk_for_website.jpg" label={h.reel.videoLabel} />
             <figcaption className="mt-3 text-brand-text-secondary">
               {h.reel.caption}
               {h.reel.duration ? <> {h.reel.duration}</> : null}
