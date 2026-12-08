@@ -43,14 +43,18 @@ export default function HeHome() {
             {/* Who he is sits in the hero, under the lead, in the same size. On wide screens it drops so its last line sits on the last caption line beside it (owner, 2026-12-09). */}
             <p data-hero-text className="mt-4 md:mt-auto md:pt-4 md:relative md:top-[calc(0.4375em_-_4.75px)] text-lg md:text-[clamp(0.8rem,calc(2.68vw_-_7.4px),1.2rem)] leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
           </div>
-          {/* The two calls to action: under the text on a phone, under both columns on wide screens. */}
-          <div className="md:row-start-2 md:col-span-2 flex flex-col sm:flex-row gap-4">
-            <Button variant="gold" size="lg" href={heSite.bookingHref}>
-              {h.hero.primaryCta}
-            </Button>
-            <Button variant="outline" size="lg" href={h.hero.secondaryHref}>
-              {h.hero.secondaryCta}
-            </Button>
+          {/* The two calls to action: under the text on a phone; on wide screens one centred under each column (owner, 2026-12-09). */}
+          <div className="md:row-start-2 md:col-span-2 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-10">
+            <div data-hero-cta className="flex flex-col md:flex-row md:justify-center">
+              <Button variant="gold" size="lg" href={heSite.bookingHref}>
+                {h.hero.primaryCta}
+              </Button>
+            </div>
+            <div data-hero-cta className="flex flex-col md:flex-row md:justify-center">
+              <Button variant="outline" size="lg" href={h.hero.secondaryHref}>
+                {h.hero.secondaryCta}
+              </Button>
+            </div>
           </div>
           {/* The film in the window (owner, 2026-12-06): the clip has no dialogue; the cover is the on-set photo with Daniel Radcliffe. */}
           <figure className="md:col-start-2 md:row-start-1">
