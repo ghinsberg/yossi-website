@@ -45,7 +45,7 @@ export default function HeHome() {
             <p data-hero-text className="mt-4 md:mt-auto md:pt-4 md:relative md:top-[calc(0.4375em_-_4.75px)] text-lg md:text-[clamp(0.8rem,calc(2.68vw_-_7.4px),1.2rem)] leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
           </div>
           {/* The two calls to action: under the text on a phone; on wide screens one centred under each column (owner, 2026-12-09). */}
-          <div className="md:row-start-2 md:col-span-2 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-10 md:mt-4">
+          <div className="md:row-start-2 md:col-span-2 flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-10 md:mt-8">
             <div data-hero-cta className="flex flex-col md:flex-row md:justify-center">
               <Button variant="gold" size="lg" href={heSite.bookingHref}>
                 {h.hero.primaryCta}
