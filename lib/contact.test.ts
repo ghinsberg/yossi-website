@@ -313,3 +313,24 @@ describe("isHebrewSpam", () => {
     expect(isHebrewSpam({ ...ok, website: "https://example.com" })).toBe(false);
   });
 });
+
+// Owner, 2026-12-08: test sending on the draft address.
+import { mailTestMode as testModeOf, recipientsFor as toFor, subjectFor as subjFor } from "./contact";
+import { agents as allAgents } from "@/data/he/agents";
+describe("test sending (HE_MAIL_TEST)", () => {
+  it("is on only with HE_MAIL_TEST=1 and never on a Production deployment", () => {
+    expect(testModeOf({})).toBe(false);
+    expect(testModeOf({ HE_MAIL_TEST: "1" })).toBe(true);
+    expect(testModeOf({ HE_MAIL_TEST: "1", VERCEL_ENV: "preview" })).toBe(true);
+    expect(testModeOf({ HE_MAIL_TEST: "1", VERCEL_ENV: "production" })).toBe(false);
+    expect(testModeOf({ HE_MAIL_TEST: "true" })).toBe(false);
+  });
+  it("sends to the owner alone, even with confirmed agent contacts", () => {
+    for (const a of allAgents) expect(toFor("he", a, true, true)).toEqual(["ghinsberg@gmail.com"]);
+  });
+  it("opens the Hebrew subject with [TEST], and leaves it alone otherwise", () => {
+    const data = { name: "דנה", organisation: "חברה" } as never;
+    expect(subjFor("he", data, allAgents[0], true).startsWith("[TEST] [IL] [")).toBe(true);
+    expect(subjFor("he", data, allAgents[0], false).startsWith("[IL] [")).toBe(true);
+  });
+});

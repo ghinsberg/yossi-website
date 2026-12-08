@@ -131,10 +131,24 @@ export function isHebrewSpam(body: unknown): boolean {
  *  only once the agents' contact details are confirmed. While
  *  AGENT_CONTACTS_CONFIRMED is false, every enquiry goes to the owner alone.
  *  `contactsConfirmed` is a parameter so both states are tested. */
-export function recipientsFor(site: Site, agent: Agent | null, contactsConfirmed: boolean = AGENT_CONTACTS_CONFIRMED): string[] {
+export function recipientsFor(
+  site: Site,
+  agent: Agent | null,
+  contactsConfirmed: boolean = AGENT_CONTACTS_CONFIRMED,
+  testMode: boolean = mailTestMode(),
+): string[] {
   const to = [OWNER_EMAIL];
+  if (testMode) return to;
   if (site === "he" && contactsConfirmed && agent && agent.email) to.push(agent.email);
   return to;
+}
+
+/** Test sending (owner, 2026-12-08): on the draft address, HE_MAIL_TEST=1 makes
+ *  every enquiry go to the owner alone with "[TEST]" opening the subject, so the
+ *  form can be tried without mail reaching an agent. Never active on a
+ *  Production deployment, whatever the variable says. */
+export function mailTestMode(env: Record<string, string | undefined> = process.env): boolean {
+  return env.HE_MAIL_TEST === "1" && env.VERCEL_ENV !== "production";
 }
 
 const oneLine = (s: unknown) => String(s ?? "").replace(/[\r\n]+/g, " ").trim();
@@ -142,14 +156,14 @@ const oneLine = (s: unknown) => String(s ?? "").replace(/[\r\n]+/g, " ").trim();
 /** Longest Hebrew subject line, in characters. */
 export const HE_SUBJECT_MAX = 200;
 
-export function subjectFor(site: Site, data: Enquiry, agent: Agent | null): string {
+export function subjectFor(site: Site, data: Enquiry, agent: Agent | null, testMode: boolean = mailTestMode()): string {
   if (site === "he") {
     // Only a known agent's own tag reaches the subject, never raw input. The
     // route only gets here with the visitor's validated choice.
     const known = agents.find((a) => a === agent || a.tag === agent?.tag);
     const who = known ? known.tag.toUpperCase() : "?";
     const channel = data.utm_source ? `[${oneLine(data.utm_source).toUpperCase()}] ` : "";
-    const subject = `[IL] [${who}] ${channel}${heBooking.email.subjectLabel} | ${oneLine(data.name)}, ${oneLine(data.organisation)}`;
+    const subject = `${testMode ? "[TEST] " : ""}[IL] [${who}] ${channel}${heBooking.email.subjectLabel} | ${oneLine(data.name)}, ${oneLine(data.organisation)}`;
     // Capped by code point, so a long name cannot split a character.
     return Array.from(subject).slice(0, HE_SUBJECT_MAX).join("");
   }
