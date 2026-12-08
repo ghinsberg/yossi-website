@@ -2057,4 +2057,131 @@ People forget most of what they hear at a conference. They remember how it ended
 
 To talk about a keynote for your event, get in touch through this site or contact the regional bureau representatives listed on the booking page. Every enquiry receives a tailored proposal within 48 hours.`,
   },
+  {
+    slug: "opening-keynote-speaker",
+    title: "Opening Keynote Speaker: How to Start Your Conference With the Right Energy",
+    date: "2026-12-08",
+    readTime: "7 min read",
+    category: "Event Planning",
+    excerpt:
+      "The first session sets the tone for everything after it. Here is how to plan an opening keynote, what to ask before you book, and the mistakes that cost you the room in the first ten minutes.",
+    keywords: [
+      "opening keynote speaker",
+      "opening keynote for conference",
+      "how to open a conference",
+      "conference opening speaker",
+      "first session keynote speaker",
+    ],
+    content: `OPENING KEYNOTE SPEAKER: HOW TO START YOUR CONFERENCE WITH THE RIGHT ENERGY
+
+The first session of a conference does a quiet job. It tells people what kind of event this is going to be.
+
+If the opening is warm and focused, people lean in. They talk to the person next to them. They go to the second session expecting more of the same. If it is flat or chaotic, the room takes a while to recover, and some people never do.
+
+This guide covers how to plan the opening keynote. It works for any speaker and any conference.
+
+KNOW WHAT AN OPENING KEYNOTE IS FOR
+
+An opening keynote is not the same as a closing one. A closing keynote sends people home. An opening keynote gets them ready.
+
+A good one does one of three things.
+
+It sets the theme. If your conference has a big idea, the opening speaker can make it real before the breakout sessions start to pull it apart.
+
+It brings the room together. At the start, people are scattered. They arrive from different offices, different cities, different teams. A shared story gives them something in common.
+
+It raises the standard. When the first speaker is honest and prepared, every speaker after them feels the bar. When the first speaker coasts, so does everyone else.
+
+Decide which job matters most for your event. Then look for a speaker who does that job well.
+
+THE PROBLEMS OF THE FIRST SLOT
+
+The first slot has its own troubles.
+
+People are still arriving. Some are in the lobby with coffee. Some are stuck in a registration line. Some are finding their seats while the speaker is already talking.
+
+People are not yet warm. Nobody has laughed yet. Nobody has put a hand up. The room is quiet in a way that can feel like disapproval, even when it is not.
+
+Nobody has heard the rules. They do not know when the breaks are, where the sessions are, or what the day looks like. A speaker who has to work around that has a harder job.
+
+The tech is not yet tested. The first session is when the microphone cuts out, the slides will not load, and the clicker has a flat battery.
+
+You cannot remove all of this. But you can plan for it.
+
+WHERE TO PUT IT
+
+Start on time. This sounds obvious. Many conferences run ten minutes late "to let people settle". That teaches people that the start time is a suggestion. Start when you said you would, and next year people will arrive earlier.
+
+Keep the welcome short. A long run of housekeeping and sponsor thanks before the keynote drains the energy you booked the speaker to create. Cut the welcome to what people actually need, and put the rest in the programme or on a slide.
+
+Think about the first day. Day one has the highest attendance. If you only get to spend your budget on one big speaker, this is the day when the most people will be in the room.
+
+Be careful with a very early morning slot. If your event involves travel, people may have arrived late the night before. A keynote at 8am can meet a half-asleep audience. A 9.30 or 10 start often works better.
+
+WHAT TO LOOK FOR IN AN OPENING SPEAKER
+
+A strong first minute. A good opening speaker earns attention quickly. Watch the first two minutes of any full recording. Do they have a reason for you to keep watching, or do they warm up slowly?
+
+A story people can follow cold. At the start of a conference, people have not yet heard anything. They need something simple, clear, and concrete. A dense framework is a risk. A story is safer.
+
+Flexibility. The speaker may need to start a little late, trim ten minutes, or adjust to a technical problem. Ask how they handle that.
+
+A link to your theme. A good speaker will not just deliver a talk they gave last month. They will ask about your theme and find the honest connection.
+
+Respect for what comes after. An opening speaker who takes over the whole day, or who makes the next speakers look small, does not help your programme. You want someone who opens doors.
+
+Calm. Some speakers fill the room with noise. Others fill it with attention. For most audiences, the second kind lasts longer.
+
+QUESTIONS TO ASK BEFORE YOU BOOK
+
+Have you opened a conference of this size before? The answer tells you whether they understand the room, the noise, and the pace.
+
+How will you connect to our theme? You want a specific answer. If they say the talk works anywhere, ask what will change for your group.
+
+Can I see a full recording of a similar event? Not a showreel. Ask for a complete keynote, and watch how the room responds at the start.
+
+What will you need from our team? Microphone type, stage layout, slides or no slides, a quiet room beforehand. Learn it early, so the first morning is not a scramble.
+
+What if we run late? A good speaker has a short version ready and knows what to cut.
+
+Can you stay? An opening speaker who stays for lunch or a Q&A gives people a chance to talk. If the speaker leaves immediately, a lot of the value goes with them.
+
+PLAN THE DETAILS THAT MAKE IT WORK
+
+Brief the speaker properly. Share the audience, the theme, the agenda, and any sensitive topics. If there has been a hard year, or a recent change in leadership, tell them before they go on.
+
+Do a tech check the day before. Microphone, slides, clicker, stage lights, sound from the back of the room. Ten minutes the day before saves ten minutes in the middle of the first session.
+
+Choose the introduction with care. A long biography read off a card kills energy. Write a short introduction that explains why this person is speaking to this room, today.
+
+Seat people toward the front. Empty rows at the front make a room feel flat. If you can, rope off the back or leave only the front sections open until they fill.
+
+Give people something to do straight away. A question to discuss with the person next to them, a prompt on the table, a card to write on. People who participate in the first session are more likely to participate in the rest.
+
+BUDGET AND FORMAT
+
+Fees depend on the speaker, the length, the location, and travel. A keynote with a fireside chat or a workshop costs more than a keynote alone.
+
+For an opening slot, a standard keynote of 45 to 60 minutes is usual. If your agenda is tight, ask about a shorter version. Some planners prefer a keynote followed by a short interview, which lets the host tie the talk to the conference theme.
+
+Say what your budget is early. Good speakers and bureaus will tell you what is possible, and it saves everyone time.
+
+WHERE YOSSI GHINSBERG FITS
+
+Yossi Ghinsberg is a keynote speaker, author, and survivor. In 1981, at age 22, he survived 20 days alone in the Bolivian Amazon rainforest with no food, no fire, and no tools. His memoir Jungle became the 2017 film "Jungle" starring Daniel Radcliffe.
+
+His keynotes are built around that real story, not a framework. They are "The Map Has Run Out", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival", and each is customized per event. Audiences leave with practical tools, including the Snake Breath technique for acute stress and Full Sensory Activation for presence under pressure.
+
+He offers a 60 minute keynote, a keynote with a 20 to 30 minute fireside chat, and half-day or full-day workshops. He speaks worldwide and travels from California for North American events.
+
+Whether he suits your opening session depends on your theme and your room. If you want a plain, true story that people can follow without any warm-up, he may be one option to consider.
+
+THE SHORT VERSION
+
+Decide what the opening keynote is for: setting the theme, bringing the room together, or raising the standard. Plan for people arriving late, a cold room, and tech that may fail. Start on time and keep the welcome short. Book a speaker with a strong first minute, a story people can follow cold, and a real link to your theme. Ask for a full recording, brief them well, and check the tech the day before.
+
+You only open the conference once. The first thirty minutes are worth the planning.
+
+To talk about a keynote for your event, get in touch through this site or contact the regional bureau representatives listed on the booking page. Every enquiry receives a tailored proposal within 48 hours.`,
+  },
 ];
