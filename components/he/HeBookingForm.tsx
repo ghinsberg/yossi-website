@@ -249,7 +249,7 @@ export default function HeBookingForm() {
       name,
       value: values[name],
       onChange,
-      placeholder: meta.placeholder,
+      placeholder: meta.placeholder || undefined,
       required,
       "aria-required": required ? true : undefined,
       "aria-invalid": err ? true : undefined,
@@ -263,9 +263,9 @@ export default function HeBookingForm() {
           {meta.label}
           {required ? (
             <span aria-hidden="true" className="text-brand-gold ms-1">*</span>
-          ) : (
+          ) : f.optionalMark ? (
             <span className="ms-2 text-xs font-normal text-brand-text-secondary/70">({f.optionalMark})</span>
-          )}
+          ) : null}
         </label>
         {opts.area ? (
           <textarea {...common} rows={5} className={cls} />
