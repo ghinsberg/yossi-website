@@ -32,27 +32,28 @@ export default function HeHome() {
     <>
       {/* Hero. The photo stands alone until a Hebrew talk film exists (hero.footagePlaceholder is empty). */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-surface/40 to-brand-bg">
-        <div className="max-w-7xl mx-auto px-6 pt-10 pb-12 md:pt-16 md:pb-16 grid md:grid-cols-2 gap-10 items-start">
-          <div>
+        <div className="max-w-7xl mx-auto px-6 pt-10 pb-12 md:pt-16 md:pb-16 grid md:grid-cols-2 gap-x-10 gap-y-8 md:gap-y-10">
+          <div className="md:col-start-1 md:row-start-1 flex flex-col">
             <h1 className="text-[1.6rem] md:text-[2.1rem] lg:text-[2.6rem] font-heading font-extrabold leading-tight text-brand-text md:-mt-1">
               {h.hero.title}
             </h1>
             {h.hero.lead ? (
-              <p data-hero-text className="mt-5 text-lg md:text-[clamp(0.875rem,calc(2.68vw_-_6.64px),1.25rem)] leading-relaxed text-brand-text-secondary">{h.hero.lead}</p>
+              <p data-hero-text className="mt-5 text-lg md:text-[clamp(0.8rem,calc(2.68vw_-_7.4px),1.2rem)] leading-relaxed text-brand-text-secondary">{h.hero.lead}</p>
             ) : null}
-            {/* Who he is and the two calls to action sit in the hero, under the lead, in the same size (owner, 2026-12-09). */}
-            <p data-hero-text className="mt-4 text-lg md:text-[clamp(0.875rem,calc(2.68vw_-_6.64px),1.25rem)] leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
-            <div className="mt-8 flex flex-col sm:flex-row gap-4">
-              <Button variant="gold" size="lg" href={heSite.bookingHref}>
-                {h.hero.primaryCta}
-              </Button>
-              <Button variant="outline" size="lg" href={h.hero.secondaryHref}>
-                {h.hero.secondaryCta}
-              </Button>
-            </div>
+            {/* Who he is sits in the hero, under the lead, in the same size. On wide screens it drops so its last line sits on the last caption line beside it (owner, 2026-12-09). */}
+            <p data-hero-text className="mt-4 md:mt-auto md:pt-4 md:relative md:top-[calc(0.4375em_-_4.75px)] text-lg md:text-[clamp(0.8rem,calc(2.68vw_-_7.4px),1.2rem)] leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
+          </div>
+          {/* The two calls to action: under the text on a phone, under both columns on wide screens. */}
+          <div className="md:row-start-2 md:col-span-2 flex flex-col sm:flex-row gap-4">
+            <Button variant="gold" size="lg" href={heSite.bookingHref}>
+              {h.hero.primaryCta}
+            </Button>
+            <Button variant="outline" size="lg" href={h.hero.secondaryHref}>
+              {h.hero.secondaryCta}
+            </Button>
           </div>
           {/* The film in the window (owner, 2026-12-06): the clip has no dialogue; the cover is the on-set photo with Daniel Radcliffe. */}
-          <figure>
+          <figure className="md:col-start-2 md:row-start-1">
             <div className="rounded-2xl overflow-hidden aspect-video bg-black">
               <video
                 controls
@@ -68,7 +69,7 @@ export default function HeHome() {
             <figcaption className="mt-4">
               <p className="text-lg font-semibold text-brand-text">{h.film.title}</p>
               <p className="mt-1 text-brand-text-secondary"><HeText>{h.film.body}</HeText></p>
-              <p className="mt-1 text-sm text-brand-text-secondary">{h.film.caption}</p>
+              <p data-hero-caption className="mt-1 text-sm text-brand-text-secondary">{h.film.caption}</p>
             </figcaption>
           </figure>
         </div>
