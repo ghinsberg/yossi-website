@@ -29,7 +29,7 @@ export default function StructuredData() {
         sameAs: [
           "https://en.wikipedia.org/wiki/Yossi_Ghinsberg",
           "https://www.linkedin.com/in/yossighinsberg/",
-          "https://www.youtube.com/@yossighinsberg",
+          "https://www.youtube.com/@ghinsberg",
           "https://www.instagram.com/yossi_ghinsberg/",
           "https://www.tiktok.com/@ghinsberg",
           "https://www.facebook.com/ghinsberg/",

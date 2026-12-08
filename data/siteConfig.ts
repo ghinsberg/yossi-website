@@ -73,7 +73,7 @@ export const siteConfig: SiteConfig = {
   ],
   social: {
     linkedin: "https://www.linkedin.com/in/yossighinsberg/",
-    youtube: "https://www.youtube.com/@yossighinsberg",
+    youtube: "https://www.youtube.com/@ghinsberg",
     instagram: "https://www.instagram.com/yossi_ghinsberg/",
     tiktok: "https://www.tiktok.com/@ghinsberg",
     facebook: "https://www.facebook.com/ghinsberg/",
