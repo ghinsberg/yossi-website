@@ -1,0 +1,21 @@
+import { draft } from "./site";
+
+// The Hebrew text chat with Yossi.ai (owner, 2026-12-09: text only, voice comes later).
+// Everything here is draft until Yossi approves it. The answers themselves come from the chat
+// server; the house rules it follows on this site are in lib/he/chat.ts.
+export const heChat = {
+  openLabel: draft("שיחה בכתב עם Yossi.ai"),
+  closeLabel: draft("סגירת השיחה"),
+  title: draft("Yossi.ai"),
+  subtitle: draft("הגרסה הדיגיטלית של יוסי. עונה בכתב."),
+  // Said plainly, once, inside the window: this is an AI, and it can be wrong.
+  disclosure: draft("זו בינה מלאכותית שלמדה את הסיפור ואת ההרצאות של יוסי. היא יכולה לטעות."),
+  greeting: draft("שלום. אפשר לשאול אותי על הסיפור, על ההרצאות, ועל מה שמתאים לאירוע שלכם."),
+  suggestions: [draft("מה קרה בג'ונגל?"), draft("איזו הרצאה מתאימה לכנס שלנו?"), draft("על מה יוסי מדבר?")],
+  inputLabel: draft("השאלה שלכם"),
+  placeholder: draft("כתבו שאלה"),
+  send: draft("שליחה"),
+  thinking: draft("כותב תשובה"),
+  error: draft("לא הצלחתי לענות כרגע. נסו שוב בעוד רגע."),
+  bookingCta: draft("לטופס ההזמנה"),
+};

@@ -4,6 +4,7 @@ import "@/app/fonts-he.css";
 import "@/app/(en)/globals.css";
 import HeHeader from "@/components/he/HeHeader";
 import HeFooter from "@/components/he/HeFooter";
+import HeChat from "@/components/he/HeChat";
 import HeMobileCTA from "@/components/he/HeMobileCTA";
 import HeStructuredData from "@/components/he/HeStructuredData";
 import HeDraftBanner from "@/components/he/HeDraftBanner";
@@ -68,6 +69,8 @@ export default function HebrewRootLayout({ children }: Readonly<{ children: Reac
           {children}
         </main>
         <HeMobileCTA />
+        {/* Yossi.ai in writing, Hebrew only, no voice yet (owner, 2026-12-09). */}
+        <HeChat />
         <HeFooter />
         {/* Development only (npm run he:edit): renders nothing in a production build. */}
         <HeEditSlot />
