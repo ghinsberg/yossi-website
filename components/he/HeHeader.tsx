@@ -1,5 +1,6 @@
 "use client";
 
+import HeLogo from "@/components/he/HeLogo";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { heSite } from "@/data/he/site";
@@ -83,9 +84,9 @@ export default function HeHeader() {
           <Link
             href="/"
             aria-label={heSite.ui.homeAria}
-            className="flex-shrink-0 font-heading font-extrabold text-2xl md:text-3xl text-brand-text"
+            className="flex-shrink-0 text-[1.7rem] md:text-[2rem]"
           >
-            {heSite.name}
+            <HeLogo name={heSite.name} />
           </Link>
 
           <nav aria-label={heSite.ui.mainNav} className="hidden lg:flex items-center gap-5 xl:gap-8">
@@ -139,9 +140,9 @@ export default function HeHeader() {
           <Link
             href="/"
             onClick={() => setMenuOpen(false)}
-            className="font-heading font-extrabold text-xl text-brand-text"
+            className="text-2xl"
           >
-            {heSite.name}
+            <HeLogo name={heSite.name} />
           </Link>
           <button
             ref={closeRef}
