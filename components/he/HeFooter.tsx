@@ -14,7 +14,7 @@ export default function HeFooter() {
           </div>
 
           <div>
-            <h2 className="text-sm text-brand-text-secondary mb-4">{f.navTitle}</h2>
+            <h2 className="text-sm font-semibold text-brand-gold mb-4">{f.navTitle}</h2>
             <nav aria-label={heSite.ui.footerNav}>
             <ul className="space-y-3">
               {heSite.nav.map((link) => (
@@ -30,7 +30,7 @@ export default function HeFooter() {
 
           {f.more.length > 0 ? (
             <div>
-              <h2 className="text-sm text-brand-text-secondary mb-4">{f.moreTitle}</h2>
+              <h2 className="text-sm font-semibold text-brand-gold mb-4">{f.moreTitle}</h2>
               <ul className="space-y-3">
                 {f.more.map((link) => (
                   <li key={link.href}>
@@ -46,7 +46,7 @@ export default function HeFooter() {
           {/* Shown only while contactPlaceholder has text (cleared 2026-11-24). Both agents' phone, WhatsApp and email live on the booking page cards. */}
           {f.contactPlaceholder ? (
             <div>
-              <h2 className="text-sm text-brand-text-secondary mb-4">{f.contactTitle}</h2>
+              <h2 className="text-sm font-semibold text-brand-gold mb-4">{f.contactTitle}</h2>
               <p className="text-sm text-brand-text-secondary">{f.contactPlaceholder}</p>
             </div>
           ) : null}
