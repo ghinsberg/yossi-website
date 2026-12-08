@@ -93,7 +93,7 @@ export const heLaws: HeLaw[] = [
   {
     number: 7,
     label: ok("החוק השביעי"),
-    title: draft("החיים שלמים בשלמותם"),
+    title: ok("החיים שלמים בשלמותם"),
     titleEn: "Life Is Perfectly Perfect",
     passageEn: 0,
     passage: ok("ההפרדה היא אשליה. סבלו של היחיד הוא סבלם של הכול, בדיוק כמו שאושרו של היחיד תורם לאושרם של הכול. עוולות וזוועות אינן מבודדות או אזוריות. הכלל הוא כמו הגוף האנושי; אם אתם חשים כאב ביד, שאר חלקי הגוף אינם אדישים לכאב המקומי הזה. אין מנצחים אלא אם כולם מנצחים "),
@@ -116,7 +116,7 @@ export const heLaws: HeLaw[] = [
     title: ok("תכלית החיים היא המוות"),
     titleEn: "The Purpose of Life Is Death",
     passageEn: 0,
-    passage: draft("החיים האלה אינם ההתחלה, והמוות אינו הסוף."),
+    passage: ok("החיים האלה אינם ההתחלה, והמוות אינו הסוף."),
     musicTitle: "The Purpose of Life Is Death",
     audioSrc: "/audio/laws/09-purpose-of-life-is-death.mp3",
     // His own channel (YouTube oEmbed, 2026-11-30: title "The Purpose of Life
