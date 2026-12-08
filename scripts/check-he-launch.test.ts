@@ -131,9 +131,10 @@ describe("agent contacts gate", () => {
     expect(r).toHaveLength(1);
     expect(r[0].line).toBe(2);
   });
-  it("the real data/he/agents.ts is a blocker today", () => {
+  it("the real data/he/agents.ts has no blocker for the flag", () => {
+    // Owner, 2026-12-08: enquiries go to the chosen agent too.
     const real = findLaunchBlockers(collect(".")).filter((b) => b.path === "data/he/agents.ts" && /AGENT_CONTACTS_CONFIRMED/.test(b.reason));
-    expect(real).toHaveLength(1);
+    expect(real).toEqual([]);
   });
 });
 

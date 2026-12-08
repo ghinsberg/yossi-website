@@ -22,9 +22,8 @@ export type Agent = {
  * are DRAFT, taken from each agent's own public business details; see the
  * source map, "Claims for Yossi to confirm".
  */
-// Owner, 2026-12-08: the details shown are fine (texts approved). The switch below also sends enquiries
-// straight to the agents, so it waits for his separate yes.
-export const AGENT_CONTACTS_CONFIRMED: boolean = false;
+// Owner, 2026-12-08: details fine, and enquiries go to the chosen agent as well as to him ("Yes, to agents too").
+export const AGENT_CONTACTS_CONFIRMED: boolean = true;
 
 export const agents: Agent[] = [
   {

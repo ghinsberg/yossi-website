@@ -119,7 +119,8 @@ describe("validateEnquiry, Hebrew", () => {
     expect(Object.keys(r.data)).not.toContain("recipient");
     const agent = resolveAgent(r.data.agentTag)!;
     expect(agent.tag).toBe("gilat");
-    expect(recipientsFor("he", agent)).toEqual(["ghinsberg@gmail.com"]);
+    // Owner, 2026-12-08: enquiries go to the chosen agent too.
+    expect(recipientsFor("he", agent)).toEqual(["ghinsberg@gmail.com", agent.email]);
   });
 
   it("null, string, array, {} give ok false without throwing", () => {
@@ -155,16 +156,18 @@ describe("validateEnquiry, Hebrew", () => {
 describe("recipientsFor, Hebrew", () => {
   const withEmail: Agent = { ...agents[0], email: "agent@example.com" };
   const noEmail: Agent = { ...agents[0], email: null };
-  it("AGENT_CONTACTS_CONFIRMED is false today", () => {
-    expect(AGENT_CONTACTS_CONFIRMED).toBe(false);
+  it("AGENT_CONTACTS_CONFIRMED is true", () => {
+    // Owner, 2026-12-08: enquiries go to the chosen agent too.
+    expect(AGENT_CONTACTS_CONFIRMED).toBe(true);
   });
-  it("owner only while the agents' contacts are unconfirmed (the default), even with an agent email", () => {
+  it("default is owner plus the agent; owner only when passed unconfirmed (false)", () => {
+    // Owner, 2026-12-08: enquiries go to the chosen agent too.
     for (const a of agents) {
       expect(a.email).not.toBeNull();
-      expect(recipientsFor("he", a)).toEqual(["ghinsberg@gmail.com"]);
+      expect(recipientsFor("he", a)).toEqual(["ghinsberg@gmail.com", a.email]);
       expect(recipientsFor("he", a, false)).toEqual(["ghinsberg@gmail.com"]);
     }
-    expect(recipientsFor("he", withEmail)).toEqual(["ghinsberg@gmail.com"]);
+    expect(recipientsFor("he", withEmail)).toEqual(["ghinsberg@gmail.com", "agent@example.com"]);
     expect(recipientsFor("he", null)).toEqual(["ghinsberg@gmail.com"]);
   });
   it("owner alone for each chosen agent while unconfirmed", () => {

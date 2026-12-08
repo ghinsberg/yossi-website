@@ -12,8 +12,9 @@ describe("agents", () => {
     for (const a of agents) expect(a.nameHe).toMatch(/[֐-׿]/);
   });
 
-  it("carries each agent's own business details, unconfirmed", () => {
-    expect(AGENT_CONTACTS_CONFIRMED).toBe(false);
+  it("carries each agent's own business details", () => {
+    // Owner, 2026-12-08: enquiries go to the chosen agent too.
+    expect(AGENT_CONTACTS_CONFIRMED).toBe(true);
     const rafi = resolveAgent("rafi")!;
     expect(rafi).toMatchObject({ phone: "077-7140000", email: "office@rafiagiv.co.il", whatsapp: "972544583408" });
     // Spelled with ayin (owner, 2026-11-28); never with alef.

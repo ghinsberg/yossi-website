@@ -26,10 +26,12 @@ describe("Hebrew POST /api/contact", () => {
   });
   afterEach(() => vi.restoreAllMocks());
 
-  it("sends to the owner only, with the [IL] [GILAT] subject and an rtl body", async () => {
+  it("sends to the owner and the chosen agent, with the [IL] [GILAT] subject and an rtl body", async () => {
     expect(await post({ ...he, agentTag: "gilat" })).toEqual({ status: 200, json: { success: true } });
     const arg = sendMock.mock.calls[0][0];
-    expect(arg.to).toEqual(["ghinsberg@gmail.com"]);
+    // Owner, 2026-12-08: enquiries go to the chosen agent too.
+    const { agents: all } = await import("@/data/he/agents");
+    expect(arg.to).toEqual(["ghinsberg@gmail.com", all.find((a) => a.tag === "gilat")!.email]);
     expect(arg.from).toBe("Yossi Ghinsberg <hello@yossighinsberg.com>");
     expect(arg.subject).toMatch(/^\[IL\] \[GILAT\] /);
     expect(arg.html).toContain('dir="rtl"');
@@ -55,8 +57,9 @@ describe("Hebrew POST /api/contact", () => {
       expect((await post({ ...he, agentTag: tag })).status).toBe(200);
       const arg = sendMock.mock.calls[0][0];
       expect(arg.subject).toMatch(new RegExp(`^\\[IL\\] \\[${tag.toUpperCase()}\\] `));
-      expect(arg.to).toEqual(["ghinsberg@gmail.com"]);
       const { agents } = await import("@/data/he/agents");
+      // Owner, 2026-12-08: enquiries go to the chosen agent too.
+      expect(arg.to).toEqual(["ghinsberg@gmail.com", agents.find((a) => a.tag === tag)!.email]);
       expect(arg.html).toContain(agents.find((a) => a.tag === tag)!.nameHe);
       expect(arg.html).not.toContain(agents.find((a) => a.tag === other)!.nameHe);
     }
@@ -73,7 +76,9 @@ describe("Hebrew POST /api/contact", () => {
   it("ignores any recipient the request tries to supply", async () => {
     await post({ ...he, agentTag: "gilat", agentEmail: "evil@x.com", to: ["evil@x.com"], recipient: "evil@x.com", cc: "evil@x.com", bcc: "evil@x.com" });
     const arg = sendMock.mock.calls[0][0];
-    expect(arg.to).toEqual(["ghinsberg@gmail.com"]);
+    // Owner, 2026-12-08: enquiries go to the chosen agent too.
+    const { agents: all } = await import("@/data/he/agents");
+    expect(arg.to).toEqual(["ghinsberg@gmail.com", all.find((a) => a.tag === "gilat")!.email]);
     expect(JSON.stringify(arg)).not.toContain("evil@x.com");
   });
 
