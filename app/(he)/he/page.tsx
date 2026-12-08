@@ -38,10 +38,10 @@ export default function HeHome() {
               {h.hero.title}
             </h1>
             {h.hero.lead ? (
-              <p className="mt-5 text-lg md:text-xl leading-relaxed text-brand-text-secondary">{h.hero.lead}</p>
+              <p data-hero-text className="mt-5 text-lg md:text-[clamp(0.875rem,calc(2.68vw_-_6.64px),1.25rem)] leading-relaxed text-brand-text-secondary">{h.hero.lead}</p>
             ) : null}
             {/* Who he is and the two calls to action sit in the hero, under the lead, in the same size (owner, 2026-12-09). */}
-            <p className="mt-5 text-lg md:text-xl leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
+            <p data-hero-text className="mt-4 text-lg md:text-[clamp(0.875rem,calc(2.68vw_-_6.64px),1.25rem)] leading-relaxed text-brand-text-secondary">{h.hero.sub}</p>
             <div className="mt-8 flex flex-col sm:flex-row gap-4">
               <Button variant="gold" size="lg" href={heSite.bookingHref}>
                 {h.hero.primaryCta}
