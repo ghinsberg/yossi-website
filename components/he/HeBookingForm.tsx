@@ -25,7 +25,8 @@ const EMPTY: Values = {
   audienceSize: "",
   message: "",
 };
-const REQUIRED: FieldName[] = ["name", "organisation", "phone"];
+// Email is required since 2026-12-08 (owner).
+const REQUIRED: FieldName[] = ["name", "organisation", "phone", "email"];
 const ORDER: ErrorKey[] = ["agent", "name", "organisation", "phone", "email", "eventDate", "eventLocation", "audienceSize", "message"];
 /** The name of the agent radio group, and the field the server reads. */
 export const AGENT_FIELD = "agentTag";

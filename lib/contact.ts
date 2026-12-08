@@ -80,7 +80,8 @@ function validateHebrew(b: Record<string, unknown>): EnquiryResult {
     data[k] = typeof v === "string" ? v.trim().slice(0, HE_MAX) : "";
   }
 
-  if (!data.name || !data.organisation || !data.phone) {
+  // Email is required since 2026-12-08 (owner).
+  if (!data.name || !data.organisation || !data.phone || !data.email) {
     return { ok: false, error: "Missing required fields", status: 400 };
   }
   if (data.email && !EMAIL_RE.test(data.email as string)) {

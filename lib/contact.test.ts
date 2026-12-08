@@ -20,7 +20,7 @@ const enReq = {
   format: "Keynote",
   budget: "$10k",
 };
-const heReq = { site: "he", name: "דנה כהן", organisation: "אקמה", phone: "050-0000000", agentTag: "rafi" };
+const heReq = { site: "he", name: "דנה כהן", organisation: "אקמה", phone: "050-0000000", email: "dana@example.com", agentTag: "rafi" };
 const A = (tag: string) => resolveAgent(tag)!;
 
 function ok(body: unknown) {
@@ -87,23 +87,25 @@ describe("recipientsFor and subjectFor, English", () => {
 });
 
 describe("validateEnquiry, Hebrew", () => {
-  it("accepts name, organisation, phone only", () => {
+  // Owner, 2026-12-08: email is required.
+  it("requires name, organisation, phone and email", () => {
     const r = ok(heReq);
     expect(r.site).toBe("he");
   });
 
-  it.each(["name", "organisation", "phone"])("missing %s", (f) => {
+  it.each(["name", "organisation", "phone", "email"])("missing %s", (f) => {
     expect(validateEnquiry({ ...heReq, [f]: "" })).toEqual({ ok: false, error: "Missing required fields", status: 400 });
     expect(validateEnquiry({ ...heReq, [f]: "   " })).toMatchObject({ ok: false, error: "Missing required fields" });
     expect(validateEnquiry({ ...heReq, [f]: 7 })).toMatchObject({ ok: false, error: "Missing required fields" });
   });
 
-  it("email, eventLocation, format and budget are not required", () => {
+  it("eventLocation, format and budget are not required", () => {
     expect(validateEnquiry(heReq).ok).toBe(true);
   });
 
-  it("email is optional but validated when present", () => {
-    expect(ok({ ...heReq, email: "" }).data.email).toBe("");
+  // Owner, 2026-12-08: email is required.
+  it("email is required and validated", () => {
+    expect(validateEnquiry({ ...heReq, email: "" })).toEqual({ ok: false, error: "Missing required fields", status: 400 });
     expect(ok({ ...heReq, email: "a@b.co" }).data.email).toBe("a@b.co");
     expect(validateEnquiry({ ...heReq, email: "nope" })).toEqual({ ok: false, error: "Invalid email address", status: 400 });
   });
@@ -276,9 +278,10 @@ describe("Hebrew email html", () => {
     expect(html).not.toContain(A("rafi").nameHe);
   });
 
-  it("omits the email row's mailto link when no email was given", () => {
+  // Owner, 2026-12-08: email is required.
+  it("the email row carries a mailto link to the visitor's email", () => {
     const html = buildHebrewEmailHtml(ok(heReq).data, A("rafi"), now);
-    expect(html).not.toContain("mailto:");
+    expect(html).toContain("mailto:dana@example.com");
   });
 });
 

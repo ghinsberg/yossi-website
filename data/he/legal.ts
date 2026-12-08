@@ -43,7 +43,7 @@ export const heLegal = {
     intro: draft("כאן מוסבר איזה מידע האתר אוסף ולמה."),
     formTitle: draft("טופס ההזמנה"),
     form: [
-      draft("בטופס ההזמנה אתם מוסרים שם, ארגון וטלפון. אפשר גם למסור אימייל, פרטי האירוע והודעה."),
+      draft("בטופס ההזמנה אתם מוסרים שם, ארגון, טלפון ואימייל. אפשר גם למסור את פרטי האירוע והודעה."),
       draft("המידע משמש כדי לענות לפנייה שלכם."),
       // Changed 2026-11-28: the visitor now chooses the agency in the form.
       // DEPENDS ON AGENT_CONTACTS_CONFIRMED (data/he/agents.ts): while it is

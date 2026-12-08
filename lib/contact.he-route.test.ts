@@ -10,7 +10,7 @@ vi.mock("resend", () => ({
 }));
 
 // A real person: the hidden field is empty and the form took 4 seconds.
-const he = { site: "he", name: "דנה כהן", organisation: "אקמה", phone: "050-1234567", agentTag: "rafi", hp_x: "", formRenderedAt: 1_000_000, formSubmittedAt: 1_004_000 };
+const he = { site: "he", name: "דנה כהן", organisation: "אקמה", phone: "050-1234567", email: "dana@example.com", agentTag: "rafi", hp_x: "", formRenderedAt: 1_000_000, formSubmittedAt: 1_004_000 };
 
 async function post(body: unknown) {
   const { POST } = await import("@/app/api/contact/route");
@@ -65,12 +65,13 @@ describe("Hebrew POST /api/contact", () => {
     }
   });
 
-  it("replyTo is set only when an email was given", async () => {
-    await post(he);
-    expect(sendMock.mock.calls[0][0]).not.toHaveProperty("replyTo");
-    sendMock.mockClear();
+  // Owner, 2026-12-08: email is required.
+  it("replyTo is always the visitor's email; no email is a 400 and nothing is sent", async () => {
     await post({ ...he, email: "d@example.com" });
     expect(sendMock.mock.calls[0][0].replyTo).toBe("d@example.com");
+    sendMock.mockClear();
+    expect(await post({ ...he, email: "" })).toEqual({ status: 400, json: { error: "Missing required fields" } });
+    expect(sendMock).not.toHaveBeenCalled();
   });
 
   it("ignores any recipient the request tries to supply", async () => {
@@ -82,8 +83,9 @@ describe("Hebrew POST /api/contact", () => {
     expect(JSON.stringify(arg)).not.toContain("evil@x.com");
   });
 
-  it("validation: phone required, budget not, bad email rejected, nothing sent", async () => {
+  it("validation: phone and email required, budget not, bad email rejected, nothing sent", async () => {
     expect(await post({ ...he, phone: "" })).toEqual({ status: 400, json: { error: "Missing required fields" } });
+    expect(await post({ ...he, email: "" })).toEqual({ status: 400, json: { error: "Missing required fields" } });
     expect(await post({ ...he, email: "nope" })).toEqual({ status: 400, json: { error: "Invalid email address" } });
     expect(sendMock).not.toHaveBeenCalled();
     expect((await post({ ...he })).status).toBe(200);

@@ -251,11 +251,12 @@ describe("HeBookingForm (server render)", () => {
     }
     expect(html).not.toMatch(/budget/i);
   });
-  it("marks name, organisation, phone and the agent choice as required", () => {
-    // Three text fields plus the two radios of one required group.
-    expect(html.split(" required=").length - 1).toBe(5);
-    // Three text fields plus the agent radiogroup itself.
-    expect(html.split('aria-required="true"').length - 1).toBe(4);
+  it("marks name, organisation, phone, email and the agent choice as required", () => {
+    // Owner, 2026-12-08: email is required.
+    // Four text fields plus the two radios of one required group.
+    expect(html.split(" required=").length - 1).toBe(6);
+    // Four text fields plus the agent radiogroup itself.
+    expect(html.split('aria-required="true"').length - 1).toBe(5);
   });
   it("phone and email are ltr and end-aligned", () => {
     for (const n of ["phone", "email"]) {
@@ -373,8 +374,8 @@ describe("error summary", () => {
 });
 
 describe("validateHeForm", () => {
-  const base = { name: "a", organisation: "b", phone: "1", email: "", eventDate: "", eventLocation: "", audienceSize: "", message: "" };
-  it("passes with the three required fields and a chosen agent", () => {
+  const base = { name: "a", organisation: "b", phone: "1", email: "d@e.co", eventDate: "", eventLocation: "", audienceSize: "", message: "" };
+  it("passes with the four required fields and a chosen agent", () => {
     expect(validateHeForm(base, "rafi")).toEqual({});
     expect(validateHeForm(base, "gilat")).toEqual({});
   });
@@ -387,11 +388,13 @@ describe("validateHeForm", () => {
     expect(Object.keys(validateHeForm({ ...base, name: "" }, "")).sort()).toEqual(["agent", "name"]);
   });
   it("flags each missing required field with the Hebrew message from data", () => {
-    const e = validateHeForm({ ...base, name: " ", organisation: "", phone: "" }, "rafi");
-    expect(Object.keys(e).sort()).toEqual(["name", "organisation", "phone"]);
+    const e = validateHeForm({ ...base, name: " ", organisation: "", phone: "", email: "" }, "rafi");
+    // Owner, 2026-12-08: email is required.
+    expect(Object.keys(e).sort()).toEqual(["email", "name", "organisation", "phone"]);
+    expect(e.email).toBe(heBooking.form.errors.required);
     expect(e.name).toBe(heBooking.form.errors.required);
   });
-  it("validates email only when present", () => {
+  it("validates the email format", () => {
     expect(validateHeForm({ ...base, email: "x" }, "rafi").email).toBe(heBooking.form.errors.invalidEmail);
     expect(validateHeForm({ ...base, email: "x@y.co" }, "rafi").email).toBeUndefined();
   });
