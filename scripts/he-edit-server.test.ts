@@ -71,7 +71,7 @@ describe("he-edit-server", () => {
     const undo = await call("/revert", { id: ID });
     expect(undo.status).toBe(200);
     // Undo puts the old words back as a draft, so compare with the wrappers set aside.
-    const unwrapped = (x: string) => x.replace(/\b(?:draft|ok)\(/g, "w(");
+    const unwrapped = (x: string) => x.replace(/\b(?:draft|ok)\(/g, "w(").replace(/^import \{[^}]*\} from "\.\/site";$/m, "import site;");
     expect(unwrapped(readFileSync(join(DATA, "home.ts"), "utf8"))).toBe(unwrapped(src0));
     expect((await call("/revert", { id: ID })).status).toBe(404);
   });

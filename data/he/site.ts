@@ -23,92 +23,92 @@ export function ok(text: string): string {
 }
 
 export const heSite = {
-  name: draft("יוסי גינסברג"),
+  name: ok("יוסי גינסברג"),
   nav: [
     { label: ok("הסיפור"), href: "/hasipur" },
-    { label: draft("הרצאות"), href: "/hartzaot" },
-    { label: draft("סרטונים"), href: "/video" },
-    { label: draft("המלצות"), href: "/hamlatzot" },
-    { label: draft("בתקשורת"), href: "/tikshoret" },
-    { label: draft("שאלות ותשובות"), href: "/sheelot" },
+    { label: ok("הרצאות"), href: "/hartzaot" },
+    { label: ok("סרטונים"), href: "/video" },
+    { label: ok("המלצות"), href: "/hamlatzot" },
+    { label: ok("בתקשורת"), href: "/tikshoret" },
+    { label: ok("שאלות ותשובות"), href: "/sheelot" },
   ] as { label: string; href: string }[],
   bookingHref: "/hazmana" as const,
   // Added 2026-11-28 (review). The mobile bar goes straight to the form, which
   // also works on the booking page itself (id "tofes" in HeBookingForm).
   bookingFormHref: "/hazmana#tofes" as const,
   bookingLabel: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
-  englishSiteLabel: draft("האתר הבינלאומי, באנגלית"),
+  englishSiteLabel: ok("האתר הבינלאומי, באנגלית"),
   englishSiteUrl: "https://yossighinsberg.com" as const,
   footer: {
-    navTitle: draft("באתר"),
+    navTitle: ok("באתר"),
     legalLinks: [
-      { label: draft("הצהרת נגישות"), href: "/negishut" },
-      { label: draft("מדיניות פרטיות"), href: "/pratiyut" },
+      { label: ok("הצהרת נגישות"), href: "/negishut" },
+      { label: ok("מדיניות פרטיות"), href: "/pratiyut" },
     ],
     contactTitle: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
     // Cleared 2026-11-24. A contact note under contactTitle; the footer shows
     // the contact column only while this is non-empty.
     contactPlaceholder: "",
-    rights: draft("כל הזכויות שמורות ליוסי גינסברג"),
+    rights: ok("כל הזכויות שמורות ליוסי גינסברג"),
     // Added 2026-11-30: the pages beyond the six in the header (the header has
     // no room for more). Rendered as a second footer column; also in the
     // sitemap (lib/seo.ts) and linked from inside the pages.
-    moreTitle: draft("עוד מהסיפור"),
+    moreTitle: ok("עוד מהסיפור"),
     more: [
       { label: ok("תשעת חוקי הג'ונגל"), href: "/hukei-hajungle" },
-      { label: draft("שתי הטכניקות"), href: "/shtei-hatechnikot" },
-      { label: draft("מעבר לבמה"), href: "/meever-labama" },
+      { label: ok("שתי הטכניקות"), href: "/shtei-hatechnikot" },
+      { label: ok("מעבר לבמה"), href: "/meever-labama" },
     ] as { label: string; href: string }[],
   },
   ui: {
-    homeAria: draft("יוסי גינסברג, לעמוד הראשי"),
-    openMenu: draft("פתיחת התפריט"),
-    closeMenu: draft("סגירת התפריט"),
-    mainNav: draft("ניווט ראשי"),
-    skipToContent: draft("דילוג לתוכן"),
-    homeLabel: draft("ראשי"),
-    mobileMenu: draft("תפריט"),
-    footerNav: draft("ניווט בתחתית העמוד"),
-    legalNav: draft("מידע משפטי"),
+    homeAria: ok("יוסי גינסברג, לעמוד הראשי"),
+    openMenu: ok("פתיחת התפריט"),
+    closeMenu: ok("סגירת התפריט"),
+    mainNav: ok("ניווט ראשי"),
+    skipToContent: ok("דילוג לתוכן"),
+    homeLabel: ok("ראשי"),
+    mobileMenu: ok("תפריט"),
+    footerNav: ok("ניווט בתחתית העמוד"),
+    legalNav: ok("מידע משפטי"),
   },
   meta: {
-    titleDefault: draft("יוסי גינסברג | הרצאות לארגונים ולכנסים"),
-    titleTemplate: draft("%s | יוסי גינסברג"),
-    description: draft("יוסי גינסברג, מרצה. הרצאות בעברית."),
-    siteName: draft("יוסי גינסברג"),
+    titleDefault: ok("יוסי גינסברג | הרצאות לארגונים ולכנסים"),
+    titleTemplate: ok("%s | יוסי גינסברג"),
+    description: ok("יוסי גינסברג, מרצה. הרצאות בעברית."),
+    siteName: ok("יוסי גינסברג"),
     /** Until launch (HE_LIVE not 1), put before the Open Graph and X title of
      *  every Hebrew page, so a forwarded share card does not look approved. The
      *  browser tab title is unchanged. */
-    ogDraftPrefix: draft("טיוטה: "),
+    ogDraftPrefix: ok("טיוטה: "),
   },
   notFound: {
-    title: draft("העמוד לא נמצא"),
-    body: draft("הכתובת שחיפשתם לא קיימת, או שהיא עברה למקום אחר."),
-    home: draft("חזרה לעמוד הראשי"),
+    title: ok("העמוד לא נמצא"),
+    body: ok("הכתובת שחיפשתם לא קיימת, או שהיא עברה למקום אחר."),
+    home: ok("חזרה לעמוד הראשי"),
     book: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   },
   placeholder: {
-    stub: draft("העמוד הזה עוד לא נכתב"),
+    stub: ok("העמוד הזה עוד לא נכתב"),
   },
   /** The sticky banner shown on every page until launch. */
   draftBanner: {
-    text: draft("גרסת טיוטה לבדיקה. התוכן עוד לא אושר."),
-    label: draft("הודעה על גרסת טיוטה"),
+    text: ok("גרסת טיוטה לבדיקה. התוכן עוד לא אושר."),
+    label: ok("הודעה על גרסת טיוטה"),
   },
   pageNames: {
     hasipur: ok("הסיפור"),
-    hartzaot: draft("הרצאות"),
-    video: draft("סרטונים"),
-    hamlatzot: draft("המלצות"),
-    tikshoret: draft("בתקשורת"),
-    sheelot: draft("שאלות ותשובות"),
+    hartzaot: ok("הרצאות"),
+    video: ok("סרטונים"),
+    hamlatzot: ok("המלצות"),
+    tikshoret: ok("בתקשורת"),
+    sheelot: ok("שאלות ותשובות"),
     hazmana: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
-    toda: draft("תודה"),
-    negishut: draft("הצהרת נגישות"),
-    pratiyut: draft("מדיניות פרטיות"),
+    toda: ok("תודה"),
+    negishut: ok("הצהרת נגישות"),
+    pratiyut: ok("מדיניות פרטיות"),
     "hukei-hajungle": ok("תשעת חוקי הג'ונגל"),
-    "shtei-hatechnikot": draft("שתי הטכניקות"),
-    "meever-labama": draft("מעבר לבמה"),
+    "shtei-hatechnikot": ok("שתי הטכניקות"),
+    "meever-labama": ok("מעבר לבמה"),
   } as Record<string, string>,
 };
 

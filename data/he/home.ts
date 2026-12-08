@@ -50,7 +50,7 @@ export const heExtraClients = [
 ] as const;
 
 export const heHome = {
-  metaDescription: draft(
+  metaDescription: ok(
     "יוסי גינסברג מרצה לארגונים ולכנסים, בעברית ובאנגלית. ההרצאות, הסרטונים, ההמלצות והזמנת הרצאה.",
   ),
   hero: {
@@ -61,7 +61,7 @@ export const heHome = {
     primaryCta: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
     secondaryCta: ok("קטעי וידאו מהרצאות של יוסי בארץ ובעולם "),
     secondaryHref: "/video",
-    imageAlt: draft("יוסי גינסברג על במה, במקטורן ועם מיקרופון ראש. הוא מחייך ומרים אצבע תוך כדי דיבור. ברקע אורות במה ירוקים"),
+    imageAlt: ok("יוסי גינסברג על במה, במקטורן ועם מיקרופון ראש. הוא מחייך ומרים אצבע תוך כדי דיבור. ברקע אורות במה ירוקים"),
     // Cleared 2026-11-24: no Hebrew talk film exists yet, so the hero shows the
     // photo alone. Fill this slot only together with a film.
     footagePlaceholder: "",
@@ -81,7 +81,7 @@ export const heHome = {
   // Calcalist's channel; also in data/he/videos.ts). Spoken language not confirmed.
   israelVideo: {
     title: ok("מהבמה בישראל"),
-    caption: draft("ועידת התיירות של כלכליסט, 2018"),
+    caption: ok("ועידת התיירות של כלכליסט, 2018"),
     youtubeId: "4nKdAjljNhU",
   },
   endorsement: {
@@ -92,14 +92,14 @@ export const heHome = {
   after: {
     title: ok("מעבר לסיפור "),
     body: ok("הסיפור לא נגמר ביציאה מהג'ונגל, הוא רק התחיל. ארבע שנות לימודים באוניברסיטת תל אביב. נישואים ראשונים ואבהות ראשונה. פתיחת משרד פרסום בתל אביב, מעבר לארה׳ב, שלוש שנים בהוליווד, מעבר לבוליביה בניית כפר נופש אקולוגי ושימור הסביבה באמזונס ביחד עם בני שבט האוצ׳ופימונאס. נישואים שניים. הקמת שנים עשר מרכזי גמילה מהתמכרויות ב 12 ערים שונות ברחבי העולם, מעבר לאוסטרליה נישואים שלישיים ואבא לעוד שלושה ילדים. מעבר לישראל, גלריה לעיצוב בר קיימא, קולקטאקו. יזמות חברות הזנק, בתל אביב וסיליקון ואלי. מעבר לכרתים לשם בניית מתחם אירוח, התפתחות וצמיחה. שני ספרים, שני אלבומי מוזיקה, ועוד"),
-    cta: draft("הסיפור המלא"),
+    cta: ok("הסיפור המלא"),
     href: "/hasipur",
     // Added 2026-11-30: the three pages about what came after.
-    linksTitle: draft("ועוד:"),
+    linksTitle: ok("ועוד:"),
     links: [
-      { label: draft("מעבר לבמה: צ'אלאלאן, השגרירות והקהילה"), href: "/meever-labama" },
-      { label: draft("חוקי הג'ונגל, עם המוזיקה המקורית"), href: "/hukei-hajungle" },
-      { label: draft("שתי הטכניקות לכיבוי הלחץ"), href: "/shtei-hatechnikot" },
+      { label: ok("מעבר לבמה: צ'אלאלאן, השגרירות והקהילה"), href: "/meever-labama" },
+      { label: ok("חוקי הג'ונגל, עם המוזיקה המקורית"), href: "/hukei-hajungle" },
+      { label: ok("שתי הטכניקות לכיבוי הלחץ"), href: "/shtei-hatechnikot" },
     ] as { label: string; href: string }[],
   },
   // Added 2026-11-30 (owner: "a hero's journey led by a hero"). The film, from
@@ -107,12 +107,12 @@ export const heHome = {
   // public/videos/the-ants.mp4 (47 s, viewed; transcribed with Whisper: no
   // dialogue, only cries), so it plays here; its poster is the on-set photo.
   film: {
-    title: draft("הסיפור הפך לסרט הוליוודי."),
-    body: draft("ב-2017 ביים גרג מקלין את Jungle, ודניאל רדקליף גילם בו את יוסי."),
-    festival: draft("הסרט פתח את פסטיבל הסרטים הבינלאומי של מלבורן."),
-    videoLabel: draft("קטע מהסרט Jungle, בלי דיאלוג"),
-    caption: draft("קטע מהסרט. בתמונה: יוסי ודניאל רדקליף על הסט, 2016."),
-    cta: draft("הטריילר וקטעים נוספים"),
+    title: ok("הסיפור הפך לסרט הוליוודי."),
+    body: ok("ב-2017 ביים גרג מקלין את Jungle, ודניאל רדקליף גילם בו את יוסי."),
+    festival: ok("הסרט פתח את פסטיבל הסרטים הבינלאומי של מלבורן."),
+    videoLabel: ok("קטע מהסרט Jungle, בלי דיאלוג"),
+    caption: ok("קטע מהסרט. בתמונה: יוסי ודניאל רדקליף על הסט, 2016."),
+    cta: ok("הטריילר וקטעים נוספים"),
     href: "/video",
   },
   // Added 2026-11-30. One fact per line, quiet type (owner's tone). Figures:
@@ -130,23 +130,23 @@ export const heHome = {
   },
   keynotes: {
     title: ok("ההרצאות"),
-    body: draft("שלוש הרצאות. כל אחת נבנית מחדש לקהל, לנושא האירוע ולמה שאתם רוצים שיקרה בו."),
+    body: ok("שלוש הרצאות. כל אחת נבנית מחדש לקהל, לנושא האירוע ולמה שאתם רוצים שיקרה בו."),
     cta: ok("עוד אודות ההרצאות"),
     href: "/hartzaot",
-    imageAlt: draft("במה גדולה בכנס: על מסך ענק דיוקן של יוסי גינסברג, והוא עצמו עומד בקצה הבמה וידיו מורמות"),
+    imageAlt: ok("במה גדולה בכנס: על מסך ענק דיוקן של יוסי גינסברג, והוא עצמו עומד בקצה הבמה וידיו מורמות"),
   },
   reel: {
-    title: draft("מהבמות בעולם"),
-    caption: draft("קטעים מהרצאות של יוסי על במות בחו\"ל. הסרטון באנגלית."),
-    videoLabel: draft("סרטון קטעים מהרצאות של יוסי גינסברג, באנגלית"),
+    title: ok("מהבמות בעולם"),
+    caption: ok("קטעים מהרצאות של יוסי על במות בחו\"ל. הסרטון באנגלית."),
+    videoLabel: ok("סרטון קטעים מהרצאות של יוסי גינסברג, באנגלית"),
     // 2026-11-28 (benchmark item 5): measured with ffprobe on
     // public/videos/speaker-reel.mp4 (75.3 seconds). No event or year: the
     // English site calls it only "the Reel".
-    duration: draft("אורך: דקה ורבע."),
+    duration: ok("אורך: דקה ורבע."),
   },
   booking: {
-    title: draft("מתכננים אירוע?"),
-    body: draft("ספרו לנו על האירוע ונחזור אליכם."),
+    title: ok("מתכננים אירוע?"),
+    body: ok("ספרו לנו על האירוע ונחזור אליכם."),
     cta: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
   },
 };

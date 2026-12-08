@@ -32,8 +32,8 @@ export type HeLaw = {
 export const heLaws: HeLaw[] = [
   {
     number: 1,
-    label: draft("החוק הראשון"),
-    title: draft("כדי להיות אדם, צריך קודם להיות חיה"),
+    label: ok("החוק הראשון"),
+    title: ok("כדי להיות אדם, צריך קודם להיות חיה"),
     titleEn: "If You Want to Be Human, Be a Beast First",
     passageEn: 3,
     passage: ok("כל אורגניזם עושה בדיוק את מה שהוא צריך לעשות כדי לשרוד, חוץ מבני האדם. המציאות שלמדנו היא מציאות של נפרדות, ואילו האמת של קיומנו היא אחדות. אנחנו רואים את הטבע כנפרד מאיתנו, ולא חיים בתוך הקשר והתלות ההדדית שבו. "),
@@ -42,8 +42,8 @@ export const heLaws: HeLaw[] = [
   },
   {
     number: 2,
-    label: draft("החוק השני"),
-    title: draft("להיות המוזיקה, לא המנצח"),
+    label: ok("החוק השני"),
+    title: ok("להיות המוזיקה, לא המנצח"),
     titleEn: "Be the Music, Not the Conductor",
     passageEn: 3,
     passage: ok("החיים הם סימפוניה, כל היצורים החיים תורמים את המנגינות, ההרמוניות והמקצבים הייחודיים להם כמו כלי נגינה בתזמורת. אם נוותר על היצר להיות המנצח, נבין שיעודנו כאן הוא לתרום את חלקנו למוזיקה הרמונית, מרפאה וטהורה. "),
@@ -52,8 +52,8 @@ export const heLaws: HeLaw[] = [
   },
   {
     number: 3,
-    label: draft("החוק השלישי"),
-    title: draft("עץ התאנה לא יניב מנגו"),
+    label: ok("החוק השלישי"),
+    title: ok("עץ התאנה לא יניב מנגו"),
     titleEn: "The Fig Tree Will Never Bear Mangos",
     passageEn: 0,
     passage: ok("אם נולדת תאנה, לא תניב מנגו, גם אם תתאמץ מאוד. אולי תצליח לשכנע כמה אנשים, לרגע, שהשתנית והפכת למישהו אחר, אבל בהגיע שעתך לתת פרי, על ענפיך יצמחו תאנים, עדיין תהיה אתה."),
@@ -62,8 +62,8 @@ export const heLaws: HeLaw[] = [
   },
   {
     number: 4,
-    label: draft("החוק הרביעי"),
-    title: draft("העונות תמיד מתחלפות"),
+    label: ok("החוק הרביעי"),
+    title: ok("העונות תמיד מתחלפות"),
     titleEn: "The Seasons Always Change",
     passageEn: 3,
     passage: ok("אף חיה לא מתלוננת על התנאים המשתנים,  לא מנסה להיאחז בישן. או להדוף את הקרב ובא. כשהעונה מתחלפת, הם מסתגלים מיד ובאופן טבעי לעונה החדשה. גלי השינוי עצומים , אם נתנגד נשבר. את הכוח הזה לא ניתן לאלף, לא ניתן לשלוט בו או להתנגד לו — זהו כוח הבריאה עצמה. "),
@@ -72,8 +72,8 @@ export const heLaws: HeLaw[] = [
   },
   {
     number: 5,
-    label: draft("החוק החמישי"),
-    title: draft("דלת הכלוב פתוחה"),
+    label: ok("החוק החמישי"),
+    title: ok("דלת הכלוב פתוחה"),
     titleEn: "The Cage Door Is Open",
     passageEn: 3,
     passage: ok("הקופסה היא כלוב שבנינו כדי להגן על עצמנו מפני איתני הטבע. אנחנו חיים בביטחון המדומה של הכלוב, מפחדים מהעולם שהתנכרנו לו. אנחנו לכודים, כמו חיות בגן חיות. ואת הכלוב הזה אנחנו מכנים ציוויליזציה. "),
@@ -82,8 +82,8 @@ export const heLaws: HeLaw[] = [
   },
   {
     number: 6,
-    label: draft("החוק השישי"),
-    title: draft("האבולוציה נבראת"),
+    label: ok("החוק השישי"),
+    title: ok("האבולוציה נבראת"),
     titleEn: "Evolution Is Created",
     passageEn: 0,
     passage: ok("אבולוציה היא היכולת של מין לזרום כל הזמן עם השינוי ולהסתגל לנסיבות. מי שנאמן לחוק השינוי שורד. אבל ההסתגלות וההתפתחות שלו מקודדות במבנה שלו, ואת זה המדע לבדו לא יודע להסביר. נדמה שהאבולוציה נבראה."),
@@ -92,7 +92,7 @@ export const heLaws: HeLaw[] = [
   },
   {
     number: 7,
-    label: draft("החוק השביעי"),
+    label: ok("החוק השביעי"),
     title: draft("החיים שלמים בשלמותם"),
     titleEn: "Life Is Perfectly Perfect",
     passageEn: 0,
@@ -102,8 +102,8 @@ export const heLaws: HeLaw[] = [
   },
   {
     number: 8,
-    label: draft("החוק השמיני"),
-    title: draft("הזמן הוא עכשיו"),
+    label: ok("החוק השמיני"),
+    title: ok("הזמן הוא עכשיו"),
     titleEn: "The Time Is Now",
     passageEn: 0,
     passage: ok("אין זמן אחר מלבד הרגע הנוכחי החמקמק. חלוף הזמן — הקיום של העתיד והעבר — הוא אשליה. הנצח כולו הוא רגע אחד, הרגע הזה"),
@@ -112,8 +112,8 @@ export const heLaws: HeLaw[] = [
   },
   {
     number: 9,
-    label: draft("החוק התשיעי"),
-    title: draft("תכלית החיים היא המוות"),
+    label: ok("החוק התשיעי"),
+    title: ok("תכלית החיים היא המוות"),
     titleEn: "The Purpose of Life Is Death",
     passageEn: 0,
     passage: draft("החיים האלה אינם ההתחלה, והמוות אינו הסוף."),
@@ -127,30 +127,30 @@ export const heLaws: HeLaw[] = [
 
 export const heLawsPage = {
   metaTitle: ok("תשעת חוקי הג'ונגל"),
-  metaDescription: draft(
+  metaDescription: ok(
     "תשעה חוקים מהג'ונגל של יוסי גינסברג, לכל אחד מוזיקה מקורית. העקרונות שעליהם נשענות ההרצאות שלו.",
   ),
-  eyebrow: draft("יוסי גינסברג"),
+  eyebrow: ok("יוסי גינסברג"),
   title: ok("תשעת חוקי הג'ונגל"),
-  intro: draft(
+  intro: ok(
     "לא מטפורות, ולא פילוסופיה שאולה מספרים. תשעה עקרונות שכתובים בקוד של החיים עצמם. יוסי למד אותם בשנים שחי בלב האמזונס, וליווה אותם במוזיקה שנושאת את מה שמילים לבדן לא מצליחות לשאת.",
   ),
-  hint: draft("לכל חוק יש מוזיקה מקורית, עם שירה ובלי קריינות. לחצו על כפתור ההשמעה."),
+  hint: ok("לכל חוק יש מוזיקה מקורית, עם שירה ובלי קריינות. לחצו על כפתור ההשמעה."),
   // The Hebrew edition, from his own Hebrew texts (HE4 2019, HE5 2020; story
   // ventures.album). No purchase link: none is known for the Hebrew edition.
-  book: draft("יוסי כתב על החוקים האלה ספר, \"חוקי הג'ונגל\". בעברית הוא יצא בהוצאת כנרת זמורה ביתן."),
-  musicLabel: draft("מוזיקה מקורית"),
+  book: ok("יוסי כתב על החוקים האלה ספר, \"חוקי הג'ונגל\". בעברית הוא יצא בהוצאת כנרת זמורה ביתן."),
+  musicLabel: ok("מוזיקה מקורית"),
   // {title} is replaced with the law's Hebrew title.
-  playLabel: draft("השמעת המוזיקה של החוק: {title}"),
-  pauseLabel: draft("עצירת המוזיקה של החוק: {title}"),
-  videoTitle: draft("סרטון: {title}"),
-  videoCaption: draft("החוק בסרטון, מהערוץ של יוסי ביוטיוב."),
+  playLabel: ok("השמעת המוזיקה של החוק: {title}"),
+  pauseLabel: ok("עצירת המוזיקה של החוק: {title}"),
+  videoTitle: ok("סרטון: {title}"),
+  videoCaption: ok("החוק בסרטון, מהערוץ של יוסי ביוטיוב."),
   closing: {
-    eyebrow: draft("לשמוע אותם בהרצאה"),
+    eyebrow: ok("לשמוע אותם בהרצאה"),
     title: ok("החוקים נשמעים אחרת כשיוסי שוזר תובנות בסיפורי מסעות."),
-    body: draft("כל הרצאה של יוסי נשענת על תשעת העקרונות האלה."),
+    body: ok("כל הרצאה של יוסי נשענת על תשעת העקרונות האלה."),
     cta: ok("בדקו פניות תאריך של יוסי לאירוע שלכם "),
-    talksCta: draft("ההרצאה חוקי הג'ונגל"),
+    talksCta: ok("ההרצאה חוקי הג'ונגל"),
     talksHref: "/hartzaot",
   },
 };

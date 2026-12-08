@@ -21,14 +21,14 @@ export const heMedia: HeMediaItem[] = [
   {
     outlet: "Discovery Channel / Animal Planet",
     titleEn: "I Shouldn't Be Alive",
-    title: draft("שחזור דרמטי של הסיפור לסדרת התעודה. עונה 1, פרק 3, \"Escape from the Amazon\"."),
+    title: ok("שחזור דרמטי של הסיפור לסדרת התעודה. עונה 1, פרק 3, \"Escape from the Amazon\"."),
     url: "https://www.youtube.com/watch?v=myPx-zAA_1Q",
     year: 2005,
   },
   {
     outlet: "Wondery / Amazon Podcasts",
     titleEn: "Against The Odds — Season 32",
-    title: draft("\"Lost in the Rainforest\", סדרת פודקאסט עלילתית בארבעה פרקים."),
+    title: ok("\"Lost in the Rainforest\", סדרת פודקאסט עלילתית בארבעה פרקים."),
     url: "https://wondery.com/shows/against-the-odds/season/32/",
     year: 2023,
   },
@@ -67,7 +67,7 @@ export type HeIsraelMediaItem = {
 // is about the film, so the film appears twice on the site (it and the story
 // sentence); listed for Yossi in the source map.
 export const heIsraelMedia: HeIsraelMediaItem[] = [
-  { outlet: draft("הפודקאסט של ערן שטרן"), title: draft("פרק בהשתתפות יוסי."), year: 2021 },
+  { outlet: ok("הפודקאסט של ערן שטרן"), title: ok("פרק בהשתתפות יוסי."), year: 2021 },
   {
     outlet: "ynet",
     title: draft(`"בחזרה מטואיצ'י", גרסת המסך הגדול: "טיול בפארק לעומת המציאות"`),
@@ -85,66 +85,66 @@ export const heIsraelMedia: HeIsraelMediaItem[] = [
 ];
 
 export const heMediaPage = {
-  metaTitle: draft("בתקשורת"),
-  metaDescription: draft("יוסי גינסברג בתקשורת, בישראל ובעולם: טלוויזיה, עיתונות ופודקאסטים."),
-  title: draft("בתקשורת"),
-  intro: draft("יותר מארבעים שנה אחרי, הסיפור עדיין מסופר: בטלוויזיה, בעיתונות ובפודקאסטים."),
-  israelTitle: draft("בישראל"),
+  metaTitle: ok("בתקשורת"),
+  metaDescription: ok("יוסי גינסברג בתקשורת, בישראל ובעולם: טלוויזיה, עיתונות ופודקאסטים."),
+  title: ok("בתקשורת"),
+  intro: ok("יותר מארבעים שנה אחרי, הסיפור עדיין מסופר: בטלוויזיה, בעיתונות ובפודקאסטים."),
+  israelTitle: ok("בישראל"),
   // Cleared 2026-11-24: the Israeli section shows heIsraelMedia, or nothing.
   israelPlaceholder: "",
-  worldTitle: draft("בעולם"),
-  asSeenInTitle: draft("סיקרו את הסיפור:"),
+  worldTitle: ok("בעולם"),
+  asSeenInTitle: ok("סיקרו את הסיפור:"),
   // Cleared 2026-11-24: an empty list now renders nothing.
   empty: "",
-  readCta: draft("לפריט המקורי"),
+  readCta: ok("לפריט המקורי"),
   // Added 2026-11-30 (hero pages). Sources: en/media/page.tsx (books, film,
   // television, music) and his Hebrew bios for the Hebrew titles and publisher.
   // Covers: no Hebrew cover exists in public/, so the international covers are
   // shown with a caption that says so.
-  booksTitle: draft("הספרים"),
+  booksTitle: ok("הספרים"),
   books: [
     {
-      title: draft("בחזרה מטואיצ'י"),
+      title: ok("בחזרה מטואיצ'י"),
       titleEn: "Jungle",
-      body: draft("הספר על המסע. יצא בעברית ב-1985, ותורגם לעשרים שפות."),
+      body: ok("הספר על המסע. יצא בעברית ב-1985, ותורגם לעשרים שפות."),
       cover: "/images/books/jungle-book.jpg",
       coverWidth: 660,
       coverHeight: 1042,
-      coverAlt: draft("כריכת המהדורה הבינלאומית, Jungle: דניאל רדקליף מזוקן ורטוב בג'ונגל, ומעליו שם הספר באותיות גדולות"),
-      coverCaption: draft("כריכת המהדורה הבינלאומית, Jungle"),
+      coverAlt: ok("כריכת המהדורה הבינלאומית, Jungle: דניאל רדקליף מזוקן ורטוב בג'ונגל, ומעליו שם הספר באותיות גדולות"),
+      coverCaption: ok("כריכת המהדורה הבינלאומית, Jungle"),
     },
     {
       title: ok("תשעת חוקי הג'ונגל"),
       titleEn: "Laws of the Jungle",
-      body: draft("ספר תובנות, שיצא בעברית בהוצאת כנרת זמורה ביתן. תשעה עקרונות מהאמזונס, למנהיגות ולחיים."),
+      body: ok("ספר תובנות, שיצא בעברית בהוצאת כנרת זמורה ביתן. תשעה עקרונות מהאמזונס, למנהיגות ולחיים."),
       cover: "/images/books/laws-of-the-jungle-book.jpg",
       coverWidth: 529,
       coverHeight: 597,
-      coverAlt: draft("כריכה שחורה של Laws of the Jungle, עם השם באותיות בהירות וסימני שריטה זהובים"),
-      coverCaption: draft("כריכת המהדורה באנגלית"),
+      coverAlt: ok("כריכה שחורה של Laws of the Jungle, עם השם באותיות בהירות וסימני שריטה זהובים"),
+      coverCaption: ok("כריכת המהדורה באנגלית"),
     },
   ],
-  filmTitle: draft("הסרט"),
+  filmTitle: ok("הסרט"),
   film: {
     titleEn: "Jungle",
     year: 2017,
-    body: draft("סרט הוליוודי בבימוי גרג מקלין, בכיכובו של דניאל רדקליף בתפקיד יוסי, על פי הספר."),
+    body: ok("סרט הוליוודי בבימוי גרג מקלין, בכיכובו של דניאל רדקליף בתפקיד יוסי, על פי הספר."),
     trailerId: "Zlztb8QXGTg",
-    trailerTitle: draft("הטריילר של הסרט Jungle, באנגלית"),
-    trailerNote: draft("הטריילר באנגלית."),
+    trailerTitle: ok("הטריילר של הסרט Jungle, באנגלית"),
+    trailerNote: ok("הטריילר באנגלית."),
   },
   // The episode's streaming links, as on en/media/page.tsx (Television).
-  tvLinksTitle: draft("הפרק זמין גם ב:"),
+  tvLinksTitle: ok("הפרק זמין גם ב:"),
   tvLinks: [
     { label: "Tubi", url: "https://tubitv.com/tv-shows/540753/s01-e03-escape-from-the-amazon" },
     { label: "Amazon Prime Video", url: "https://www.primevideo.com/detail/0MQBI5Y0ZM4LQ4P0UD5KKPLQZB" },
     { label: "Apple TV", url: "https://tv.apple.com/show/i-shouldnt-be-alive/umc.cmc.198vh3o8m0352lj4f33whq4f" },
   ],
-  albumTitle: draft("מוזיקה"),
+  albumTitle: ok("מוזיקה"),
   album: {
     titleEn: "Mr Sleep and the Flying Green Toad",
     year: 2008,
-    body: draft("אלבום של מוזיקת עולם, עם המוזיקאים Avishai Barnatan ו-Amir Paiss. שלושה עשר שירים, ואת כל המילים כתב יוסי."),
+    body: ok("אלבום של מוזיקת עולם, עם המוזיקאים Avishai Barnatan ו-Amir Paiss. שלושה עשר שירים, ואת כל המילים כתב יוסי."),
   },
   albumLinks: [
     { label: "Spotify", url: "https://open.spotify.com/track/5itX3vGLG1W2Ym8kEbisEB" },

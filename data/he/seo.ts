@@ -1,10 +1,10 @@
 // Hebrew strings for the structured data (schema.org) of the Hebrew site.
 // Only facts already in data/he/ or the design doc: name, speaker, book title.
-import { draft, heSite } from "@/data/he/site";
+import { draft, ok, heSite } from "@/data/he/site";
 
 export const heSeo = {
   personName: heSite.name,
-  jobTitle: draft("מרצה"),
+  jobTitle: ok("מרצה"),
   description: heSite.meta.description,
-  bookTitle: draft("בחזרה מטואיצ'י"),
+  bookTitle: ok("בחזרה מטואיצ'י"),
 };
