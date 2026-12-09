@@ -36,7 +36,7 @@
 | `HE_HOSTS` | Comma list of hosts that serve Hebrew. `*` means every host. | unset | `*` | `he.localhost:3000` |
 | `HE_LIVE` | `1` once launched. Controls indexing and the .com `/he` redirect. | unset | unset | unset |
 | `HE_CANONICAL_HOST` | The Hebrew domain, once bought. | unset | unset | unset |
-| `HE_PLAUSIBLE_DOMAIN` | Plausible site for Hebrew. | unset | unset | unset |
+| ~~`HE_PLAUSIBLE_DOMAIN`~~ | Superseded 2026-12-10: visits are counted by Vercel Web Analytics, on automatically when `HE_LIVE=1` on production. | n/a | n/a | n/a |
 
 ## Review Focus
 

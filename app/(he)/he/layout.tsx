@@ -20,7 +20,10 @@ import { HE_SHARE_DESCRIPTION, HE_SHARE_IMAGE, hebrewOpenGraphBase, shareTitle }
 
 const canonicalHost = process.env.HE_CANONICAL_HOST;
 const live = process.env.HE_LIVE === "1";
-const plausibleDomain = process.env.HE_PLAUSIBLE_DOMAIN;
+// Visit counting (owner, 2026-12-10): the host's own counter, Vercel Web Analytics. No cookies, no
+// visitor identity. Only on the launched site: the script exists only on the production project,
+// and counting the draft would say nothing.
+const countVisits = live && process.env.VERCEL_ENV === "production";
 
 export const metadata: Metadata = {
   // Never the English domain. Unset (relative URLs) until the Hebrew host is known.
@@ -55,8 +58,11 @@ export default function HebrewRootLayout({ children }: Readonly<{ children: Reac
         {/* Render-blocking and tiny: decides this visit's agent order before the
             first paint, so the booking page never shows a swap (lib/he/agentOrder.ts). */}
         <script dangerouslySetInnerHTML={{ __html: AGENT_ORDER_SCRIPT }} />
-        {plausibleDomain ? (
-          <script defer data-domain={plausibleDomain} src="https://plausible.io/js/script.js" />
+        {countVisits ? (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};" }} />
+            <script defer src="/_vercel/insights/script.js" />
+          </>
         ) : null}
       </head>
       {/* --he-banner-h is the draft banner's height; the sticky header sits below it. Both go at launch. */}

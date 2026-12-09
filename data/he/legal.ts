@@ -63,7 +63,8 @@ export const heLegal = {
       draft("כדי להציג את שתי הסוכנויות בסדר הוגן, הסדר נקבע באקראי ונשמר בדפדפן למשך הביקור בלבד (אחסון הפעלה)."),
       draft("בעמודים עם סרטונים מוטמע נגן של YouTube. טעינה או הפעלה של סרטון מחברת את הדפדפן שלכם אל YouTube (Google)."),
     ] as string[],
-    statsLine: draft("ייתכן שנעשה שימוש בסטטיסטיקת ביקורים ידידותית לפרטיות, בלי עוגיות."),
+    // Changed 2026-12-10 (owner: turn it on and say so plainly). Counting starts at launch (app/(he)/he/layout.tsx).
+    statsLine: draft("האתר סופר ביקורים, בלי עוגיות ובלי לזהות את המבקרים. הספירה נעשית בשירות של Vercel, החברה שמאחסנת את האתר."),
     missingTitle: draft("פרטים שעוד יושלמו"),
     missing: [
       draft("מי הגוף האחראי על המידע, ואיך יוצרים איתו קשר"),
