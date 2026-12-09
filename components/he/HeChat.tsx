@@ -325,7 +325,7 @@ export default function HeChat() {
                 <input
                   ref={input}
                   type="text"
-                  dir="auto"
+                  dir={text === "" ? "rtl" : "auto"}
                   value={text}
                   onChange={(e) => setText(e.target.value)}
                   maxLength={MAX_QUESTION}
@@ -333,8 +333,9 @@ export default function HeChat() {
                   placeholder={hearing ? c.micHearing : c.placeholder}
                   autoComplete="off"
                   enterKeyHint="send"
-                  className={`w-full rounded-full bg-brand-surface/70 border px-4 py-2.5 ${canHear ? "pe-12" : ""} ${hearing ? "border-brand-gold" : "border-white/15"} text-base text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-none focus:border-brand-gold`}
+                  className={`w-full rounded-full bg-brand-surface/70 border px-4 py-2.5 ${canHear ? "pl-12" : ""} ${hearing ? "border-brand-gold" : "border-white/15"} text-base text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-none focus:border-brand-gold`}
                 />
+                {/* The microphone sits at the left end of the box whichever way the typed text runs, and the box keeps room for it. */}
                 {canHear ? (
                   <button
                     type="button"
@@ -342,7 +343,7 @@ export default function HeChat() {
                     aria-label={hearing ? c.micStop : c.micStart}
                     aria-pressed={hearing}
                     title={hearing ? c.micStop : c.micStart}
-                    className={`absolute end-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full cursor-pointer transition ${hearing ? "bg-brand-gold text-black animate-pulse" : "text-brand-text-secondary hover:text-brand-gold hover:bg-white/10"}`}
+                    className={`absolute left-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full cursor-pointer transition ${hearing ? "bg-brand-gold text-black animate-pulse" : "text-brand-text-secondary hover:text-brand-gold hover:bg-white/10"}`}
                   >
                     <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5 h-5 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                       <rect x="9" y="3" width="6" height="11" rx="3" />
