@@ -1,9 +1,11 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 // The Hebrew chat can read a reply aloud in Yossi's own Hebrew voice (owner, 2026-12-10).
-// The voice is an ElevenLabs clone made from his Nataraj 2022 talk; he picked it by ear
-// ("a is mine"): that voice on the eleven_v4 model. Neither id is a secret.
-export const HE_VOICE_ID = "kRIU7ItqfwbiaDi9RdDQ";
+// The voice is an ElevenLabs clone made from his Nataraj 2022 talk, on the eleven_v4 model.
+// He picked it by ear: first the clone of the recording as it was ("a is mine"), which sounded
+// "as if it comes from a tin can"; then this one ("use D"), cloned from the same recording with its
+// tone corrected and blended with a room-removed copy. Neither id is a secret.
+export const HE_VOICE_ID = "pOzBU91w91T8FDKRVPsF";
 export const HE_VOICE_MODEL = "eleven_v4";
 export const SPEECH_MAX_CHARS = 700;
 /** A reply can be listened to for this long after it was written. */
