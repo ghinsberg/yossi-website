@@ -39,6 +39,45 @@ export default function HeChat() {
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Listening to a reply in Yossi's Hebrew voice. `voices` holds, per reply, the signature the chat
+  // route gave it; `speaking` is the reply being loaded or played.
+  const [voices, setVoices] = useState<Record<number, string>>({});
+  const [speaking, setSpeaking] = useState<{ index: number; state: "loading" | "playing" } | null>(null);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const clips = useRef<Record<number, string>>({});
+
+  const stopSpeaking = () => {
+    audio.current?.pause();
+    audio.current = null;
+    setSpeaking(null);
+  };
+
+  const listen = async (index: number, replyText: string) => {
+    const wasThis = speaking?.index === index;
+    stopSpeaking();
+    if (wasThis) return;
+    setSpeaking({ index, state: "loading" });
+    try {
+      let url = clips.current[index];
+      if (!url) {
+        const res = await fetch("/api/he-speak", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ text: replyText, voice: voices[index] }),
+        });
+        if (!res.ok) throw new Error();
+        url = URL.createObjectURL(await res.blob());
+        clips.current[index] = url;
+      }
+      const player = new Audio(url);
+      audio.current = player;
+      player.onended = () => setSpeaking(null);
+      await player.play();
+      setSpeaking({ index, state: "playing" });
+    } catch {
+      setSpeaking(null);
+    }
+  };
   const input = useRef<HTMLInputElement>(null);
   const log = useRef<HTMLDivElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -52,6 +91,7 @@ export default function HeChat() {
   }, [turns, busy, failed]);
 
   const close = () => {
+    stopSpeaking();
     setOpen(false);
     opener.current?.focus();
   };
@@ -71,8 +111,9 @@ export default function HeChat() {
         body: JSON.stringify({ message: q, history }),
       });
       if (!res.ok) throw new Error();
-      const data = (await res.json()) as { reply?: string };
+      const data = (await res.json()) as { reply?: string; voice?: string };
       if (!data.reply) throw new Error();
+      if (data.voice) setVoices((v) => ({ ...v, [history.length + 1]: data.voice as string }));
       setTurns((t) => [...t, { role: "assistant", content: data.reply as string }]);
     } catch {
       setFailed(true);
@@ -165,9 +206,21 @@ export default function HeChat() {
                   {t.content}
                 </p>
               ) : (
-                <p key={i} className="justify-self-start max-w-[88%] rounded-2xl rounded-ss-sm bg-brand-surface/70 px-3.5 py-2.5 text-brand-text whitespace-pre-line">
-                  {t.content}
-                </p>
+                <div key={i} className="justify-self-start max-w-[88%]">
+                  <p className="rounded-2xl rounded-ss-sm bg-brand-surface/70 px-3.5 py-2.5 text-brand-text whitespace-pre-line">{t.content}</p>
+                  {voices[i] ? (
+                    <button
+                      type="button"
+                      onClick={() => void listen(i, t.content)}
+                      className="mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-brand-gold hover:bg-white/10 cursor-pointer"
+                    >
+                      <svg viewBox="0 0 24 24" aria-hidden="true" className={`w-4 h-4 fill-current ${speaking?.index === i && speaking.state === "loading" ? "animate-pulse" : ""}`}>
+                        {speaking?.index === i && speaking.state === "playing" ? <path d="M7 7h10v10H7z" /> : <path d="M8 5.5v13l11-6.5z" />}
+                      </svg>
+                      {speaking?.index === i ? (speaking.state === "playing" ? c.listenStop : c.listenLoading) : c.listen}
+                    </button>
+                  ) : null}
+                </div>
               ),
             )}
             {busy ? <p className="justify-self-start text-sm text-brand-text-secondary animate-pulse">{c.thinking}…</p> : null}

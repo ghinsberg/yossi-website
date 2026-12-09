@@ -18,6 +18,10 @@ export const heChat = {
   placeholder: draft("כתבו שאלה"),
   send: draft("שליחה"),
   thinking: draft("כותב תשובה"),
+  // The listen button under each reply: the reply read aloud in Yossi's Hebrew voice (owner, 2026-12-10).
+  listen: draft("להאזנה"),
+  listenLoading: draft("רגע"),
+  listenStop: draft("לעצור"),
   error: draft("לא הצלחתי לענות כרגע. נסו שוב בעוד רגע."),
   bookingCta: draft("לטופס ההזמנה"),
 };
