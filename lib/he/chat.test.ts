@@ -1,3 +1,4 @@
+import { heKeynotes } from "@/data/he/keynotes";
 import { describe, expect, it } from "vitest";
 import { buildChatMessage, cleanChatReply, parseChatRequest, CHAT_MAX_QUESTION } from "./chat";
 
@@ -64,7 +65,7 @@ describe("what the chat is told about the agencies and the facts", () => {
   it("still fits the chat server's limit with a full question and history", () => {
     const long = "ש".repeat(400);
     const history = Array.from({ length: 6 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "ת".repeat(400) }) as const);
-    const m = buildChatMessage(long, [...history], ["א", "ב"]);
+    const m = buildChatMessage(long, [...history], heKeynotes.map((k) => k.title));
     expect(m.length).toBeLessThanOrEqual(2000);
     expect(m).toContain(long);
   });

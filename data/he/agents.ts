@@ -13,6 +13,12 @@ export type Agent = {
   phone: string | null;
   /** WhatsApp number in international form, digits only, no plus sign. */
   whatsapp: string | null;
+  /**
+   * One line for the chat only (lib/he/chat.ts), never shown on a page. Built
+   * from the agent's own website, read 2026-12-09. Keep the two the same length
+   * and kind of fact, so the chat leans toward neither.
+   */
+  about: string;
 };
 
 /**
@@ -39,6 +45,9 @@ export const agents: Agent[] = [
     email: "office@rafiagiv.co.il",
     phone: "077-7140000",
     whatsapp: "972544583408",
+    // rafiagiv.co.il: "סוכן טאלנטים ומנהל מרצים", "מאז 2000" (the year sits in
+    // the brands section, not stated as a founding year: owner to confirm).
+    about: draft("סוכן טאלנטים ומנהל מרצים, פועל מאז שנת 2000. מייצג מרצים לצד ספורטאים, שחקנים ויוצרי תוכן."),
   },
   {
     tag: "gilat",
@@ -50,6 +59,9 @@ export const agents: Agent[] = [
     email: "info@gilataviv.co.il",
     phone: "052-9066775",
     whatsapp: "972529066775",
+    // gilataviv.co.il/about: founded 1999. Her "5,000 organisations" figure is
+    // left out on purpose: the other agent has no matching number.
+    about: draft("סוכנות מרצים שפועלת מאז 1999. מחברת בין ארגונים למרצים: הרצאות, סדנאות, מופעים והנחיית כנסים."),
   },
 ];
 
