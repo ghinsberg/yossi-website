@@ -5,6 +5,8 @@ import { draft } from "./site";
 // server; the house rules it follows on this site are in lib/he/chat.ts.
 export const heChat = {
   openLabel: draft("שיחה בכתב עם Yossi.ai"),
+  // The speech bubble beside the portrait when the cursor is over it (owner, 2026-12-10).
+  bubble: draft("דברו איתי"),
   closeLabel: draft("סגירת השיחה"),
   title: draft("Yossi.ai"),
   subtitle: draft("הגרסה הדיגיטלית של יוסי. עונה בכתב."),

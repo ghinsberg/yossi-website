@@ -65,18 +65,31 @@ export default function HeChat() {
   return (
     <>
       {/* The corner button. It sits above the phone's booking bar. */}
-      <button
-        ref={opener}
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-label={open ? c.closeLabel : c.openLabel}
-        aria-expanded={open}
-        aria-controls="he-chat"
-        className="fixed z-50 start-4 bottom-[5.25rem] lg:start-6 lg:bottom-6 w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden ring-2 ring-brand-gold shadow-[0_0_24px_rgb(176_138_48/0.35)] transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold cursor-pointer"
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={AVATAR} alt="" className="w-full h-full object-cover" />
-      </button>
+      <div className="fixed z-50 start-4 bottom-[5.25rem] lg:start-6 lg:bottom-6">
+        <button
+          ref={opener}
+          type="button"
+          onClick={() => setOpen((o) => !o)}
+          aria-label={open ? c.closeLabel : c.openLabel}
+          aria-expanded={open}
+          aria-controls="he-chat"
+          className="peer block w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden ring-2 ring-brand-gold shadow-[0_0_24px_rgb(176_138_48/0.35)] transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold cursor-pointer"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={AVATAR} alt="" className="w-full h-full object-cover" />
+        </button>
+        {/* A comic-style speech bubble beside the portrait, its tail pointing at the head (owner, 2026-12-10).
+            Shown while the cursor is over the portrait or the keyboard is on it, never while the chat is open. */}
+        {open ? null : (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute start-full top-1/2 ms-4 -translate-y-1/2 whitespace-nowrap rounded-2xl bg-white px-4 py-2 font-heading text-base font-bold text-black shadow-lg opacity-0 scale-90 origin-right transition duration-200 peer-hover:opacity-100 peer-hover:scale-100 peer-focus-visible:opacity-100 peer-focus-visible:scale-100"
+          >
+            {c.bubble}
+            <span className="absolute start-0 top-1/2 h-3 w-3 translate-x-1/2 -translate-y-1/2 rotate-45 bg-white" />
+          </span>
+        )}
+      </div>
 
       {open ? (
         <section
