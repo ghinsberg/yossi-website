@@ -50,4 +50,26 @@ describe("Hebrew chat: reading the browser's request", () => {
     expect(parseChatRequest({ message: 5 })).toBeNull();
     expect(parseChatRequest(null)).toBeNull();
   });
+
+describe("what the chat is told about the agencies and the facts", () => {
+  const message = buildChatMessage("מי זה רפי עגיב", [], []);
+  it("names both agencies as the booking page does, and treats them equally", () => {
+    expect(message).toContain("רפי עגיב");
+    expect(message).toContain("גילת אביב");
+    expect(message).toContain("באותה מידה");
+  });
+  it("carries the confirmed figures", () => {
+    for (const fact of ["1981", "20 יום", "25 שנה", "30 מדינות", "20 שפות", "6,000"]) expect(message, fact).toContain(fact);
+  });
+  it("still fits the chat server's limit with a full question and history", () => {
+    const long = "ש".repeat(400);
+    const history = Array.from({ length: 6 }, (_, i) => ({ role: i % 2 ? "assistant" : "user", content: "ת".repeat(400) }) as const);
+    const m = buildChatMessage(long, [...history], ["א", "ב"]);
+    expect(m.length).toBeLessThanOrEqual(2000);
+    expect(m).toContain(long);
+  });
+  it("turns a spaced hyphen into a comma and leaves phone numbers alone", () => {
+    expect(cleanChatReply("לא אמליץ - שניהם טובים. טלפון 052-9066775")).toBe("לא אמליץ, שניהם טובים. טלפון 052-9066775");
+  });
+});
 });
