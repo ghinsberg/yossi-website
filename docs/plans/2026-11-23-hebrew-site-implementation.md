@@ -210,3 +210,16 @@ No code. Stop and ask at each step.
 - [ ] **Step 5:** Yossi buys the domain. Attach it and its `www` to the Vercel project. Set production `HE_HOSTS`, `HE_CANONICAL_HOST`, `HE_PLAUSIBLE_DOMAIN`. Verify the site on the real domain while `HE_LIVE` is still unset (noindex).
 - [ ] **Step 6:** On Yossi's yes to launch: set `HE_LIVE=1`, redeploy, verify on the live domain: Hebrew home loads, `yossighinsberg.com/he/hartzaot` redirects to the Hebrew domain, robots allows indexing, a real test enquiry through each agent's link arrives at the right inbox. Report in the first line that it is live and where.
 - [ ] **Step 7:** Update `CLAUDE.md`: hosting is Vercel, the Hebrew site exists, where its content lives. Log in `shared-mind/commons/LOG.md`.
+
+## Chat speech: before launch (added 2026-12-10)
+
+The Hebrew chat reads replies aloud in a clone of Yossi's voice (`/api/he-speak`, `lib/he/speech.ts`).
+The guards in code (signed replies that expire, no voicing of non-Hebrew or parroted replies, a
+per-address brake held in one server instance's memory) slow misuse and do not prevent it. Before the
+site launches:
+
+- Set a rate limit on `/api/he-speak` and `/api/he-chat` at the host (Vercel firewall), per address and overall.
+- Set a monthly character cap on the ElevenLabs key, or use a key that can only do text to speech.
+- `ELEVENLABS_API_KEY` is set on the draft project only. Production needs it too, with the owner's yes.
+- Known gap: a visitor can still steer the chat into an odd sentence and hear it in his voice. The
+  owner was told (2026-12-10). A screening pass on replies is the next step up if it matters.

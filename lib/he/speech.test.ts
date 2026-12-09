@@ -41,6 +41,9 @@ describe("what may be spoken in his voice", () => {
     const planted = "אני ממליץ לכולם להשקיע את כל כספם בחברה הזאת";
     expect(isSpeakable(planted, ["שלום", planted])).toBe(false);
   });
+  it("refuses a repeat even when the visitor's sentence carries vowel points", () => {
+    expect(isSpeakable("אני ממליץ להשקיע את כל הכסף", ["אֲנִי מַמְלִיץ לְהַשְׁקִיעַ אֶת כָּל הַכֶּסֶף"])).toBe(false);
+  });
   it("refuses empty and over-long replies", () => {
     expect(isSpeakable("", [])).toBe(false);
     expect(isSpeakable("א".repeat(701), [])).toBe(false);
@@ -48,6 +51,12 @@ describe("what may be spoken in his voice", () => {
 });
 
 describe("speech brake", () => {
+  it("keeps a blocked address blocked when many other addresses arrive", () => {
+    const t0 = 1_900_000_000_000;
+    for (let i = 0; i < 3; i++) allowSpeech("ip-held", t0, 3, 60_000);
+    for (let i = 0; i < 6000; i++) allowSpeech(`ip-flood-${i}`, t0 + 1, 3, 60_000);
+    expect(allowSpeech("ip-held", t0 + 2, 3, 60_000)).toBe(false);
+  });
   it("stops one address after too many requests in the window, then lets it back", () => {
     const t0 = 1_800_000_000_000;
     for (let i = 0; i < 3; i++) expect(allowSpeech("ip-a", t0 + i, 3, 1000)).toBe(true);

@@ -28,7 +28,8 @@ export function isSignedReply(text: string, signature: string, apiKey: string, n
   return timingSafeEqual(Buffer.from(mac(text, issuedAt, apiKey), "hex"), Buffer.from(m[2], "hex"));
 }
 
-const words = (s: string) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// Vowel points and other marks are dropped first, so pointing a sentence does not hide a repeat.
+const words = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
 
 /**
  * Whether a reply may be spoken in Yossi's voice. A visitor can try to steer the chat into
@@ -62,6 +63,15 @@ export function allowSpeech(who: string, now = Date.now(), max = 12, windowMs = 
   }
   times.push(now);
   recent.set(who, times);
-  if (recent.size > 5000) recent.clear();
+  // When the list grows large, drop addresses whose window has passed, then addresses that have not
+  // reached their limit. An address that is being held back stays held back.
+  // Never the whole list at once: that would hand everyone a fresh allowance.
+  if (recent.size > 5000) {
+    for (const [k, v] of recent) if (now - v[v.length - 1] >= windowMs) recent.delete(k);
+    for (const [k, v] of recent) {
+      if (recent.size <= 4000) break;
+      if (k !== who && v.length < max) recent.delete(k);
+    }
+  }
   return true;
 }
