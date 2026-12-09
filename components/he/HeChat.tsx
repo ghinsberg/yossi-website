@@ -11,6 +11,20 @@ const AVATAR = "/images/yossi/yossi-ai-avatar.png";
 const MAX_QUESTION = 400;
 // The greeting's place in the list of things that can be listened to; replies use their own position.
 const GREETING = -1;
+// A moment of silence, played on the microphone tap so that a phone lets the spoken answer start.
+const SILENCE = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+
+// The part of the browser's speech recognition this chat uses.
+type Recognition = {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
+  onerror: (() => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  abort: () => void;
+};
 
 // The Hebrew text chat with Yossi.ai: a gold portrait button in the right-hand corner, where a Hebrew reader starts (owner, 2026-12-10), that opens a small
 // written conversation. No voice (owner, 2026-12-09). Questions go to /api/he-chat.
@@ -54,7 +68,7 @@ export default function HeChat() {
     setSpeaking(null);
   };
 
-  const listen = async (index: number, replyText: string) => {
+  const listen = async (index: number, replyText: string, signature?: string) => {
     const wasThis = speaking?.index === index;
     stopSpeaking();
     if (wasThis) return;
@@ -65,13 +79,16 @@ export default function HeChat() {
         const res = await fetch("/api/he-speak", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: replyText, voice: index === GREETING ? "greeting" : voices[index] }),
+          body: JSON.stringify({ text: replyText, voice: index === GREETING ? "greeting" : (signature ?? voices[index]) }),
         });
         if (!res.ok) throw new Error();
         url = URL.createObjectURL(await res.blob());
         clips.current[index] = url;
       }
-      const player = new Audio(url);
+      // Phones only let sound start from a tap. When the question was spoken, the tap on the
+      // microphone opened this player, so the answer can start by itself.
+      const player = opened.current ?? new Audio();
+      player.src = url;
       audio.current = player;
       player.onended = () => setSpeaking(null);
       await player.play();
@@ -92,26 +109,86 @@ export default function HeChat() {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [turns, busy, failed]);
 
-  const listenButton = (index: number, replyText: string) => (
-    <button
-      type="button"
-      onClick={() => void listen(index, replyText)}
-      className="mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-brand-gold hover:bg-white/10 cursor-pointer"
-    >
-      <svg viewBox="0 0 24 24" aria-hidden="true" className={`w-4 h-4 fill-current ${speaking?.index === index && speaking.state === "loading" ? "animate-pulse" : ""}`}>
-        {speaking?.index === index && speaking.state === "playing" ? <path d="M7 7h10v10H7z" /> : <path d="M8 5.5v13l11-6.5z" />}
-      </svg>
-      {speaking?.index === index ? (speaking.state === "playing" ? c.listenStop : c.listenLoading) : c.listen}
-    </button>
-  );
+  const listenButton = (index: number, replyText: string) => {
+    const state = speaking?.index === index ? speaking.state : null;
+    return (
+      <button
+        type="button"
+        onClick={() => void listen(index, replyText)}
+        aria-label={state === "playing" ? c.listenStop : state === "loading" ? c.listenLoading : c.listen}
+        title={state === "playing" ? c.listenStop : c.listen}
+        className="mt-1 w-8 h-8 inline-flex items-center justify-center rounded-full text-brand-text-secondary hover:text-brand-gold hover:bg-white/10 cursor-pointer"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" className={`w-[1.15rem] h-[1.15rem] fill-none stroke-current ${state === "loading" ? "animate-pulse text-brand-gold" : ""} ${state === "playing" ? "text-brand-gold" : ""}`} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+          {state === "playing" ? (
+            <rect x="7" y="7" width="10" height="10" rx="1.5" className="fill-current" />
+          ) : (
+            <>
+              <path d="M11 5 6.5 9H3v6h3.5L11 19z" />
+              <path d="M15 9.5a3.5 3.5 0 0 1 0 5M17.8 7a7 7 0 0 1 0 10" />
+            </>
+          )}
+        </svg>
+      </button>
+    );
+  };
 
   const close = () => {
+    stopHearing();
     stopSpeaking();
     setOpen(false);
     opener.current?.focus();
   };
 
-  const ask = async (question: string) => {
+  // Asking by voice: the browser turns speech into text (Chrome, Safari and Edge can; where it
+  // cannot, the microphone is not shown). A spoken question gets a spoken answer.
+  const [canHear, setCanHear] = useState(false);
+  const [hearing, setHearing] = useState(false);
+  const recognition = useRef<Recognition | null>(null);
+  const opened = useRef<HTMLAudioElement | null>(null);
+  useEffect(() => {
+    const w = window as unknown as { SpeechRecognition?: unknown; webkitSpeechRecognition?: unknown };
+    setCanHear(Boolean(w.SpeechRecognition ?? w.webkitSpeechRecognition));
+  }, []);
+
+  const stopHearing = () => {
+    recognition.current?.abort();
+    recognition.current = null;
+    setHearing(false);
+  };
+
+  const hear = () => {
+    if (hearing) return stopHearing();
+    if (busy) return;
+    stopSpeaking();
+    const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
+    const Maker = w.SpeechRecognition ?? w.webkitSpeechRecognition;
+    if (!Maker) return;
+    if (!opened.current) {
+      opened.current = new Audio(SILENCE);
+      void opened.current.play().catch(() => {});
+    }
+    const r = new Maker();
+    r.lang = "he-IL";
+    r.interimResults = true;
+    r.continuous = false;
+    let heard = "";
+    r.onresult = (e) => {
+      heard = Array.from(e.results, (x) => x[0].transcript).join(" ").slice(0, MAX_QUESTION);
+      setText(heard);
+    };
+    r.onerror = () => stopHearing();
+    r.onend = () => {
+      recognition.current = null;
+      setHearing(false);
+      if (heard.trim() !== "") void ask(heard, true);
+    };
+    recognition.current = r;
+    setHearing(true);
+    r.start();
+  };
+
+  const ask = async (question: string, spoken = false) => {
     const q = question.trim();
     if (q === "" || busy) return;
     const history = turns;
@@ -130,6 +207,7 @@ export default function HeChat() {
       if (!data.reply) throw new Error();
       if (data.voice) setVoices((v) => ({ ...v, [history.length + 1]: data.voice as string }));
       setTurns((t) => [...t, { role: "assistant", content: data.reply as string }]);
+      if (spoken && data.voice) void listen(history.length + 1, data.reply, data.voice);
     } catch {
       setFailed(true);
     } finally {
@@ -243,19 +321,36 @@ export default function HeChat() {
               }}
               className="flex items-center gap-2"
             >
-              <input
-                ref={input}
-                type="text"
-                dir="auto"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                maxLength={MAX_QUESTION}
-                aria-label={c.inputLabel}
-                placeholder={c.placeholder}
-                autoComplete="off"
-                enterKeyHint="send"
-                className="flex-1 min-w-0 rounded-full bg-brand-surface/70 border border-white/15 px-4 py-2.5 text-base text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-none focus:border-brand-gold"
-              />
+              <div className="relative flex-1 min-w-0">
+                <input
+                  ref={input}
+                  type="text"
+                  dir="auto"
+                  value={text}
+                  onChange={(e) => setText(e.target.value)}
+                  maxLength={MAX_QUESTION}
+                  aria-label={c.inputLabel}
+                  placeholder={hearing ? c.micHearing : c.placeholder}
+                  autoComplete="off"
+                  enterKeyHint="send"
+                  className={`w-full rounded-full bg-brand-surface/70 border px-4 py-2.5 ${canHear ? "pe-12" : ""} ${hearing ? "border-brand-gold" : "border-white/15"} text-base text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-none focus:border-brand-gold`}
+                />
+                {canHear ? (
+                  <button
+                    type="button"
+                    onClick={hear}
+                    aria-label={hearing ? c.micStop : c.micStart}
+                    aria-pressed={hearing}
+                    title={hearing ? c.micStop : c.micStart}
+                    className={`absolute end-1.5 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-full cursor-pointer transition ${hearing ? "bg-brand-gold text-black animate-pulse" : "text-brand-text-secondary hover:text-brand-gold hover:bg-white/10"}`}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5 h-5 fill-none stroke-current" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                      <rect x="9" y="3" width="6" height="11" rx="3" />
+                      <path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" />
+                    </svg>
+                  </button>
+                ) : null}
+              </div>
               <button
                 type="submit"
                 disabled={busy || text.trim() === ""}

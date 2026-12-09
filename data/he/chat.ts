@@ -22,6 +22,10 @@ export const heChat = {
   listen: draft("להאזנה"),
   listenLoading: draft("רגע"),
   listenStop: draft("לעצור"),
+  // The microphone inside the text box: ask by speaking, and the answer is spoken back (owner, 2026-12-10).
+  micStart: draft("לשאול בקול"),
+  micStop: draft("לסיים להקשיב"),
+  micHearing: draft("מקשיב, דברו"),
   error: draft("לא הצלחתי לענות כרגע. נסו שוב בעוד רגע."),
   bookingCta: draft("לטופס ההזמנה"),
 };
