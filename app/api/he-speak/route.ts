@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { heChat } from "@/data/he/chat";
 import { HE_VOICE_ID, HE_VOICE_MODEL, SPEECH_MAX_CHARS, allowSpeech, isSignedReply } from "@/lib/he/speech";
 
 // Reads one chat reply aloud in Yossi's Hebrew voice. Only text /api/he-chat signed in the last
@@ -17,7 +18,9 @@ export async function POST(request: NextRequest) {
   if (typeof text !== "string" || typeof voice !== "string" || text.length === 0 || text.length > SPEECH_MAX_CHARS) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
-  if (!isSignedReply(text, voice, apiKey)) return NextResponse.json({ error: "Invalid request" }, { status: 403 });
+  // The chat's own greeting is the one text spoken without a signature: it is fixed, and ours.
+  const isGreeting = voice === "greeting" && text === heChat.greeting;
+  if (!isGreeting && !isSignedReply(text, voice, apiKey)) return NextResponse.json({ error: "Invalid request" }, { status: 403 });
   const who = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
   if (!allowSpeech(who)) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
 

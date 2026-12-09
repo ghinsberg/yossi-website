@@ -9,6 +9,8 @@ type Turn = { role: "user" | "assistant"; content: string };
 
 const AVATAR = "/images/yossi/yossi-ai-avatar.png";
 const MAX_QUESTION = 400;
+// The greeting's place in the list of things that can be listened to; replies use their own position.
+const GREETING = -1;
 
 // The Hebrew text chat with Yossi.ai: a gold portrait button in the right-hand corner, where a Hebrew reader starts (owner, 2026-12-10), that opens a small
 // written conversation. No voice (owner, 2026-12-09). Questions go to /api/he-chat.
@@ -63,7 +65,7 @@ export default function HeChat() {
         const res = await fetch("/api/he-speak", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: replyText, voice: voices[index] }),
+          body: JSON.stringify({ text: replyText, voice: index === GREETING ? "greeting" : voices[index] }),
         });
         if (!res.ok) throw new Error();
         url = URL.createObjectURL(await res.blob());
@@ -89,6 +91,19 @@ export default function HeChat() {
   useEffect(() => {
     log.current?.scrollTo({ top: log.current.scrollHeight });
   }, [turns, busy, failed]);
+
+  const listenButton = (index: number, replyText: string) => (
+    <button
+      type="button"
+      onClick={() => void listen(index, replyText)}
+      className="mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-brand-gold hover:bg-white/10 cursor-pointer"
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true" className={`w-4 h-4 fill-current ${speaking?.index === index && speaking.state === "loading" ? "animate-pulse" : ""}`}>
+        {speaking?.index === index && speaking.state === "playing" ? <path d="M7 7h10v10H7z" /> : <path d="M8 5.5v13l11-6.5z" />}
+      </svg>
+      {speaking?.index === index ? (speaking.state === "playing" ? c.listenStop : c.listenLoading) : c.listen}
+    </button>
+  );
 
   const close = () => {
     stopSpeaking();
@@ -185,7 +200,11 @@ export default function HeChat() {
 
           <div ref={log} aria-live="polite" className="flex-1 overflow-y-auto px-4 py-4 grid content-start gap-3 text-[0.95rem] leading-relaxed">
             <p className="text-xs text-brand-text-secondary">{c.disclosure}</p>
-            <p className="justify-self-start max-w-[88%] rounded-2xl rounded-ss-sm bg-brand-surface/70 px-3.5 py-2.5 text-brand-text">{c.greeting}</p>
+            {/* The greeting can be listened to as well, so the voice is found before the first question (owner, 2026-12-10). */}
+            <div className="justify-self-start max-w-[88%]">
+              <p className="rounded-2xl rounded-ss-sm bg-brand-surface/70 px-3.5 py-2.5 text-brand-text">{c.greeting}</p>
+              {listenButton(GREETING, c.greeting)}
+            </div>
             {turns.length === 0 ? (
               <div className="flex flex-wrap gap-2">
                 {c.suggestions.map((s) => (
@@ -208,18 +227,7 @@ export default function HeChat() {
               ) : (
                 <div key={i} className="justify-self-start max-w-[88%]">
                   <p className="rounded-2xl rounded-ss-sm bg-brand-surface/70 px-3.5 py-2.5 text-brand-text whitespace-pre-line">{t.content}</p>
-                  {voices[i] ? (
-                    <button
-                      type="button"
-                      onClick={() => void listen(i, t.content)}
-                      className="mt-1 inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-sm text-brand-gold hover:bg-white/10 cursor-pointer"
-                    >
-                      <svg viewBox="0 0 24 24" aria-hidden="true" className={`w-4 h-4 fill-current ${speaking?.index === i && speaking.state === "loading" ? "animate-pulse" : ""}`}>
-                        {speaking?.index === i && speaking.state === "playing" ? <path d="M7 7h10v10H7z" /> : <path d="M8 5.5v13l11-6.5z" />}
-                      </svg>
-                      {speaking?.index === i ? (speaking.state === "playing" ? c.listenStop : c.listenLoading) : c.listen}
-                    </button>
-                  ) : null}
+                  {voices[i] ? listenButton(i, t.content) : null}
                 </div>
               ),
             )}

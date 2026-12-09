@@ -9,7 +9,7 @@ export const heChat = {
   bubble: draft("דברו איתי"),
   closeLabel: draft("סגירת השיחה"),
   title: draft("Yossi.ai"),
-  subtitle: draft("הגרסה הדיגיטלית של יוסי. עונה בכתב."),
+  subtitle: draft("הגרסה הדיגיטלית של יוסי. עונה בכתב ובקול."),
   // Said plainly, once, inside the window: this is an AI, and it can be wrong.
   disclosure: draft("זו בינה מלאכותית שלמדה את הסיפור ואת ההרצאות של יוסי. היא יכולה לטעות."),
   greeting: draft("שלום. אפשר לשאול אותי על הסיפור, על ההרצאות, ועל מה שמתאים לאירוע שלכם."),
