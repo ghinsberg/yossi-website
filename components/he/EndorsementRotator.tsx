@@ -4,25 +4,29 @@ import { useEffect, useState } from "react";
 import type { HeEndorsement } from "@/data/he/endorsements";
 import { EndorsementFigure } from "@/components/he/EndorsementList";
 
-// Short endorsements taking turns in one box (owner, 2026-12-10).
+// Every endorsement takes its turn in one box, with arrows to move faster (owner, 2026-12-10).
 // Each stays long enough to be read once: a base of 3.5 seconds plus a third of a second per word.
 // It stops while someone points at it or tabs into it, and never moves for visitors who have
 // asked their device for less motion. All of them share one grid cell, so the box keeps the
 // height of the tallest and the page never jumps. One fades out before the next fades in, so two
 // quotes are never legible on top of each other.
+const arrow =
+  "w-11 h-11 flex items-center justify-center rounded-full border border-brand-gold/50 text-brand-gold hover:bg-brand-gold hover:text-black transition cursor-pointer";
+
 const readingTime = (e: HeEndorsement) => 3500 + e.quote.trim().split(/\s+/).length * 330;
 
 export default function EndorsementRotator({
   items,
   translatedNote,
   label,
-  dotLabel,
+  nextLabel,
+  prevLabel,
 }: {
   items: readonly HeEndorsement[];
   translatedNote: string;
   label: string;
-  /** "{n}" and "{total}" are filled in. */
-  dotLabel: string;
+  nextLabel: string;
+  prevLabel: string;
 }) {
   const [active, setActive] = useState(0);
   const [held, setHeld] = useState(false);
@@ -54,19 +58,21 @@ export default function EndorsementRotator({
           </div>
         ))}
       </div>
-      <div className="mt-4 flex justify-center gap-1">
-        {items.map((e, i) => (
-          <button
-            key={`${e.name}-${e.organization}`}
-            type="button"
-            onClick={() => setActive(i)}
-            aria-label={dotLabel.replace("{n}", String(i + 1)).replace("{total}", String(items.length))}
-            aria-current={i === active ? "true" : undefined}
-            className="group w-8 h-8 flex items-center justify-center cursor-pointer"
-          >
-            <span className={`block h-2 rounded-full transition-all duration-300 ${i === active ? "w-6 bg-brand-gold" : "w-2 bg-white/30 group-hover:bg-white/60"}`} />
-          </button>
-        ))}
+      {/* Arrows to move faster, and where we are in the list. Hebrew reads leftwards, so "next" points left. */}
+      <div className="mt-4 flex items-center justify-center gap-4">
+        <button type="button" onClick={() => setActive((a) => (a - 1 + items.length) % items.length)} aria-label={prevLabel} className={arrow}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5 h-5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+        <span dir="ltr" aria-hidden="true" className="min-w-[4.5rem] text-center text-sm tabular-nums text-brand-text-secondary">
+          {active + 1} / {items.length}
+        </span>
+        <button type="button" onClick={() => setActive((a) => (a + 1) % items.length)} aria-label={nextLabel} className={arrow}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="w-5 h-5 fill-none stroke-current" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M15 6l-6 6 6 6" />
+          </svg>
+        </button>
       </div>
     </div>
   );

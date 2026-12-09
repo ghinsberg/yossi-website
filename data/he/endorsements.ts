@@ -330,21 +330,20 @@ const byName = (name: string): HeEndorsement => {
   return e;
 };
 
-// Home page (owner, 2026-12-10): one box. The Jeunesse endorsement is seen first, then five
-// short ones take their turns in its place. Kerry McWhinnie and Gilbert Enoka are his picks;
-// the other three are placeholders until he names his own.
+// Home page (owner, 2026-12-10): one box in which every endorsement takes its turn, with arrows
+// to move faster. Order matters, since most visitors see only the first few: the Jeunesse one
+// opens, his two named picks follow, then the rest in the endorsements page's order (clients
+// first, bureaus last).
 export const heFeaturedEndorsement: HeEndorsement = byName("Rachel McVinish");
-export const heRotatingEndorsements: HeEndorsement[] = [
-  "Kerry McWhinnie",
-  "Gilbert Enoka",
-  "John Zaharakis",
-  "Abhijit Das",
-  "Ron Yariv",
-].map(byName);
+const homeLead: HeEndorsement[] = [heFeaturedEndorsement, byName("Kerry McWhinnie"), byName("Gilbert Enoka")];
+export const heRotatingEndorsements: HeEndorsement[] = [...homeLead, ...heEndorsements.filter((e) => !homeLead.includes(e))];
 
 export const heEndorsementsPage = {
   // Read aloud by screen readers on the dots under the home page's rotating endorsements.
-  rotationDot: draft("המלצה {n} מתוך {total}"),
+  // Blanked 2026-12-10: the dots became arrows.
+  rotationDot: draft(""),
+  rotationNext: draft("ההמלצה הבאה"),
+  rotationPrev: draft("ההמלצה הקודמת"),
   rotationLabel: draft("המלצות נוספות"),
   metaTitle: ok("המלצות"),
   metaDescription: ok(
