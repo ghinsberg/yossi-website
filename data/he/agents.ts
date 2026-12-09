@@ -45,8 +45,8 @@ export const agents: Agent[] = [
     email: "office@rafiagiv.co.il",
     phone: "077-7140000",
     whatsapp: "972544583408",
-    // rafiagiv.co.il: "סוכן טאלנטים ומנהל מרצים", "מאז 2000" (the year sits in
-    // the brands section, not stated as a founding year: owner to confirm).
+    // rafiagiv.co.il: "סוכן טאלנטים ומנהל מרצים", "מאז 2000". The year was
+    // confirmed by the owner on 2026-12-09 ("Yes, 2000").
     about: draft("סוכן טאלנטים ומנהל מרצים, פועל מאז שנת 2000. מייצג מרצים לצד ספורטאים, שחקנים ויוצרי תוכן."),
   },
   {
