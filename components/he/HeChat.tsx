@@ -15,6 +15,26 @@ const MAX_QUESTION = 400;
 export default function HeChat() {
   const c = heChat;
   const [open, setOpen] = useState(false);
+  // On touch screens there is no cursor to hover with, so the bubble shows itself once per visit:
+  // three seconds after the page loads, for four seconds (owner, 2026-12-10).
+  const [peek, setPeek] = useState(false);
+  useEffect(() => {
+    if (!window.matchMedia("(hover: none)").matches) return;
+    try {
+      if (sessionStorage.getItem("he-chat-bubble")) return;
+    } catch {}
+    const show = window.setTimeout(() => {
+      setPeek(true);
+      try {
+        sessionStorage.setItem("he-chat-bubble", "1");
+      } catch {}
+    }, 3000);
+    const hide = window.setTimeout(() => setPeek(false), 7000);
+    return () => {
+      window.clearTimeout(show);
+      window.clearTimeout(hide);
+    };
+  }, []);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
@@ -83,7 +103,7 @@ export default function HeChat() {
         {open ? null : (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute start-full top-1/2 ms-4 -translate-y-1/2 whitespace-nowrap rounded-2xl bg-white px-4 py-2 font-heading text-base font-bold text-black shadow-lg opacity-0 scale-90 origin-right transition duration-200 peer-hover:opacity-100 peer-hover:scale-100 peer-focus-visible:opacity-100 peer-focus-visible:scale-100"
+            className={`pointer-events-none absolute start-full top-1/2 ms-4 -translate-y-1/2 whitespace-nowrap rounded-2xl bg-white px-4 py-2 font-heading text-base font-bold text-black shadow-lg origin-right transition peer-hover:opacity-100 peer-hover:scale-100 peer-focus-visible:opacity-100 peer-focus-visible:scale-100 ${peek ? "opacity-100 scale-100 duration-500" : "opacity-0 scale-90 duration-200"}`}
           >
             {c.bubble}
             <span className="absolute start-0 top-1/2 h-3 w-3 translate-x-1/2 -translate-y-1/2 rotate-45 bg-white" />
