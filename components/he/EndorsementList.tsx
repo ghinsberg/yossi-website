@@ -1,17 +1,18 @@
 import type { HeEndorsement } from "@/data/he/endorsements";
 
-export function EndorsementFigure({ e, translatedNote }: { e: HeEndorsement; translatedNote: string }) {
+// Who said it, stacked under the quote: name, role, organisation, one per line (owner, 2026-12-10).
+export function EndorsementFigure({ e, translatedNote, className = "" }: { e: HeEndorsement; translatedNote: string; className?: string }) {
   return (
-    <figure className="h-full rounded-2xl border border-brand-gold/20 bg-brand-surface/30 p-6">
+    <figure className={`h-full rounded-2xl border border-brand-gold/20 bg-brand-surface/30 p-6 ${className}`}>
       <blockquote className="text-lg leading-relaxed text-brand-text">{e.quote}</blockquote>
-      <figcaption className="mt-4 text-brand-text-secondary">
+      <figcaption className="mt-5 grid gap-0.5 text-brand-text-secondary">
         <span className="font-semibold text-brand-text">
           <bdi>{e.name}</bdi>
         </span>
-        {", "}
-        {e.role ?? <bdi lang="en">{e.roleEn}</bdi>}
-        {", "}
-        <bdi>{e.organization}</bdi>
+        <span>{e.role ?? <bdi lang="en">{e.roleEn}</bdi>}</span>
+        <span>
+          <bdi>{e.organization}</bdi>
+        </span>
         {e.translatedFrom === "en" ? (
           <span className="mt-2 block text-xs text-brand-text-secondary">{translatedNote}</span>
         ) : null}

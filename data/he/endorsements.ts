@@ -324,9 +324,28 @@ export const heEndorsements: HeEndorsement[] = [
 ];
 
 /** The one endorsement featured on the home page. */
-export const heFeaturedEndorsement: HeEndorsement = heEndorsements[0];
+const byName = (name: string): HeEndorsement => {
+  const e = heEndorsements.find((x) => x.name === name);
+  if (!e) throw new Error(`No endorsement by ${name}`);
+  return e;
+};
+
+// Home page (owner, 2026-12-10): the Jeunesse endorsement stands still, first thing seen;
+// under it five short ones take turns. Kerry McWhinnie and Gilbert Enoka are his picks;
+// the other three are placeholders until he names his own.
+export const heFeaturedEndorsement: HeEndorsement = byName("Rachel McVinish");
+export const heRotatingEndorsements: HeEndorsement[] = [
+  "Kerry McWhinnie",
+  "Gilbert Enoka",
+  "John Zaharakis",
+  "Abhijit Das",
+  "Ron Yariv",
+].map(byName);
 
 export const heEndorsementsPage = {
+  // Read aloud by screen readers on the dots under the home page's rotating endorsements.
+  rotationDot: draft("המלצה {n} מתוך {total}"),
+  rotationLabel: draft("המלצות נוספות"),
   metaTitle: ok("המלצות"),
   metaDescription: ok(
     "מה אמרו על הרצאות של יוסי גינסברג מנהלים ומארגני אירועים ב-American Express, Citibank, Microsoft, IBM ועוד.",

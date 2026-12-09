@@ -8,7 +8,8 @@ import HeText from "@/components/he/HeText";
 import { EndorsementFigure } from "@/components/he/EndorsementList";
 import { heHome, heProofClientNames, heExtraClients } from "@/data/he/home";
 import { heKeynotes } from "@/data/he/keynotes";
-import { heFeaturedEndorsement, heEndorsementsPage } from "@/data/he/endorsements";
+import { heFeaturedEndorsement, heRotatingEndorsements, heEndorsementsPage } from "@/data/he/endorsements";
+import EndorsementRotator from "@/components/he/EndorsementRotator";
 import { heSite } from "@/data/he/site";
 import { clients } from "@/data/clients";
 import { hebrewAlternates, hebrewOpenGraph } from "@/lib/he/canonical";
@@ -128,6 +129,15 @@ export default function HeHome() {
         <div className="max-w-3xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text mb-6">{h.endorsement.title}</h2>
           <EndorsementFigure e={heFeaturedEndorsement} translatedNote={heEndorsementsPage.translatedNote} />
+          {/* Under the still one, five short ones take turns (owner, 2026-12-10). */}
+          <div className="mt-6">
+            <EndorsementRotator
+              items={heRotatingEndorsements}
+              translatedNote={heEndorsementsPage.translatedNote}
+              label={heEndorsementsPage.rotationLabel}
+              dotLabel={heEndorsementsPage.rotationDot}
+            />
+          </div>
           <div className="mt-6">
             <Button variant="outline" href={h.endorsement.href}>
               {h.endorsement.cta}
