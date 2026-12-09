@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { OWNER_EMAIL } from "@/lib/contact";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import HomePage from "@/app/(he)/he/page";
@@ -170,37 +171,47 @@ describe("footer and mobile bar", () => {
   });
 });
 
-describe("legal shells", () => {
+describe("legal pages", () => {
   it("every Hebrew line is a draft the launch gate counts, with Hebrew titles in metadata", () => {
     const src = readFileSync("data/he/legal.ts", "utf8");
     const flagged = new Set(findLaunchBlockers([{ path: "data/he/legal.ts", text: src }]).map((b) => b.line));
     src.split("\n").forEach((l, i) => {
       if (/[\u0590-\u05FF]/.test(l) && !l.trim().startsWith("//")) expect(flagged.has(i + 1), `legal.ts:${i + 1}`).toBe(true);
     });
-    for (const html of [renderToStaticMarkup(<NegishutPage />), renderToStaticMarkup(<PratiyutPage />)]) {
-      for (const li of html.match(/<li>[\s\S]*?<\/li>/g) ?? []) expect(li.replace(/<[^>]+>/g, "").trim()).not.toBe("");
-      // The items counsel must supply: a plain labelled list, not a placeholder box.
-      expect(html).not.toContain("data-placeholder");
-      expect(html).toContain("data-to-complete");
-    }
+    expect(negMeta.title).toBe(heLegal.accessibility.metaTitle);
+    expect(priMeta.title).toBe(heLegal.privacy.metaTitle);
+  });
+  it("are filled in: no empty rows, no list of things still to supply, a way to write, a date", () => {
     for (const [html, section] of [
       [renderToStaticMarkup(<NegishutPage />), heLegal.accessibility],
       [renderToStaticMarkup(<PratiyutPage />), heLegal.privacy],
     ] as const) {
-      const list = html.match(/<ul data-to-complete[^>]*>([\s\S]*?)<\/ul>/)![1];
-      expect(list.match(/<li>/g)).toHaveLength(section.missing.length);
-      for (const m of section.missing) expect(list).toContain(m);
-      // The list sits under its own heading.
-      expect(html.indexOf(section.missingTitle)).toBeLessThan(html.indexOf("data-to-complete"));
+      for (const li of html.match(/<li>[\s\S]*?<\/li>/g) ?? []) expect(li.replace(/<[^>]+>/g, "").trim()).not.toBe("");
+      expect(html).not.toContain("data-placeholder");
+      // Answered 2026-12-10 (owner): nothing is left for someone to supply.
+      expect(section.missing.every((m) => m === "")).toBe(true);
+      expect(html).not.toContain("data-to-complete");
+      expect(html).not.toContain(section.missingTitle);
+      expect(html).toContain(`href="mailto:${OWNER_EMAIL}"`);
+      expect(html).toContain(section.contact);
+      expect(html).toContain(section.updated);
     }
-    expect(negMeta.title).toBe(heLegal.accessibility.metaTitle);
-    expect(priMeta.title).toBe(heLegal.privacy.metaTitle);
   });
-  it("does not name a person, a standard, a date or a retention period", () => {
+  it("says what the site does, and claims no legal status it does not have", () => {
     const text = JSON.stringify(heLegal);
-    expect(text).not.toMatch(/\d{4}/); // no audit date or year
-    expect(text).not.toMatch(/AA|WCAG|5568|תקן ישראלי/);
+    // The address is the form's own (lib/contact.ts), never a second copy typed here.
     expect(text).not.toMatch(/@|tel:/);
+    // Built to the international guidelines and checked by a tool: said. A formal audit or
+    // conformance with the Israeli standard: not claimed.
+    expect(text).toContain("WCAG 2.1");
+    expect(text).not.toMatch(/5568|תקן ישראלי|עומד בדרישות|מונגש על פי חוק/);
+    // Owner's choices: enquiries kept two years, requests answered within 30 days.
+    expect(text).toContain("שנתיים");
+    expect(text).toContain("30 יום");
+    // Every outside service the Hebrew site sends something to is named.
+    for (const name of ["Vercel", "Resend", "Railway", "Anthropic", "OpenAI", "Qdrant", "ElevenLabs", "YouTube"]) {
+      expect(text, name).toContain(name);
+    }
   });
 });
 
