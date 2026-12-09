@@ -100,10 +100,10 @@ export default function RootLayout({
       <head>
         {/* Preload first hero image with high priority — signals LCP element to browser */}
         <link rel="preload" as="image" href="/images/stage/carousel_bkk_for_website.jpg" fetchPriority="high" />
-        {/* Plausible analytics — UTM-aware, no cookies, no consent banner needed.
-            Tracks LinkedIn campaign attribution via ?utm_source=linkedin etc.
-            Activates when Yossi's Plausible account adds yossighinsberg.com as a tracked site. */}
-        <script defer data-domain="yossighinsberg.com" src="https://plausible.io/js/script.js"></script>
+        {/* Visit counting: the host's own counter, Vercel Web Analytics. No cookies, no visitor identity,
+            no consent banner needed. Replaced Plausible 2026-12-10 (owner): there was never an account behind it. */}
+        <script dangerouslySetInnerHTML={{ __html: "window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};" }} />
+        <script defer src="/_vercel/insights/script.js"></script>
       </head>
       <body className="bg-brand-bg text-brand-text font-body antialiased">
         <Preloader />
