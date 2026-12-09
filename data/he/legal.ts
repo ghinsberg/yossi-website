@@ -51,7 +51,8 @@ export const heLegal = {
       // so this line is true only at launch. The launch gate reports it.
       draft("הפנייה נשלחת באימייל ליוסי גינסברג ולסוכנות שבחרתם בטופס."),
       draft("האימייל נשלח באמצעות השירות Resend."),
-      draft("יחד עם הפנייה נשלח גם מידע על הדרך שבה הגעתם לאתר, כמו פרמטרים בקישור והעמוד שממנו הגעתם."),
+      // Blanked 2026-12-10 (owner): the Hebrew form no longer sends where the visitor came from.
+      draft(""),
     ] as string[],
     visitTitle: draft("הביקור באתר"),
     visit: [

@@ -327,6 +327,9 @@ describe("the 3-second minimum, on the client", () => {
     await p;
     expect(done).toBe(true);
   });
+  it("the POST body carries no utm_, referrer or landing_path data", () => {
+    expect(readFileSync("components/he/HeBookingForm.tsx", "utf8")).not.toMatch(/utm_|lib\/utm|captureAndGetUTM|landing_path|referrer:|document\.referrer/);
+  });
   it("the button shows its sending state during the wait: status is set before the wait, the fetch comes after", () => {
     const src = readFileSync("components/he/HeBookingForm.tsx", "utf8");
     const body = src.slice(src.indexOf("async function onSubmit"));

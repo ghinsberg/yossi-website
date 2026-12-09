@@ -6,7 +6,6 @@ import { heBooking } from "@/data/he/booking";
 import { EMAIL_RE, HE_HONEYPOT_FIELD, HE_MIN_FILL_MS } from "@/lib/contact";
 import { agentOrderClass } from "@/lib/he/agentOrder";
 import { useAgentOrder } from "@/components/he/useAgentOrder";
-import { captureAndGetUTM, clearUTM } from "@/lib/utm";
 
 type FieldName = keyof typeof heBooking.form.fields;
 type Values = Record<FieldName, string>;
@@ -219,7 +218,6 @@ export default function HeBookingForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
-          ...captureAndGetUTM(),
           site: "he",
           [AGENT_FIELD]: agentTag,
           [HE_HONEYPOT_FIELD]: trap,
@@ -229,7 +227,6 @@ export default function HeBookingForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
-        clearUTM();
         window.location.href = "/toda";
         return;
       }

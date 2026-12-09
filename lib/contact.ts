@@ -46,8 +46,7 @@ export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const HE_TEXT_FIELDS = [
   "name", "email", "organisation", "phone", "eventDate", "eventLocation", "audienceSize", "message",
-  "utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "referrer", "landing_path",
-] as const;
+] as const; // Hebrew: no attribution fields (owner, 2026-12-10); anything a client sends for them is dropped.
 const HE_MAX = 5000;
 
 export function validateEnquiry(body: unknown): EnquiryResult {
@@ -162,8 +161,7 @@ export function subjectFor(site: Site, data: Enquiry, agent: Agent | null, testM
     // route only gets here with the visitor's validated choice.
     const known = agents.find((a) => a === agent || a.tag === agent?.tag);
     const who = known ? known.tag.toUpperCase() : "?";
-    const channel = data.utm_source ? `[${oneLine(data.utm_source).toUpperCase()}] ` : "";
-    const subject = `${testMode ? "[TEST] " : ""}[IL] [${who}] ${channel}${heBooking.email.subjectLabel} | ${oneLine(data.name)}, ${oneLine(data.organisation)}`;
+    const subject = `${testMode ? "[TEST] " : ""}[IL] [${who}] ${heBooking.email.subjectLabel} | ${oneLine(data.name)}, ${oneLine(data.organisation)}`;
     // Capped by code point, so a long name cannot split a character.
     return Array.from(subject).slice(0, HE_SUBJECT_MAX).join("");
   }
@@ -245,22 +243,6 @@ export function buildHebrewEmailHtml(data: Enquiry, agent: Agent, now: Date = ne
     `<tr><td style="${cell} width: 40%; color: #666;">${label}</td><td style="${cell}">${value}</td></tr>`;
   const opt = (v: unknown) => (v ? e(v) : dash);
 
-  const attribution: [string, unknown][] = [
-    [L.source, data.utm_source],
-    [L.medium, data.utm_medium],
-    [L.campaign, data.utm_campaign],
-    [L.content, data.utm_content],
-    [L.term, data.utm_term],
-    [L.referrer, data.referrer],
-    [L.landed, data.landing_path],
-  ];
-  const attributionBlock = data.utm_source
-    ? `<h3 style="color: #B8860B; margin-top: 24px;">${heBooking.email.attributionTitle}</h3>
-  <table style="width:100%; border-collapse: collapse;">
-    ${attribution.filter(([, v]) => v).map(([l, v]) => row(l, e(v))).join("\n    ")}
-  </table>`
-    : "";
-
   return `
 <div dir="rtl" style="font-family: sans-serif; max-width: 600px; color: #222; text-align: right;">
   <h2 style="color: #B8860B; margin-bottom: 4px;">${heBooking.email.title}</h2>
@@ -276,8 +258,6 @@ export function buildHebrewEmailHtml(data: Enquiry, agent: Agent, now: Date = ne
     ${row(L.eventLocation, opt(data.eventLocation))}
     ${row(L.audienceSize, opt(data.audienceSize))}
   </table>
-
-  ${attributionBlock}
 
   ${data.message ? `<div style="margin-top: 20px;"><p style="color: #666; margin-bottom: 6px;">${L.message}</p><p style="background: #f9f9f9; padding: 12px; border-radius: 6px; margin: 0; white-space: pre-wrap;">${e(data.message)}</p></div>` : ""}
 

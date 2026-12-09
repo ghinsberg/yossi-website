@@ -217,9 +217,9 @@ describe("subjectFor, Hebrew", () => {
     const d = ok({ ...heReq, name: "a\r\nBcc: x@y.com", organisation: "b\nc", utm_source: "li\r\nx" }).data;
     expect(subjectFor("he", d, A("rafi"))).not.toMatch(/[\r\n]/);
   });
-  it("adds the channel prefix after the agent prefix when utm_source is set", () => {
+  it("adds no channel prefix even when utm_source is sent", () => {
     const d = ok({ ...heReq, utm_source: "linkedin" }).data;
-    expect(subjectFor("he", d, A("gilat"))).toMatch(/^\[IL\] \[GILAT\] \[LINKEDIN\] /);
+    expect(subjectFor("he", d, A("gilat"))).toMatch(/^\[IL\] \[GILAT\] (?!\[LINKEDIN\])/);
   });
   it("separates label and sender with \" | \", no em dash", () => {
     const s = subjectFor("he", ok(heReq).data, A("rafi"));
@@ -263,11 +263,17 @@ describe("Hebrew email html", () => {
     expect(html).toContain("דנה &quot;ד&quot;");
   });
 
-  it("escapes attribution fields", () => {
-    const d = ok({ ...heReq, utm_source: "<x>", utm_medium: "m&m", referrer: '"><a>', landing_path: "/p?<q>" }).data;
+  it("drops attribution fields: none reach the data, the subject or the email body", () => {
+    const sent = { utm_source: "linkedinX", utm_medium: "mediumX", utm_campaign: "campX", utm_content: "contX", utm_term: "termX", referrer: "https://ref.example/", landing_path: "/landX" };
+    const d = ok({ ...heReq, ...sent }).data;
     const html = buildHebrewEmailHtml(d, A("rafi"), now);
-    expect(html).not.toMatch(/<x>|<a>|<q>/);
-    expect(html).toContain("&lt;x&gt;");
+    const subject = subjectFor("he", d, A("rafi"));
+    for (const k of Object.keys(sent)) expect(d).not.toHaveProperty(k);
+    for (const v of Object.values(sent)) {
+      expect(html).not.toContain(v);
+      expect(subject).not.toContain(v.toUpperCase());
+    }
+    expect(html).not.toContain(heBooking.email.attributionTitle);
   });
 
   it("uses the Hebrew labels from data/he/booking.ts and the resolved agent's Hebrew name", () => {

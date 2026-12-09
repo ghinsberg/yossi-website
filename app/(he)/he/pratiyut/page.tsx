@@ -22,7 +22,7 @@ export default function Page() {
       <section className="mt-12">
         <h2 className={h2}>{p.formTitle}</h2>
         <ul className={list}>
-          {p.form.map((m) => (
+          {p.form.filter((l) => l.trim() !== "").map((m) => (
             <li key={m}>{m}</li>
           ))}
         </ul>

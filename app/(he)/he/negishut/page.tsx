@@ -19,7 +19,7 @@ export default function Page() {
       <section className="mt-12">
         <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text">{p.measuresTitle}</h2>
         <ul className="mt-4 list-disc ps-6 space-y-2 text-lg leading-relaxed text-brand-text-secondary">
-          {p.measures.map((m) => (
+          {p.measures.filter((l) => l.trim() !== "").map((m) => (
             <li key={m}>{m}</li>
           ))}
         </ul>
