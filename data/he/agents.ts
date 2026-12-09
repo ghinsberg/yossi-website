@@ -16,7 +16,8 @@ export type Agent = {
   /**
    * One line for the chat only (lib/he/chat.ts), never shown on a page. Built
    * from the agent's own website, read 2026-12-09. Keep the two the same length
-   * and kind of fact, so the chat leans toward neither.
+   * and kind of fact, so the chat leans toward neither. No founding years
+   * (owner, 2026-12-09, "take years out"): they let visitors rank the two.
    */
   about: string;
 };
@@ -47,7 +48,7 @@ export const agents: Agent[] = [
     whatsapp: "972544583408",
     // rafiagiv.co.il: "סוכן טאלנטים ומנהל מרצים", "מאז 2000". The year was
     // confirmed by the owner on 2026-12-09 ("Yes, 2000").
-    about: draft("סוכן טאלנטים ומנהל מרצים, פועל מאז שנת 2000. מייצג מרצים לצד ספורטאים, שחקנים ויוצרי תוכן."),
+    about: draft("סוכן טאלנטים ומנהל מרצים. מייצג מרצים לצד ספורטאים, שחקנים ויוצרי תוכן."),
   },
   {
     tag: "gilat",
@@ -61,7 +62,7 @@ export const agents: Agent[] = [
     whatsapp: "972529066775",
     // gilataviv.co.il/about: founded 1999. Her "5,000 organisations" figure is
     // left out on purpose: the other agent has no matching number.
-    about: draft("סוכנות מרצים שפועלת מאז 1999. מחברת בין ארגונים למרצים: הרצאות, סדנאות, מופעים והנחיית כנסים."),
+    about: draft("סוכנות מרצים. מחברת בין ארגונים למרצים: הרצאות, סדנאות, מופעים והנחיית כנסים."),
   },
 ];
 
