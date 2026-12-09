@@ -10,7 +10,7 @@ type Turn = { role: "user" | "assistant"; content: string };
 const AVATAR = "/images/yossi/yossi-ai-avatar.png";
 const MAX_QUESTION = 400;
 
-// The Hebrew text chat with Yossi.ai: a gold portrait button in the corner that opens a small
+// The Hebrew text chat with Yossi.ai: a gold portrait button in the right-hand corner, where a Hebrew reader starts (owner, 2026-12-10), that opens a small
 // written conversation. No voice (owner, 2026-12-09). Questions go to /api/he-chat.
 export default function HeChat() {
   const c = heChat;
@@ -72,7 +72,7 @@ export default function HeChat() {
         aria-label={open ? c.closeLabel : c.openLabel}
         aria-expanded={open}
         aria-controls="he-chat"
-        className="fixed z-50 end-4 bottom-[5.25rem] lg:end-6 lg:bottom-6 w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden ring-2 ring-brand-gold shadow-[0_0_24px_rgb(176_138_48/0.35)] transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold cursor-pointer"
+        className="fixed z-50 start-4 bottom-[5.25rem] lg:start-6 lg:bottom-6 w-14 h-14 lg:w-16 lg:h-16 rounded-full overflow-hidden ring-2 ring-brand-gold shadow-[0_0_24px_rgb(176_138_48/0.35)] transition hover:scale-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold cursor-pointer"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={AVATAR} alt="" className="w-full h-full object-cover" />
@@ -86,7 +86,7 @@ export default function HeChat() {
           onKeyDown={(e) => {
             if (e.key === "Escape") close();
           }}
-          className="fixed z-50 end-4 lg:end-6 bottom-[9.5rem] lg:bottom-28 w-[min(24rem,calc(100vw-2rem))] h-[min(32rem,calc(100dvh-13rem))] flex flex-col rounded-2xl overflow-hidden bg-brand-bg border border-brand-gold/40 shadow-2xl"
+          className="fixed z-50 start-4 lg:start-6 bottom-[9.5rem] lg:bottom-28 w-[min(24rem,calc(100vw-2rem))] h-[min(32rem,calc(100dvh-13rem))] flex flex-col rounded-2xl overflow-hidden bg-brand-bg border border-brand-gold/40 shadow-2xl"
         >
           <header className="flex items-center gap-3 px-4 py-3 bg-brand-surface/60 border-b border-white/10">
             {/* eslint-disable-next-line @next/next/no-img-element */}
