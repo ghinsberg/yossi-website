@@ -82,6 +82,24 @@ export const heIsraelMedia: HeIsraelMediaItem[] = [
     url: "https://www.ynet.co.il/articles/0,7340,L-4023042,00.html",
     publishedHeadline: true,
   },
+  // Added at the owner's request, 2026-12-09, after the existing rows so their
+  // positions (which tests and saved edits rely on) do not move. He named them from memory as
+  // "the biology of winners" and "Yehudit Herskovitz, think right"; the shows'
+  // own pages give the names below. Episode titles copied exactly as published.
+  {
+    outlet: draft("הביולוגיה של הווינרים, הפודקאסט של איתן עזריה"),
+    title: draft("פרק 39: מהישרדות לחוסן – יוסי גינסברג על פיתוח מסוגלות ואומץ בעולם החדש"),
+    url: "https://eitanazaria.co.il/podcast039/",
+    year: 2020,
+    publishedHeadline: true,
+  },
+  {
+    outlet: draft("חושבים טוב, הפודקאסט של יהודית כץ"),
+    title: draft(`פרק 40 - יוסי גינסברג ("בחזרה מטואיצ'י") על מסוגלות עצמית והרצון לחיות`),
+    url: "https://www.youtube.com/watch?v=pzG_HBH6otI",
+    year: 2018,
+    publishedHeadline: true,
+  },
 ];
 
 export const heMediaPage = {

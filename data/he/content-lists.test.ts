@@ -169,11 +169,18 @@ describe("media", () => {
   it("Israeli items: the confirmed podcast and the two ynet headlines with their links (the second held back, blank)", () => {
     expect(heIsraelMedia[2].title).toBe("");
     expect(heIsraelMedia[0].title).toBe("פרק בהשתתפות יוסי.");
-    expect(heIsraelMedia.map((m) => m.outlet)).toEqual([heIsraelMedia[0].outlet, "ynet", "ynet"]);
+    expect(heIsraelMedia.map((m) => m.outlet)).toEqual([heIsraelMedia[0].outlet, "ynet", "ynet", heIsraelMedia[3].outlet, heIsraelMedia[4].outlet]);
     expect(heIsraelMedia.filter((m) => m.url).map((m) => m.url)).toEqual([
       "https://www.ynet.co.il/articles/0,7340,L-5124308,00.html",
       "https://www.ynet.co.il/articles/0,7340,L-4023042,00.html",
+      "https://eitanazaria.co.il/podcast039/",
+      "https://www.youtube.com/watch?v=pzG_HBH6otI",
     ]);
+    // The two podcasts he asked for on 2026-12-09, under the shows' own names.
+    expect(heIsraelMedia[3].outlet).toContain("הביולוגיה של הווינרים");
+    expect(heIsraelMedia[3].year).toBe(2020);
+    expect(heIsraelMedia[4].outlet).toContain("חושבים טוב");
+    expect(heIsraelMedia[4].year).toBe(2018);
     // ynet items: no year is known; only a published headline, nothing else.
     for (const m of heIsraelMedia.filter((x) => x.outlet === "ynet")) {
       expect(m.year).toBeUndefined();
@@ -255,9 +262,9 @@ describe("the film", () => {
     expect(stray).toEqual([]);
     expect(heStory.book.film).not.toContain(PLACEHOLDER_MARK);
   });
-  it("exempts only published headlines shown on the site, now one", () => {
-    expect(headlines.size).toBe(1);
-    expect([...headlines]).toEqual([heIsraelMedia[1].title]);
+  it("exempts only published headlines shown on the site, now three", () => {
+    expect(headlines.size).toBe(3);
+    expect([...headlines]).toEqual([heIsraelMedia[1].title, heIsraelMedia[3].title, heIsraelMedia[4].title]);
     expect(heIsraelMedia[1].url).toBe("https://www.ynet.co.il/articles/0,7340,L-5124308,00.html");
     for (const h of headlines) expect(heMedia.map((m) => m.title)).not.toContain(h);
   });

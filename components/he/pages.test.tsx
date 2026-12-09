@@ -102,11 +102,11 @@ describe("pages with content", () => {
     const html = renderToStaticMarkup(<TikshoretPage />);
     expect(count(html, "<h1")).toBe(1);
     expect(html).not.toContain("data-placeholder");
-    // Three items are kept in the data (keys and order fixed); the second ynet
+    // Five items are kept in the data (keys and order fixed); the second ynet
     // item is blanked (held back) and renders nothing at all, not even its link.
-    expect(heIsraelMedia.length).toBe(3);
+    expect(heIsraelMedia.length).toBe(5);
     const shown = heIsraelMedia.filter((m) => m.title);
-    expect(shown).toHaveLength(2);
+    expect(shown).toHaveLength(4);
     expect(html.indexOf(heMediaPage.israelTitle)).toBeLessThan(html.indexOf(heMediaPage.worldTitle));
     for (const m of heMedia) expect(html).toContain(`href="${m.url}"`);
     for (const m of shown) if (m.url) expect(html).toContain(`href="${m.url}"`);
