@@ -8,7 +8,6 @@ import StructuredData from "@/components/StructuredData";
 import ChatbotMount from "@/components/ui/ChatbotMount";
 import SocialStrip from "@/components/ui/SocialStrip";
 import Analytics from "@/components/Analytics";
-import Contentsquare from "@/components/Contentsquare";
 import MetaPixel from "@/components/MetaPixel";
 import Preloader from "@/components/Preloader";
 
@@ -114,7 +113,6 @@ export default function RootLayout({
         <Preloader />
         <Analytics />
         <MetaPixel />
-        <Contentsquare />
         <StructuredData />
         <Header />
         <main className="pb-16 md:pb-0">{children}</main>
