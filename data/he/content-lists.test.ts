@@ -317,7 +317,8 @@ describe("media additions (2026-11-30)", () => {
   it("book covers exist and are captioned as non-Hebrew editions", () => {
     for (const b of heMediaPage.books) {
       expect(existsSync(`public${b.cover}`), b.cover).toBe(true);
-      expect(b.coverCaption).toMatch(/בינלאומית|באנגלית/);
+      // Captions blanked at the owner's instruction, 2026-12-09.
+      expect(b.coverCaption).toBe("");
     }
   });
 });

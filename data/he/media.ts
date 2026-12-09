@@ -129,7 +129,8 @@ export const heMediaPage = {
       coverWidth: 660,
       coverHeight: 1042,
       coverAlt: ok("כריכת המהדורה הבינלאומית, Jungle: דניאל רדקליף מזוקן ורטוב בג'ונגל, ומעליו שם הספר באותיות גדולות"),
-      coverCaption: ok("כריכת המהדורה הבינלאומית, Jungle"),
+      // Blanked at the owner's instruction, 2026-12-09 ("omit both"). A blank caption renders nothing.
+      coverCaption: "",
     },
     {
       title: ok("תשעת חוקי הג'ונגל"),
@@ -139,7 +140,8 @@ export const heMediaPage = {
       coverWidth: 529,
       coverHeight: 597,
       coverAlt: ok("כריכה שחורה של Laws of the Jungle, עם השם באותיות בהירות וסימני שריטה זהובים"),
-      coverCaption: ok("כריכת המהדורה באנגלית"),
+      // Blanked at the owner's instruction, 2026-12-09 ("omit both"). A blank caption renders nothing.
+      coverCaption: "",
     },
   ],
   filmTitle: ok("הסרט"),
@@ -168,4 +170,14 @@ export const heMediaPage = {
     { label: "Spotify", url: "https://open.spotify.com/track/5itX3vGLG1W2Ym8kEbisEB" },
     { label: "Apple Music", url: "https://music.apple.com/au/album/mr-sleep-and-the-flying-green-toad/275222572" },
   ],
+  // Owner, 2026-12-09: "my other album can be heard on the laws of the jungle
+  // page - this is also the name of the album". Facts from the English /laws
+  // page: nine original scores, one per law. No year or musicians are stated
+  // there, so none are claimed. It is not on streaming services.
+  lawsAlbum: {
+    titleEn: "Laws of the Jungle",
+    body: draft("האלבום השני נושא את שם הספר: תשע יצירות מקוריות, אחת לכל חוק. אפשר להאזין לו בעמוד Laws of the Jungle, באתר באנגלית."),
+    linkLabel: draft("להאזנה בעמוד Laws of the Jungle"),
+    url: "https://yossighinsberg.com/laws",
+  },
 };

@@ -97,7 +97,9 @@ export default function Page() {
                   sizes="12rem"
                   className="w-full h-auto rounded-lg"
                 />
-                <figcaption className="mt-2 text-xs text-brand-text-secondary"><HeText>{b.coverCaption}</HeText></figcaption>
+                {b.coverCaption && (
+                  <figcaption className="mt-2 text-xs text-brand-text-secondary"><HeText>{b.coverCaption}</HeText></figcaption>
+                )}
               </figure>
               <h3 className="mt-4 text-xl font-heading font-bold text-brand-text">{b.title}</h3>
               <p className="mt-1 text-sm text-brand-text-secondary"><bdi lang="en">{b.titleEn}</bdi></p>
@@ -120,6 +122,19 @@ export default function Page() {
             </a>
           ))}
         </p>
+        {p.lawsAlbum.body && (
+          <>
+            <p className="mt-10 text-lg font-semibold text-brand-text">
+              <bdi lang="en">{p.lawsAlbum.titleEn}</bdi>
+            </p>
+            <p className="mt-2 text-lg leading-relaxed text-brand-text-secondary"><HeText>{p.lawsAlbum.body}</HeText></p>
+            <p className="mt-4">
+              <a href={p.lawsAlbum.url} className={link} rel="noopener">
+                <HeText>{p.lawsAlbum.linkLabel}</HeText>
+              </a>
+            </p>
+          </>
+        )}
       </section>
 
       <section className="mt-16">
