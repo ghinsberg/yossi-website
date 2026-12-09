@@ -330,8 +330,8 @@ const byName = (name: string): HeEndorsement => {
   return e;
 };
 
-// Home page (owner, 2026-12-10): the Jeunesse endorsement stands still, first thing seen;
-// under it five short ones take turns. Kerry McWhinnie and Gilbert Enoka are his picks;
+// Home page (owner, 2026-12-10): one box. The Jeunesse endorsement is seen first, then five
+// short ones take their turns in its place. Kerry McWhinnie and Gilbert Enoka are his picks;
 // the other three are placeholders until he names his own.
 export const heFeaturedEndorsement: HeEndorsement = byName("Rachel McVinish");
 export const heRotatingEndorsements: HeEndorsement[] = [

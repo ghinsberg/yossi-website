@@ -5,7 +5,6 @@ import Button from "@/components/ui/Button";
 import HeLogoWall from "@/components/he/HeLogoWall";
 import HeReelVideo from "@/components/he/HeReelVideo";
 import HeText from "@/components/he/HeText";
-import { EndorsementFigure } from "@/components/he/EndorsementList";
 import { heHome, heProofClientNames, heExtraClients } from "@/data/he/home";
 import { heKeynotes } from "@/data/he/keynotes";
 import { heFeaturedEndorsement, heRotatingEndorsements, heEndorsementsPage } from "@/data/he/endorsements";
@@ -128,16 +127,13 @@ export default function HeHome() {
       <section className="py-16 md:py-20">
         <div className="max-w-3xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text mb-6">{h.endorsement.title}</h2>
-          <EndorsementFigure e={heFeaturedEndorsement} translatedNote={heEndorsementsPage.translatedNote} />
-          {/* Under the still one, five short ones take turns (owner, 2026-12-10). */}
-          <div className="mt-6">
-            <EndorsementRotator
-              items={heRotatingEndorsements}
-              translatedNote={heEndorsementsPage.translatedNote}
-              label={heEndorsementsPage.rotationLabel}
-              dotLabel={heEndorsementsPage.rotationDot}
-            />
-          </div>
+          {/* One box: the Jeunesse endorsement is seen first, then the five short ones take their turns in its place (owner, 2026-12-10). */}
+          <EndorsementRotator
+            items={[heFeaturedEndorsement, ...heRotatingEndorsements]}
+            translatedNote={heEndorsementsPage.translatedNote}
+            label={heEndorsementsPage.rotationLabel}
+            dotLabel={heEndorsementsPage.rotationDot}
+          />
           <div className="mt-6">
             <Button variant="outline" href={h.endorsement.href}>
               {h.endorsement.cta}
