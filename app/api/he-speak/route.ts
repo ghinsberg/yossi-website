@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import { HE_VOICE_ID, HE_VOICE_MODEL, SPEECH_MAX_CHARS, isSignedReply } from "@/lib/he/speech";
+import { HE_VOICE_ID, HE_VOICE_MODEL, SPEECH_MAX_CHARS, allowSpeech, isSignedReply } from "@/lib/he/speech";
 
-// Reads one chat reply aloud in Yossi's Hebrew voice. Only text signed by /api/he-chat is spoken,
-// so nobody can use this address to have the voice say something else or to run up the bill.
+// Reads one chat reply aloud in Yossi's Hebrew voice. Only text /api/he-chat signed in the last
+// half hour is spoken, and one address gets a limited number of readings.
 export async function POST(request: NextRequest) {
   const apiKey = process.env.ELEVENLABS_API_KEY;
   if (!apiKey) return NextResponse.json({ error: "Speech unavailable" }, { status: 503 });
@@ -18,6 +18,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Invalid request" }, { status: 400 });
   }
   if (!isSignedReply(text, voice, apiKey)) return NextResponse.json({ error: "Invalid request" }, { status: 403 });
+  const who = request.headers.get("x-real-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0].trim() ?? "unknown";
+  if (!allowSpeech(who)) return NextResponse.json({ error: "Too many requests" }, { status: 429 });
 
   try {
     const res = await fetch(

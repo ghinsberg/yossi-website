@@ -6,17 +6,62 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 export const HE_VOICE_ID = "kRIU7ItqfwbiaDi9RdDQ";
 export const HE_VOICE_MODEL = "eleven_v4";
 export const SPEECH_MAX_CHARS = 700;
+/** A reply can be listened to for this long after it was written. */
+export const SPEECH_TTL_MS = 30 * 60 * 1000;
 
-// Speech costs money per character, so the speech route only reads out text this site's own chat
-// route produced. The chat route signs each reply; the speech route checks the signature.
-const signingKey = (apiKey: string) => createHmac("sha256", apiKey).update("he-speech-v1").digest();
+// This is a real person's voice, and speech costs money per character. So the speech route only
+// reads out text this site's own chat route produced, recently: the chat route signs each reply
+// together with the time, and the speech route checks both.
+const signingKey = (apiKey: string) => createHmac("sha256", apiKey).update("he-speech-v2").digest();
+const mac = (text: string, issuedAt: number, apiKey: string) =>
+  createHmac("sha256", signingKey(apiKey)).update(`${issuedAt}\n${text}`).digest("hex");
 
-export function signReply(text: string, apiKey: string): string {
-  return createHmac("sha256", signingKey(apiKey)).update(text).digest("hex");
+export function signReply(text: string, apiKey: string, now = Date.now()): string {
+  return `${now}.${mac(text, now, apiKey)}`;
 }
 
-export function isSignedReply(text: string, signature: string, apiKey: string): boolean {
-  if (!/^[0-9a-f]{64}$/.test(signature)) return false;
-  const want = Buffer.from(signReply(text, apiKey), "hex");
-  return timingSafeEqual(want, Buffer.from(signature, "hex"));
+export function isSignedReply(text: string, signature: string, apiKey: string, now = Date.now()): boolean {
+  const m = /^(\d{13})\.([0-9a-f]{64})$/.exec(signature);
+  if (!m) return false;
+  const issuedAt = Number(m[1]);
+  if (issuedAt > now + 60_000 || now - issuedAt > SPEECH_TTL_MS) return false;
+  return timingSafeEqual(Buffer.from(mac(text, issuedAt, apiKey), "hex"), Buffer.from(m[2], "hex"));
+}
+
+const words = (s: string) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
+/**
+ * Whether a reply may be spoken in Yossi's voice. A visitor can try to steer the chat into
+ * repeating their own sentence so as to get it in his voice, so a reply is refused when it is not
+ * plainly Hebrew, or when it repeats five words in a row of anything the visitor supplied.
+ */
+export function isSpeakable(reply: string, visitorTexts: readonly string[]): boolean {
+  if (reply.length === 0 || reply.length > SPEECH_MAX_CHARS) return false;
+  const letters = reply.match(/\p{L}/gu) ?? [];
+  const hebrew = letters.filter((ch) => /[\u0590-\u05FF]/.test(ch)).length;
+  if (letters.length === 0 || hebrew / letters.length < 0.85) return false;
+  const said = ` ${words(reply).join(" ")} `;
+  for (const t of visitorTexts) {
+    const w = words(t);
+    for (let i = 0; i + 5 <= w.length; i++) {
+      if (said.includes(` ${w.slice(i, i + 5).join(" ")} `)) return false;
+    }
+  }
+  return true;
+}
+
+// A brake on one address asking for speech over and over. It lives in the memory of one server
+// instance, so it slows abuse down and does not stop it: before launch the site needs a proper
+// limit at the host (see docs/plans/2026-11-23-hebrew-site-implementation.md).
+const recent = new Map<string, number[]>();
+export function allowSpeech(who: string, now = Date.now(), max = 12, windowMs = 10 * 60 * 1000): boolean {
+  const times = (recent.get(who) ?? []).filter((t) => now - t < windowMs);
+  if (times.length >= max) {
+    recent.set(who, times);
+    return false;
+  }
+  times.push(now);
+  recent.set(who, times);
+  if (recent.size > 5000) recent.clear();
+  return true;
 }

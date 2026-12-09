@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { heKeynotes } from "@/data/he/keynotes";
-import { SPEECH_MAX_CHARS, signReply } from "@/lib/he/speech";
+import { isSpeakable, signReply } from "@/lib/he/speech";
 import { buildChatMessage, cleanChatReply, parseChatRequest } from "@/lib/he/chat";
 
 // The Hebrew text chat goes through the site: the chat server only accepts browsers on the English
@@ -36,7 +36,10 @@ export async function POST(request: NextRequest) {
     const reply = cleanChatReply(data.response);
     // With a speech key set, the reply carries a signature that lets /api/he-speak read it aloud.
     const key = process.env.ELEVENLABS_API_KEY;
-    const voice = key && reply.length <= SPEECH_MAX_CHARS ? signReply(reply, key) : undefined;
+    // Everything the visitor supplied, the history included, counts as theirs: a reply that repeats
+    // it is not put in his voice.
+    const theirs = [parsed.question, ...parsed.history.map((t) => t.content)];
+    const voice = key && isSpeakable(reply, theirs) ? signReply(reply, key) : undefined;
     return NextResponse.json({ reply, voice });
   } catch (err) {
     console.error("he-chat:", err);
