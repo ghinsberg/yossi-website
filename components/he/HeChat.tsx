@@ -330,10 +330,10 @@ export default function HeChat() {
                   onChange={(e) => setText(e.target.value)}
                   maxLength={MAX_QUESTION}
                   aria-label={c.inputLabel}
-                  placeholder={hearing ? c.micHearing : c.placeholder}
+                  placeholder={hearing ? c.micHearing : canHear ? c.placeholderMic : c.placeholder}
                   autoComplete="off"
                   enterKeyHint="send"
-                  className={`w-full rounded-full bg-brand-surface/70 border px-4 py-2.5 ${canHear ? "pl-12" : ""} ${hearing ? "border-brand-gold" : "border-white/15"} text-base text-brand-text placeholder:text-brand-text-secondary/70 focus:outline-none focus:border-brand-gold`}
+                  className={`w-full rounded-full bg-brand-surface/70 border px-4 py-2.5 ${canHear ? "pl-12" : ""} ${hearing ? "border-brand-gold" : "border-white/15"} text-base text-brand-text placeholder:text-brand-text-secondary/70 ${canHear && !hearing ? "placeholder:text-xs" : ""} focus:outline-none focus:border-brand-gold`}
                 />
                 {/* The microphone sits at the left end of the box whichever way the typed text runs, and the box keeps room for it. */}
                 {canHear ? (

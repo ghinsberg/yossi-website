@@ -23,6 +23,8 @@ export const heChat = {
   listenLoading: draft("רגע"),
   listenStop: draft("לעצור"),
   // The microphone inside the text box: ask by speaking, and the answer is spoken back (owner, 2026-12-10).
+  // What the empty text box says when the microphone is there (owner's words, 2026-12-10).
+  placeholderMic: draft("כתבו כאן או לחצו על המיקרופון ודברו"),
   micStart: draft("לשאול בקול"),
   micStop: draft("לסיים להקשיב"),
   micHearing: draft("מקשיב, דברו"),
