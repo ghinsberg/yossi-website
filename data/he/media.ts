@@ -100,6 +100,17 @@ export const heIsraelMedia: HeIsraelMediaItem[] = [
     year: 2018,
     publishedHeadline: true,
   },
+  // Added at the owner's request, 2026-12-09. He remembered it as "בחזרה
+  // לטואיצ'י" on Channel 12 in 2016 or 2017; Mako's own pages (09.06.17) call
+  // it "החזרה לטואיצ'י", a film by Nesli Barda, shown after "עובדה". Keshet
+  // was on Channel 2 then, so the channel number is left out. The link is
+  // Mako's page with a clip; the full film was not found online.
+  {
+    outlet: draft("קשת, סרט תיעודי של נסלי ברדה"),
+    title: draft("החזרה לטואיצ'י. יוסי חוזר אל הג'ונגל שבו אבד, יחד עם נסלי ברדה."),
+    url: "https://www.mako.co.il/tv-doco/Article-e0c5920e34b8c51006.htm",
+    year: 2017,
+  },
 ];
 
 export const heMediaPage = {

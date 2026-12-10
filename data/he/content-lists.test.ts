@@ -169,13 +169,17 @@ describe("media", () => {
   it("Israeli items: the confirmed podcast and the two ynet headlines with their links (the second held back, blank)", () => {
     expect(heIsraelMedia[2].title).toBe("");
     expect(heIsraelMedia[0].title).toBe("פרק בהשתתפות יוסי.");
-    expect(heIsraelMedia.map((m) => m.outlet)).toEqual([heIsraelMedia[0].outlet, "ynet", "ynet", heIsraelMedia[3].outlet, heIsraelMedia[4].outlet]);
+    expect(heIsraelMedia.map((m) => m.outlet)).toEqual([heIsraelMedia[0].outlet, "ynet", "ynet", heIsraelMedia[3].outlet, heIsraelMedia[4].outlet, heIsraelMedia[5].outlet]);
     expect(heIsraelMedia.filter((m) => m.url).map((m) => m.url)).toEqual([
       "https://www.ynet.co.il/articles/0,7340,L-5124308,00.html",
       "https://www.ynet.co.il/articles/0,7340,L-4023042,00.html",
       "https://eitanazaria.co.il/podcast039/",
       "https://www.youtube.com/watch?v=pzG_HBH6otI",
+      "https://www.mako.co.il/tv-doco/Article-e0c5920e34b8c51006.htm",
     ]);
+    // The Keshet documentary, under the title Mako gives it.
+    expect(heIsraelMedia[5].title).toContain("החזרה לטואיצ'י");
+    expect(heIsraelMedia[5].year).toBe(2017);
     // The two podcasts he asked for on 2026-12-09, under the shows' own names.
     expect(heIsraelMedia[3].outlet).toContain("הביולוגיה של הווינרים");
     expect(heIsraelMedia[3].year).toBe(2020);
