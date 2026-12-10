@@ -18,7 +18,13 @@ export const metadata: Metadata = {
 const h2 = "text-2xl md:text-3xl font-heading font-bold text-brand-text";
 const link = "font-semibold text-brand-gold underline underline-offset-4 hover:text-brand-text";
 // An item whose title is "" is held back: it renders nothing, not even its link.
-const israelMedia = heIsraelMedia.filter((m) => m.title.trim() !== "");
+// Dated items first, newest on top, so the podcasts sit together; undated
+// items keep their order after them. The data order itself is not touched.
+const israelMedia = heIsraelMedia
+  .filter((m) => m.title.trim() !== "")
+  .map((m, i) => ({ m, i }))
+  .sort((a, b) => (b.m.year ?? 0) - (a.m.year ?? 0) || a.i - b.i)
+  .map(({ m }) => m);
 
 export default function Page() {
   return (
