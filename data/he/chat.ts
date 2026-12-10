@@ -28,6 +28,9 @@ export const heChat = {
   micStart: draft("לשאול בקול"),
   micStop: draft("לסיים להקשיב"),
   micHearing: draft("מקשיב, דברו"),
+  // Shown when the microphone cannot be used, so a failed tap is never silent (iPhone report, 2026-12-10).
+  micBlocked: draft("המיקרופון לא זמין בדפדפן הזה. אפשר לאשר אותו בהגדרות, או לכתוב את השאלה."),
+  micFailed: draft("לא שמעתי. נסו שוב, או כתבו את השאלה."),
   error: draft("לא הצלחתי לענות כרגע. נסו שוב בעוד רגע."),
   bookingCta: draft("לטופס ההזמנה"),
 };

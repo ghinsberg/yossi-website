@@ -20,9 +20,10 @@ type Recognition = {
   interimResults: boolean;
   continuous: boolean;
   onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((e: { error?: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
+  stop: () => void;
   abort: () => void;
 };
 
@@ -144,6 +145,8 @@ export default function HeChat() {
   // cannot, the microphone is not shown). A spoken question gets a spoken answer.
   const [canHear, setCanHear] = useState(false);
   const [hearing, setHearing] = useState(false);
+  // Why the microphone did not work, said on the page: a failed tap is never silent.
+  const [micNote, setMicNote] = useState<"" | "blocked" | "failed">("");
   const recognition = useRef<Recognition | null>(null);
   const opened = useRef<HTMLAudioElement | null>(null);
   useEffect(() => {
@@ -161,6 +164,7 @@ export default function HeChat() {
     if (hearing) return stopHearing();
     if (busy) return;
     stopSpeaking();
+    setMicNote("");
     const w = window as unknown as { SpeechRecognition?: new () => Recognition; webkitSpeechRecognition?: new () => Recognition };
     const Maker = w.SpeechRecognition ?? w.webkitSpeechRecognition;
     if (!Maker) return;
@@ -173,19 +177,47 @@ export default function HeChat() {
     r.interimResults = true;
     r.continuous = false;
     let heard = "";
+    let note: "" | "blocked" | "failed" = "";
+    // Phones do not always notice that the speaker has finished, so the chat decides: two
+    // seconds of quiet after the last word, or eight seconds with nothing heard at all.
+    let quiet: ReturnType<typeof setTimeout> | undefined;
+    const wait = (ms: number) => {
+      clearTimeout(quiet);
+      quiet = setTimeout(() => {
+        try {
+          r.stop();
+        } catch {}
+      }, ms);
+    };
     r.onresult = (e) => {
       heard = Array.from(e.results, (x) => x[0].transcript).join(" ").slice(0, MAX_QUESTION);
       setText(heard);
+      wait(2000);
     };
-    r.onerror = () => stopHearing();
+    r.onerror = (e) => {
+      const code = e?.error ?? "";
+      if (code === "aborted") return;
+      note = code === "not-allowed" || code === "service-not-allowed" || code === "audio-capture" || code === "language-not-supported" ? "blocked" : "failed";
+    };
     r.onend = () => {
+      clearTimeout(quiet);
+      // The visitor pressing the button again is not a failure.
+      const stoppedByVisitor = recognition.current !== r;
       recognition.current = null;
       setHearing(false);
       if (heard.trim() !== "") void ask(heard, true);
+      else if (note !== "" || !stoppedByVisitor) setMicNote(note || "failed");
     };
     recognition.current = r;
     setHearing(true);
-    r.start();
+    try {
+      r.start();
+      wait(8000);
+    } catch {
+      recognition.current = null;
+      setHearing(false);
+      setMicNote("failed");
+    }
   };
 
   const ask = async (question: string, spoken = false) => {
@@ -311,6 +343,7 @@ export default function HeChat() {
             )}
             {busy ? <p className="justify-self-start text-sm text-brand-text-secondary animate-pulse">{c.thinking}…</p> : null}
             {failed ? <p role="alert" className="justify-self-start text-sm text-red-300">{c.error}</p> : null}
+            {micNote ? <p role="alert" className="justify-self-start text-sm text-red-300">{micNote === "blocked" ? c.micBlocked : c.micFailed}</p> : null}
           </div>
 
           <div className="border-t border-white/10 px-3 pt-3 pb-2.5">
