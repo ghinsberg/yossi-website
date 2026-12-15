@@ -2184,4 +2184,160 @@ You only open the conference once. The first thirty minutes are worth the planni
 
 To talk about a keynote for your event, get in touch through this site or contact the regional bureau representatives listed on the booking page. Every enquiry receives a tailored proposal within 48 hours.`,
   },
+  {
+    slug: "keynote-speaker-contract-checklist",
+    title: "Keynote Speaker Contract: What to Include Before You Sign",
+    date: "2026-12-15",
+    readTime: "8 min read",
+    category: "Event Planning",
+    excerpt:
+      "A speaker agreement settles what happens when plans change. Here is a plain checklist of what to cover, from fees and travel to recording rights and cancellation, before you sign.",
+    keywords: [
+      "keynote speaker contract",
+      "speaker agreement checklist",
+      "what to include in a speaker contract",
+      "booking a keynote speaker contract",
+      "keynote speaker rider",
+    ],
+    content: `KEYNOTE SPEAKER CONTRACT: WHAT TO INCLUDE BEFORE YOU SIGN
+
+Most event planners have signed a venue contract. Far fewer have written a speaker agreement from scratch. Then a keynote speaker is confirmed, a bureau sends a document, and the question is whether anything is missing.
+
+This guide covers the points a keynote speaker agreement should settle. It is a planning checklist, not legal advice. Have your own legal team or procurement read the final document. But if you know what to look for, you will ask better questions and avoid the surprises that show up two weeks before the event.
+
+WHY THE AGREEMENT MATTERS
+
+A speaker agreement is not a formality. It is the one document that says what happens when something goes wrong. The speaker is delayed. The event moves. The agenda changes. Someone wants the talk recorded. Without clear terms, each of those turns into an argument at the worst possible time.
+
+Most disputes come from things nobody wrote down. A good agreement writes them down early, while everyone is still friendly.
+
+WHO IS ON THE AGREEMENT
+
+Start with the basics. Who is the client, who is the speaker, and is a bureau involved?
+
+If you book through a speaker bureau, the agreement is usually between the client and the bureau, or between all three parties. Check which. Ask who you pay, who receives the fee, and who you call if there is a problem.
+
+Make sure the event name, the company name, and the date are correct. It sounds obvious. Typos in the date and the venue address are more common than you would expect.
+
+THE TALK ITSELF
+
+Write down what you are buying.
+
+Format. A keynote, a keynote with a fireside chat, a workshop, or a half-day or full-day session. Spell out which one.
+
+Length. State the speaking time, not just the slot. A 60 minute keynote is not the same as a 60 minute slot that includes the introduction and the Q&A.
+
+Topic. If you have agreed on a theme or a particular talk, say so. If the speaker will customize the content for your group, note it. This protects you if the talk arrives as a generic version of something delivered last month.
+
+Audience. Give the expected size and who they are. This helps the speaker prepare, and it helps both sides if the audience changes.
+
+Language and location. Note the language of delivery and whether the talk is in person or virtual. Say so clearly if it is a hybrid event.
+
+THE FEE AND WHAT IT COVERS
+
+Money is where unclear wording hurts most. Ask these questions.
+
+What is the fee? Get the exact figure and the currency.
+
+What does it include? Some fees cover everything. Others exclude travel, hotel, ground transport, or meals. Find out which.
+
+How is travel handled? Flights, class of travel, hotel, and transport should be written down. If the speaker is travelling a long way, ask whether travel is billed at cost or included in the fee.
+
+What are the payment terms? A deposit on signing and the balance before or after the event is common. Put the dates in writing.
+
+What about taxes? Ask whether the fee includes tax or withholding, especially when the speaker is crossing a border.
+
+Are there any extra charges? Ask about charges for additional sessions, a longer Q&A, a meet and greet, or a book signing.
+
+The most useful question is also the simplest. If I add up everything I will pay, what is the total?
+
+CANCELLATION AND CHANGES
+
+Events change. Plan for it before it happens.
+
+If you cancel, what do you owe? Many agreements use a sliding scale. The closer to the date, the more of the fee is due.
+
+If the speaker cancels, what happens? A good agreement covers illness and emergencies. It should say whether the speaker will find a replacement, and how quickly you will be told.
+
+If the date moves, what then? Ask what happens if you postpone. Some speakers will transfer the booking to a new date at no cost, within limits. Others will not.
+
+If the event is disrupted by something outside anyone's control, such as severe weather, travel bans, or venue closure, check what the agreement says. Some include a clause for that. Others do not, and it is worth asking.
+
+RECORDING AND USE OF THE TALK
+
+This is one of the most overlooked sections.
+
+Can you record it? Many speakers allow internal recording for the attendees of the event. Others restrict it or charge extra.
+
+Can you share it? Posting a full talk on social media, on your website, or in a public webinar is different from sharing it internally. Ask for permission in writing.
+
+Can you use clips? If you want to cut a short clip for marketing, ask now. Do not assume.
+
+Can the speaker use footage? Speakers often want to use a short clip in their own promotion. Agree on what is fine.
+
+What about slides and handouts? If you plan to share the speaker's slides or notes with attendees, check that it is allowed.
+
+Photography is a related question. Ask whether the speaker is happy to be photographed, and whether the photos can be used afterwards.
+
+TECHNICAL AND STAGE NEEDS
+
+A speaker agreement often includes a technical rider, a list of what the speaker needs to do the job. Read it carefully.
+
+Common items include the type of microphone, the stage layout, a confidence monitor, a clicker, a quiet room before the talk, and a water bottle on stage. Some speakers need a sound check the day before.
+
+If the rider asks for something you cannot provide, say so early. Most speakers will adapt. It is much harder to adapt on the morning of the event.
+
+Also check what the speaker is bringing. If they need to show a video, ask for the file in advance and test it on your system.
+
+TIMING ON THE DAY
+
+Put the practical details in writing.
+
+Arrival time. When does the speaker arrive at the venue, and who meets them?
+
+Sound check. When is it, and how long does it take?
+
+Start and finish time. Specify the exact minute the talk should begin and end.
+
+After the talk. Is the speaker staying for questions, a meal, or a reception? Say whether that is included in the fee.
+
+Contact on the day. Name one person on your team who can be reached by phone, and get a mobile number for the speaker or their representative.
+
+CONFIDENTIALITY AND SENSITIVE TOPICS
+
+If the audience will hear internal news or the event involves confidential material, ask for a confidentiality clause. Speakers who attend a closed event may hear plans, numbers, or names that are not public.
+
+Also tell the speaker about any sensitive subjects. A recent restructure, a hard year, a loss in the team. A good speaker would rather know than guess.
+
+A SHORT CHECKLIST
+
+Before you sign, check that the agreement states:
+
+The parties, the date, the venue, and the event name.
+The format, the length, and the topic.
+The fee, what it includes, and when it is paid.
+Travel and expenses, and who covers them.
+Cancellation and postponement terms for both sides.
+What you may record, share, and reuse.
+The technical needs and the schedule on the day.
+Confidentiality, if it applies.
+
+If any of these are missing, ask. A good speaker or bureau will not mind the questions. It tells them you are organised.
+
+WHERE YOSSI GHINSBERG FITS
+
+Yossi Ghinsberg is a keynote speaker, author, and survivor. In 1981, at age 22, he survived 20 days alone in the Bolivian Amazon rainforest with no food, no fire, and no tools. His memoir Jungle became the 2017 film "Jungle" starring Daniel Radcliffe.
+
+For bookings, the process runs through regional representatives. North America is handled by Michelle Carter at Carter Global Speakers. Europe and Australasia is handled by Michael Arnot at Encore Speakers. Latin America is handled by Marcela Gutiérrez at Lamarch.
+
+He offers a 60 minute keynote, a keynote with a 20 to 30 minute fireside chat, and half-day or full-day workshops. Most engagements fall between USD 30,000 and 50,000, depending on format, location, and travel. Every enquiry receives a tailored proposal within 48 hours. He speaks worldwide and travels from California for North American events.
+
+THE SHORT VERSION
+
+Write down what you are buying, what it costs in total, and what happens if plans change. Settle recording rights and technical needs early. Name the people who will be reachable on the day. Read every line, and ask about anything unclear before you sign.
+
+A clear agreement is not a sign of distrust. It is how both sides make sure the day goes well.
+
+To talk about a keynote for your event, get in touch through this site or contact the regional bureau representatives listed on the booking page.`,
+  },
 ];
