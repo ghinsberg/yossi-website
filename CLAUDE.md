@@ -99,3 +99,7 @@ Mario is the lead agent on this site. Before any changes:
 2. Read docs/plans/ for existing design decisions
 3. Propose a plan before executing
 4. Deploy to preview URL before touching production
+
+## Quarterly content refresh (added 2026-12-16)
+Every quarter, refresh stale blog posts and check facts. Procedure: docs/procedures/quarterly-content-refresh.md
+Only set `updated` on a post when its text really changed. Work on a branch, never main.

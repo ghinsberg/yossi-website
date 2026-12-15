@@ -3,6 +3,7 @@ export interface Post {
   title: string;
   excerpt: string;
   date: string;
+  updated?: string;
   readTime: string;
   category: string;
   keywords: string[];
@@ -246,10 +247,11 @@ Yossi's keynote on Real Survival vs Imaginary Survival addresses exactly this â€
     slug: "laws-of-the-jungle-leadership",
     title: "The Laws of the Jungle: What the Amazon Teaches About Leading People",
     date: "2025-05-22",
+    updated: "2026-12-16",
     readTime: "8 min read",
     category: "Leadership",
     excerpt:
-      "The Amazon is four billion years old. It has already solved the problems organisations are paying consultants to solve. You just have to know where to look.",
+      "The Amazon rainforest is at least 55 million years old. It has already solved the problems organisations are paying consultants to solve. You just have to know where to look.",
     keywords: [
       "laws of the jungle leadership",
       "jungle leadership lessons",
@@ -258,7 +260,7 @@ Yossi's keynote on Real Survival vs Imaginary Survival addresses exactly this â€
     ],
     content: `THE LAWS OF THE JUNGLE: WHAT THE AMAZON TEACHES ABOUT LEADING PEOPLE
 
-The Amazon rainforest is approximately four billion years old. In that time, it has developed systems for managing complexity, resource allocation, crisis response, diversity, and the long-term health of interdependent communities. These systems work. They have been tested against extinction-level events and survived every one of them.
+The Amazon rainforest is at least 55 million years old. In that time, it has developed systems for managing complexity, resource allocation, crisis response, diversity, and the long-term health of interdependent communities. These systems work. They have been tested against extinction-level events and survived every one of them.
 
 Organisations pay consulting firms significant amounts of money to solve problems the Amazon solved before humans existed.
 
@@ -276,9 +278,9 @@ The practical implication is about speed of self-assessment. How frequently does
 
 THE SECOND LAW: DIVERSITY IS STRUCTURAL, NOT DECORATIVE
 
-The Amazon has more species per square kilometre than any other ecosystem on Earth. This is not an accident and it is not a value. It is engineering. The resilience of the whole system depends on no single species becoming indispensable. When one is disrupted, dozens of others can absorb the function.
+The Amazon is arguably the most biodiverse ecosystem on Earth. This is not an accident and it is not a value. It is engineering. The resilience of the whole system depends on no single species becoming indispensable. When one is disrupted, dozens of others can absorb the function.
 
-Organisations that understand this structurally â€” not as a hiring policy but as a design principle â€” are harder to break. The team that fails when one member leaves is a team that was too concentrated in one direction. The organisation whose entire strategy depends on one product line, one geography, or one leader is an organisation that has not yet built the redundancy the Amazon figured out four billion years ago.
+Organisations that understand this structurally â€” not as a hiring policy but as a design principle â€” are harder to break. The team that fails when one member leaves is a team that was too concentrated in one direction. The organisation whose entire strategy depends on one product line, one geography, or one leader is an organisation that has not yet built the redundancy the Amazon figured out over tens of millions of years.
 
 Diversity as decoration is a logo on a careers page. Diversity as structure is what you find when you pull at any thread of the organisation and discover that the system holds without that thread.
 
@@ -300,7 +302,7 @@ Leaders who try to manage organisations purely through the visible structures â€
 
 THE OLDEST MANAGEMENT SCHOOL IN THE WORLD
 
-The Amazon is not a metaphor. It is a functioning system that has survived everything thrown at it. When I speak about these laws, I am not asking audiences to romanticise nature. I am asking them to take seriously the possibility that an ecosystem which has been refining its answers for four billion years might have something to teach an organisation that has been refining its answers for forty.
+The Amazon is not a metaphor. It is a functioning system that has survived everything thrown at it. When I speak about these laws, I am not asking audiences to romanticise nature. I am asking them to take seriously the possibility that an ecosystem which has been refining its answers for more than fifty million years might have something to teach an organisation that has been refining its answers for forty.
 
 The laws are available to anyone willing to look at the jungle on its own terms. Not as a backdrop. As a teacher.
 
@@ -830,6 +832,7 @@ Yossi Ghinsberg speaks on Real versus Imaginary Survival for corporate audiences
     slug: "why-im-building-a-retreat-in-south-crete",
     title: "Why I'm Building a Retreat on the Wild Coast of South Crete",
     date: "2025-05-26",
+    updated: "2026-12-16",
     readTime: "5 min read",
     category: "Personal",
     excerpt:
@@ -871,7 +874,7 @@ I keep coming back to the same thought when I try to explain why I am doing this
 
 The southern coast of Crete is a different kind of wild. Older and quieter and without the density of the jungle. But when you stand on the rocks above the Libyan Sea with no phone signal and nothing to manage, the question comes back: what do you do when the map runs out?
 
-Forty years later I am still working on the answer. Lino Cambi is the latest version of that work.`,
+More than forty years later I am still working on the answer. Lino Cambi is the latest version of that work.`,
   },
   {
     slug: "adventure-keynote-speaker",

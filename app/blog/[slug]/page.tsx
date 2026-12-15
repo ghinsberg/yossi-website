@@ -32,6 +32,7 @@ export async function generateMetadata({
       url: `${BASE_URL}/blog/${post.slug}`,
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: ["Yossi Ghinsberg"],
     },
     twitter: {
@@ -64,6 +65,7 @@ export default async function BlogPostPage({
     description: post.excerpt,
     keywords: post.keywords.join(", "),
     datePublished: post.date,
+    dateModified: post.updated ?? post.date,
     url: `${BASE_URL}/blog/${post.slug}`,
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -117,6 +119,19 @@ export default async function BlogPostPage({
                 year: "numeric",
               })}
             </span>
+            {post.updated && post.updated !== post.date && (
+              <>
+                <span className="text-white/20">·</span>
+                <span>
+                  Updated{" "}
+                  {new Date(post.updated).toLocaleDateString("en-GB", {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric",
+                  })}
+                </span>
+              </>
+            )}
             <span className="text-white/20">·</span>
             <span>{post.readTime}</span>
           </div>
