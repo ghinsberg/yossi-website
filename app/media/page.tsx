@@ -354,10 +354,10 @@ export default function MediaPage() {
           <p className="text-brand-text-secondary text-sm mt-8">
             For press inquiries, contact{" "}
             <a
-              href="mailto:michael@encorespeakers.com"
+              href="mailto:michael@encorespeakers.com.au"
               className="text-brand-gold hover:text-brand-gold-light transition-colors underline underline-offset-4"
             >
-              michael@encorespeakers.com
+              michael@encorespeakers.com.au
             </a>
           </p>
         </div>

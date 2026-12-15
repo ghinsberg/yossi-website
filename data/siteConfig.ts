@@ -59,7 +59,7 @@ export const siteConfig: SiteConfig = {
     {
       name: "Michael Arnot",
       company: "Encore Speakers",
-      email: "michael@encorespeakers.com",
+      email: "michael@encorespeakers.com.au",
       phone: "+61 (0)422 002 685",
       region: "Europe & Australasia",
     },

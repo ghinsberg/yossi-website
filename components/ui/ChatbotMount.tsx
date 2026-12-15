@@ -21,7 +21,7 @@ const CONTACTS: Record<ContactKey, { name: string; title: string; region: string
     name: "Michael Arnot",
     title: "Speaker Bureau — Europe & Australasia",
     region: "Europe, Australia, NZ",
-    email: "michael@encorespeakers.com",
+    email: "michael@encorespeakers.com.au",
   },
   marcela: {
     name: "Marcela Gutiérrez",

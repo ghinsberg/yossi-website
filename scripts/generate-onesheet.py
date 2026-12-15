@@ -285,7 +285,7 @@ def build():
         c.drawString(col2, 11*mm, "EUROPE & AUSTRALASIA")
         c.setFillColor(colors.HexColor("#AAAAAA"))
         c.setFont("Helvetica", 7.5)
-        c.drawString(col2, 6*mm, "Michael Arnot  |  michael@encorespeakers.com  |  +61 422 002 685")
+        c.drawString(col2, 6*mm, "Michael Arnot  |  michael@encorespeakers.com.au  |  +61 422 002 685")
 
         col3 = 2 * W / 3
         c.setFillColor(WHITE)

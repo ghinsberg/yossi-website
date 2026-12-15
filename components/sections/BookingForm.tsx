@@ -492,10 +492,10 @@ export default function BookingForm() {
           <p className="text-red-400 text-sm">
             Something went wrong. Please try again or contact us directly at{" "}
             <a
-              href="mailto:michael@encorespeakers.com"
+              href="mailto:michael@encorespeakers.com.au"
               className="underline hover:text-red-300"
             >
-              michael@encorespeakers.com
+              michael@encorespeakers.com.au
             </a>
           </p>
         </div>

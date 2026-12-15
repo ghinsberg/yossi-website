@@ -20,7 +20,7 @@ const agentDetails = {
     name: "Michael Arnot",
     company: "Encore Speakers",
     phone: "+61 (0)422 002 685",
-    email: "michael@encorespeakers.com",
+    email: "michael@encorespeakers.com.au",
   },
   smart: {
     name: "Marcela Gutiérrez",

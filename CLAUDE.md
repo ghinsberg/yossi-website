@@ -63,7 +63,7 @@ Transformation is a corporate buzzword. Flag for Yossi to reconsider.
 
 ## Speaker Bureau Contacts
 - Michelle Carter, North America, Michelle@carterglobalspeakers.com, +1 703 819 2511
-- Michael Arnot, Europe and Australasia, michael@encorespeakers.com, +61 (0)422 002 685
+- Michael Arnot, Europe and Australasia, michael@encorespeakers.com.au, +61 (0)422 002 685
 - Lamarch, Latin America, Marcela Gutiérrez, marcela@lamarch.co, +52 1 81 8028 8224
 
 ## Do Not Touch
