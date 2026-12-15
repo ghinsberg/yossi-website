@@ -76,7 +76,7 @@ export const keynotes: Keynote[] = [
       "Nature's principles for leadership, culture, and the legacy that outlasts you",
     flagship: false,
     description:
-      "20 days alone in the Amazon. No food. No rescue. No certainty of survival. What happened in those 20 days became a book, a film, and 25 years of standing in front of people who needed to hear it.\n\nThis is not a talk about the jungle. It is a talk about you. About the moment you stop waiting to be rescued and start making yourself useful. About the difference between pain and suffering. About what is still possible on the other side of the thing you were sure would break you.\n\nTeams walk out of this room changed. Not inspired for a day. Changed.",
+      "20 days alone in the Amazon. No food. No rescue. No certainty of survival. What happened in those 20 days became a book, a film, and more than two decades of standing in front of people who needed to hear it.\n\nThis is not a talk about the jungle. It is a talk about you. About the moment you stop waiting to be rescued and start making yourself useful. About the difference between pain and suffering. About what is still possible on the other side of the thing you were sure would break you.\n\nTeams walk out of this room changed. Not inspired for a day. Changed.",
     takeaways: [
       {
         title: "The Bigger Your Goal, The More Resistance You Face",

@@ -22,13 +22,18 @@ Why: AI search and Google favour fresh content. Pages not updated in about three
 7. Push the branch. Confirm with `git log origin/<branch>..HEAD` that it is empty. Check the preview URL before anything goes near production.
 8. Send Yossi a short push notification that a refresh branch is waiting for his yes, and list the open questions. Do not merge to main without his approval.
 
+## Confirmed facts (from Yossi, 2026-12-16). Use these, do not re-ask.
+
+- Weight lost in the Amazon: 20 kilograms. The 12 kilograms in leadership-under-uncertainty is the day eleven figure, keep it labelled as day eleven.
+- Lived in Byron Bay, New South Wales for about eight years.
+- Lino Cambi is in South Crete, between Melampes and Agia Galini.
+- Speaking professionally since 2001. Write "since 2001" or "more than two decades", never "25 years", so the text does not go stale each January.
+
 ## Open questions for Yossi (update each quarter)
 
-- Weight lost in the Amazon: posts say 18 kg (several places), "nearly 20 kg" (amazon-rainforest-survival-story) and 12 kg (leadership-under-uncertainty, possibly an interim figure on day eleven). Pick one number and label the interim one.
-- best-keynote-speakers-australia says Yossi lived in Byron Bay for many years. Still the right wording?
-- why-im-building-a-retreat-in-south-crete places Lino Cambi near Agios Nikolaos on the Libyan Sea. Confirm the location wording.
-- "25 years of speaking" appears in several posts. Confirm the current count and wording.
+- why-im-building-a-retreat-in-south-crete (line about the first drive south) mentions the Lasithi plateau on the way to the Libyan Sea. Lasithi is in eastern Crete, far from Melampes and Agia Galini. Confirm the route or wording.
+- public/yossi-ghinsberg-speaker-onesheet.html (built by scripts/generate-onesheet.py) still says "25 years". Change to "since 2001" when the one-sheet is next regenerated.
 
 ## Log
 
-- 2026-12-16: first run. Fixed the Amazon age (was "four billion years", sources say at least 55 million) in laws-of-the-jungle-leadership. Softened the species claim there. Fixed "Forty years later" in the Crete retreat post. Added the `updated` field, "Updated" date on posts, dateModified in schema, and lastmod in the sitemap.
+- 2026-12-16: first run. Fixed the Amazon age (was "four billion years", sources say at least 55 million) in laws-of-the-jungle-leadership. Softened the species claim there. Fixed "Forty years later" in the Crete retreat post. Added the `updated` field, "Updated" date on posts, dateModified in schema, and lastmod in the sitemap. Applied Yossi's confirmed facts (20 kg, Byron Bay about eight years, Lino Cambi location, speaking since 2001) across 9 more posts.

@@ -15,6 +15,7 @@ export const posts: Post[] = [
     slug: "how-to-choose-a-keynote-speaker",
     title: "How to Choose a Keynote Speaker for Your Conference",
     date: "2025-04-10",
+    updated: "2026-12-16",
     readTime: "7 min read",
     category: "Event Planning",
     excerpt:
@@ -71,7 +72,7 @@ WHAT A GREAT SPEAKER LOOKS LIKE
 
 They have a story that is genuinely theirs. They can tell you specifically how it connects to what your audience is facing. They ask questions about your people before they talk about their content. They make it easy on you logistically. They show up early, stay late if you need them to, and leave the room in better shape than they found it.
 
-Yossi Ghinsberg survived 20 days alone in the Amazon with no food, no rescue, and no way out. He has been briefing his talk for 25 years and still asks every organiser the same question: what do your people actually need to hear right now? That is the starting point. The rest follows from the answer.
+Yossi Ghinsberg survived 20 days alone in the Amazon with no food, no rescue, and no way out. He has been briefing his talk since 2001 and still asks every organiser the same question: what do your people actually need to hear right now? That is the starting point. The rest follows from the answer.
 
 For a full overview of Yossi's keynote programs, visit yossighinsberg.com/keynotes.`,
   },
@@ -79,6 +80,7 @@ For a full overview of Yossi's keynote programs, visit yossighinsberg.com/keynot
     slug: "survival-keynote-speaker",
     title: "What Is a Survival Keynote Speaker — and Why Does It Work?",
     date: "2025-04-24",
+    updated: "2026-12-16",
     readTime: "6 min read",
     category: "Speaking",
     excerpt:
@@ -109,7 +111,7 @@ THE AMAZON. THE 20 DAYS. WHAT IT PRODUCED.
 
 In 1981, Yossi Ghinsberg walked into the Bolivian Amazon with three other men. The group separated. The guide disappeared. When the raft hit a waterfall on the Tuichi River, Yossi and his companion Kevin Gale were split apart. Kevin made it out. Yossi did not know that. He was alone, on the wrong side of an impassable waterfall, in a rainforest with no trail and no way to signal for help.
 
-He spent 20 days alone. He lost 18 kilograms. He hallucinated. He built shelters from leaves and branches. He ate what he could find. He woke one night to find a jaguar watching him — and drove it back with a mosquito repellent flamethrower. He kept moving because he understood that stopping meant accepting he would not be found.
+He spent 20 days alone. He lost 20 kilograms. He hallucinated. He built shelters from leaves and branches. He ate what he could find. He woke one night to find a jaguar watching him — and drove it back with a mosquito repellent flamethrower. He kept moving because he understood that stopping meant accepting he would not be found.
 
 He was found. Kevin and a group of local villagers, who refused to abandon the search, pulled him from the bank of the river on the evening of day 20.
 
@@ -129,6 +131,7 @@ Learn more about Yossi's survival story at yossighinsberg.com/story.`,
     slug: "amazon-survival-leadership-lessons",
     title: "20 Days Alone in the Amazon: What It Taught Me About Leadership",
     date: "2025-05-08",
+    updated: "2026-12-16",
     readTime: "8 min read",
     category: "Leadership",
     excerpt:
@@ -181,11 +184,11 @@ The leaders I most admire have answered the same question I answered on that log
 
 THE LESSON THAT STAYED LONGEST
 
-Kevin found me on the evening of day 20. He had not given up. He had organised a search with local villagers who knew the river better than anyone. When they pulled me from the bank, I weighed 18 kilograms less than when I had entered the jungle.
+Kevin found me on the evening of day 20. He had not given up. He had organised a search with local villagers who knew the river better than anyone. When they pulled me from the bank, I weighed 20 kilograms less than when I had entered the jungle.
 
 The lesson that has stayed with me longest is not about strength. It is about the specific people who do not give up on you. Kevin could have declared me lost. The villagers had their own lives. They kept searching because they had made a decision that the search was not over.
 
-Find people who do not give up on the search. Be someone who does not give up on the search. In 25 years of speaking, I have never found a more useful definition of what a team is supposed to do.`,
+Find people who do not give up on the search. Be someone who does not give up on the search. Since I started speaking in 2001, I have never found a more useful definition of what a team is supposed to do.`,
   },
   {
     slug: "resilience-speaker-what-to-look-for",
@@ -365,6 +368,7 @@ Yossi Ghinsberg is available for financial services and insurance conferences gl
     slug: "best-keynote-speakers-australia",
     title: "Booking a Keynote Speaker in Australia: What to Know",
     date: "2025-06-12",
+    updated: "2026-12-16",
     readTime: "7 min read",
     category: "Event Planning",
     excerpt:
@@ -395,7 +399,7 @@ The Australian market has strong local speaker talent, particularly in the resil
 
 There is also a practical middle ground. Some international speakers have deep local history and local representation, which removes most of the friction that usually comes with a global name.
 
-Yossi Ghinsberg lived in Byron Bay, New South Wales for many years, and his Australasian bookings run through an Australian bureau: Michael Arnot at Encore Speakers. That matters practically: planning happens on Australian business hours with someone local, and the speaker who arrives knows the Australian corporate audience well, its scepticism, its directness, and its particular discomfort with over-produced American-style keynotes.
+Yossi Ghinsberg lived in Byron Bay, New South Wales for about eight years, and his Australasian bookings run through an Australian bureau: Michael Arnot at Encore Speakers. That matters practically: planning happens on Australian business hours with someone local, and the speaker who arrives knows the Australian corporate audience well, its scepticism, its directness, and its particular discomfort with over-produced American-style keynotes.
 
 WHAT AUSTRALIAN AUDIENCES RESPOND TO
 
@@ -421,6 +425,7 @@ To enquire about Yossi Ghinsberg for an Australian conference, you can reach him
     slug: "keynote-speaker-fees-what-to-expect",
     title: "Keynote Speaker Fees: What You're Actually Paying For",
     date: "2025-06-19",
+    updated: "2026-12-16",
     readTime: "7 min read",
     category: "Event Planning",
     excerpt:
@@ -469,7 +474,7 @@ A fair fee reflects the supply-demand reality for that specific speaker. It refl
 
 The honest question to ask is not whether the fee is high. It is whether the return on investment closes the gap. If a speaker at $40,000 generates $200,000 in business because of how the room felt after the keynote, the fee is not a cost. If a speaker at $5,000 delivers something generic that is forgotten by Tuesday, the fee was not actually low.
 
-Yossi Ghinsberg has been speaking professionally for 25 years. His fee reflects a talk that is genuinely customised for every event, preparation calls included, with full travel transparency upfront. To discuss fees and availability, contact this office or reach out through his bureau representatives.`,
+Yossi Ghinsberg has been speaking professionally since 2001. His fee reflects a talk that is genuinely customised for every event, preparation calls included, with full travel transparency upfront. To discuss fees and availability, contact this office or reach out through his bureau representatives.`,
   },
   {
     slug: "mdrt-keynote-speaker",
@@ -522,6 +527,7 @@ Yossi Ghinsberg has spoken at MDRT and at major financial services conferences g
     slug: "leadership-under-uncertainty",
     title: "Leadership Under Uncertainty: What the Amazon Actually Teaches",
     date: "2025-07-03",
+    updated: "2026-12-16",
     readTime: "8 min read",
     category: "Leadership",
     excerpt:
@@ -538,7 +544,7 @@ October 1981. The Tuichi River, Bolivia. The raft went over a waterfall. When Yo
 
 What followed was 20 days of decision-making under conditions that removed every scaffold we usually rely on: information, advisors, feedback loops, precedent. Every decision was made with incomplete data, in real time, with physical consequences that could not be reversed.
 
-Those 20 days produced three observations about leading under uncertainty that have not changed in 25 years of being tested against boardrooms, strategy sessions, and crisis conversations.
+Those 20 days produced three observations about leading under uncertainty that have held through more than two decades of being tested against boardrooms, strategy sessions, and crisis conversations.
 
 OBSERVATION ONE: THE COST OF WAITING COMPOUNDS
 
@@ -652,6 +658,7 @@ Yossi Ghinsberg speaks exclusively in keynote format: opening or closing plenary
     slug: "amazon-rainforest-survival-story",
     title: "The Amazon Survival Story That Became a Hollywood Film",
     date: "2025-07-17",
+    updated: "2026-12-16",
     readTime: "8 min read",
     category: "Leadership",
     excerpt:
@@ -664,7 +671,7 @@ Yossi Ghinsberg speaks exclusively in keynote format: opening or closing plenary
     ],
     content: `THE AMAZON SURVIVAL STORY THAT BECAME A HOLLYWOOD FILM
 
-In October 1981, a 22-year-old Israeli traveller named Yossi Ghinsberg walked into the Bolivian Amazon with three companions. He came out alone, six weeks later, having spent 20 days without food, shelter, or any knowledge that anyone was looking for him. He weighed 18 kilograms less than when he had entered. He was alive, which had not seemed likely for most of those 20 days.
+In October 1981, a 22-year-old Israeli traveller named Yossi Ghinsberg walked into the Bolivian Amazon with three companions. He came out alone, six weeks later, having spent 20 days without food, shelter, or any knowledge that anyone was looking for him. He weighed 20 kilograms less than when he had entered. He was alive, which had not seemed likely for most of those 20 days.
 
 That story became a book, published in Hebrew in 1985 and eventually translated into 20 languages. It became a Hollywood film in 2017, Jungle, directed by Greg McLean and starring Daniel Radcliffe as Yossi. And it became the foundation of a speaking career that has taken Yossi to more than 30 countries and to the main stages of some of the largest conferences in the world.
 
@@ -688,7 +695,7 @@ He was alone. He had no food. He had a mosquito repellent, a lighter, a small ba
 
 What followed were 20 days that have since been described in his book and depicted in the film with varying degrees of accuracy. The real account is available in the book. The film captures the spirit of it while compressing and dramatising the timeline as films do.
 
-The facts that matter: Yossi lost nearly 20 kilograms. He ate what he could find, which was not enough. He built shelters each night from branches and leaves. He followed the river because he understood that rivers lead to people. He hallucinated during the worst of the fever. He drove a jaguar back from his campsite using mosquito repellent as a makeshift flamethrower, a real incident, not a creative embellishment. And he came close, on at least one occasion, to accepting that he would not be found.
+The facts that matter: Yossi lost 20 kilograms. He ate what he could find, which was not enough. He built shelters each night from branches and leaves. He followed the river because he understood that rivers lead to people. He hallucinated during the worst of the fever. He drove a jaguar back from his campsite using mosquito repellent as a makeshift flamethrower, a real incident, not a creative embellishment. And he came close, on at least one occasion, to accepting that he would not be found.
 
 He kept going because he could not accept what it would mean for his family to never know what had happened to their son.
 
@@ -706,7 +713,7 @@ Yossi returned to Israel. He wrote about what had happened. The book reached rea
 
 The film, released in 2017, brought the story to an audience that had not read the book. Daniel Radcliffe's portrayal of Yossi was developed in close collaboration with him. McLean's direction placed the physical reality of the jungle at the centre of the film, which is the correct choice.
 
-What the film cannot fully capture is what came after. The 25 years of standing on stages around the world and working out, in conversation with audiences from every industry and culture, what the Amazon experience actually meant. Not what it felt like. What it meant for other people facing their own situations where the expected outcome disappears and the only option is to decide what to do next.
+What the film cannot fully capture is what came after. The more than two decades of standing on stages around the world and working out, in conversation with audiences from every industry and culture, what the Amazon experience actually meant. Not what it felt like. What it meant for other people facing their own situations where the expected outcome disappears and the only option is to decide what to do next.
 
 That is the work Yossi has been doing since 1981. The Amazon was the beginning of it.
 
@@ -858,7 +865,7 @@ Most of the world we live in now is designed to let you stay comfortable, distra
 
 That is what Lino Cambi is.
 
-Lino Cambi is a boutique wellness retreat I am building on the southern coast of Crete, near the village of Agios Nikolaos on the Libyan Sea. It is not a luxury product. It is a real place, built with the same intention as Chalalan, the ecotourism lodge I helped develop in the Bolivian Amazon years ago: a place that belongs to its landscape and its people, that doesn't impose itself but grows from what was already there.
+Lino Cambi is a boutique wellness retreat I am building in South Crete, between Melampes and Agia Galini. It is not a luxury product. It is a real place, built with the same intention as Chalalan, the ecotourism lodge I helped develop in the Bolivian Amazon years ago: a place that belongs to its landscape and its people, that doesn't impose itself but grows from what was already there.
 
 The name Lino Cambi comes from two words in the local dialect, words that are harder to translate precisely than they are to feel when you arrive.
 
@@ -880,6 +887,7 @@ More than forty years later I am still working on the answer. Lino Cambi is the 
     slug: "adventure-keynote-speaker",
     title: "Adventure Keynote Speakers: Spectacle vs. Substance",
     date: "2025-08-07",
+    updated: "2026-12-16",
     readTime: "7 min read",
     category: "Speaking",
     excerpt:
@@ -922,9 +930,9 @@ THE AMAZON WAS NOT THE POINT
 
 Yossi Ghinsberg spent 20 days alone in the Bolivian Amazon in 1981. That story is extraordinary. It became a book. It became a film. It has been told on main stages at MDRT, at global insurance conferences, at leadership summits, at technology companies and banks and health systems. The story travels.
 
-But the Amazon is not the point of Yossi's speaking. It is the context. The point is what 25 years of examining that experience, in conversation with audiences from every background and industry, has produced in terms of specific, transferable observations about how human beings behave under genuine pressure.
+But the Amazon is not the point of Yossi's speaking. It is the context. The point is what more than two decades of examining that experience, in conversation with audiences from every background and industry, has produced in terms of specific, transferable observations about how human beings behave under genuine pressure.
 
-The Laws of the Jungle, nine principles drawn from how the Amazon ecosystem actually works, took decades to develop. Not because they are complicated but because testing an idea against thousands of people in dozens of contexts takes time. The Real versus Imaginary Survival keynote is built from observations about how the nervous system functions that were not in any book in 1981 but that Yossi has arrived at through 25 years of watching what lands with audiences and why.
+The Laws of the Jungle, nine principles drawn from how the Amazon ecosystem actually works, took decades to develop. Not because they are complicated but because testing an idea against thousands of people in dozens of contexts takes time. The Real versus Imaginary Survival keynote is built from observations about how the nervous system functions that were not in any book in 1981 but that Yossi has arrived at through more than two decades of watching what lands with audiences and why.
 
 The adventure was the beginning of the work. The work is what followed.
 
@@ -938,7 +946,7 @@ Ask: what would you change about your keynote for our audience specifically? The
 
 The adventure speaker market has room for both types. But only one of them is worth the investment when your event needs a keynote that produces something that stays in the room long after the lights go up.
 
-Yossi Ghinsberg has been speaking professionally for 25 years. His content has been developed in active conversation with audiences ever since. To discuss whether he is right for your event, contact this office or reach out through his bureau representatives.`,
+Yossi Ghinsberg has been speaking professionally since 2001. His content has been developed in active conversation with audiences ever since. To discuss whether he is right for your event, contact this office or reach out through his bureau representatives.`,
   },
   {
     slug: "how-to-brief-a-keynote-speaker",
