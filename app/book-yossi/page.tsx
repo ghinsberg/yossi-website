@@ -38,6 +38,26 @@ export default function BookYossiPage() {
       {/* Header */}
       <section className="py-16 md:py-24 text-center">
         <div className="max-w-4xl mx-auto px-6">
+          {/* Tour notice: New Zealand and Australia, February 2027. Remove after 28 Feb 2027. */}
+          <div className="max-w-2xl mx-auto mb-12 border border-brand-gold/40 bg-brand-gold/[0.06] rounded-2xl px-6 py-6">
+            <p className="text-xs uppercase tracking-widest text-brand-gold font-semibold">
+              New Zealand and Australia · February 2027
+            </p>
+            <p className="text-brand-text mt-3 leading-relaxed">
+              Yossi is in the region for the whole of February. Keynote dates
+              are open from 5 to 28 February, in either country. No
+              international travel fees.
+            </p>
+            <p className="text-brand-text-secondary text-sm mt-3">
+              Bookings for the tour: Michael Arnot, Encore Speakers ·{" "}
+              <a
+                href="mailto:michael@encorespeakers.com.au"
+                className="text-brand-gold hover:underline"
+              >
+                michael@encorespeakers.com.au
+              </a>
+            </p>
+          </div>
           <p className="text-xs uppercase tracking-widest text-brand-gold/70 mb-6">
             Trusted by leaders who know that growth begins where comfort ends.
           </p>
