@@ -540,7 +540,7 @@ export default function StoryPage() {
           <p className="text-brand-text-secondary text-lg leading-relaxed mt-5">
             The name is Lino Cambi, a hidden sanctuary that awaits only those
             who hear the calling. Season one has only six lush suites. Blue Zone
-            cuisine. Overlooking the Libyan Sea. Opening June 2027. Not a resort
+            cuisine. Overlooking the Libyan Sea. Opening 2027. Not a resort
             but a place where people who are done with noise can come to remember
             what matters, rejuvenate, recharge, align, and have great fun doing that.
           </p>
