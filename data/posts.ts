@@ -696,7 +696,7 @@ Kevin Gale had survived the waterfall. He had made it to the bank, waited, and e
 
 On the evening of day 20, Yossi heard a motor. He was too weak to move quickly. He made it to the riverbank. Kevin saw him.
 
-Marcus Stamm also survived, though in very poor condition. Karl was never seen again. What happened to him remains unknown.
+Neither Marcus nor Karl was ever seen again. What happened to them remains unknown.
 
 THE BOOK, THE FILM, THE DECADES AFTER
 
