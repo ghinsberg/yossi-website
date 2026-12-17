@@ -66,6 +66,13 @@ export const heHome = {
     // photo alone. Fill this slot only together with a film.
     footagePlaceholder: "",
   },
+  // The river itself, above the hero (owner chose this photograph, 2026-12-17).
+  // Timor Raz, Tuichi river, 2016: his watermark in the picture is the credit,
+  // so it must never be cropped out. Not 1981: never date this photograph.
+  river: {
+    label: draft("נהר הטואיצ'י, בוליביה"),
+    imageAlt: draft("זריחה מעל נהר הטואיצ'י בבוליביה. השמש עולה מבעד לערפל, והג'ונגל וההרים כהים מולה."),
+  },
   proof: {
     // 2026-11-28 (benchmark item 6, review wording): says these are
     // organisations abroad, so an Israeli reader does not take the strip for a

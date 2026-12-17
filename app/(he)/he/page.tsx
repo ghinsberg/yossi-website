@@ -9,6 +9,7 @@ import { heHome, heProofClientNames, heExtraClients } from "@/data/he/home";
 import { heKeynotes } from "@/data/he/keynotes";
 import { heRotatingEndorsements, heEndorsementsPage } from "@/data/he/endorsements";
 import EndorsementRotator from "@/components/he/EndorsementRotator";
+import RiverLine from "@/components/he/RiverLine";
 import { heSite } from "@/data/he/site";
 import { clients } from "@/data/clients";
 import { hebrewAlternates, hebrewOpenGraph } from "@/lib/he/canonical";
@@ -31,6 +32,20 @@ export default function HeHome() {
   const h = heHome;
   return (
     <>
+      {/* The Tuichi, before a word is said (owner, 2026-12-17). Anchored bottom-left so the photographer's watermark always shows. */}
+      <section data-river-band className="relative w-full aspect-[16/10] sm:aspect-[2/1] md:aspect-[3/1] max-h-[60vh] overflow-hidden bg-black">
+        <Image
+          src="/images/adventure/tuichi-sunrise-timor-raz-2016.jpg"
+          alt={h.river.imageAlt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-[left_bottom]"
+        />
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-brand-bg/70" />
+        <p className="absolute bottom-3 end-auto start-6 md:start-10 text-xs md:text-sm tracking-[0.14em] text-white/80">{h.river.label}</p>
+      </section>
+
       {/* Hero. The photo stands alone until a Hebrew talk film exists (hero.footagePlaceholder is empty). */}
       <section className="relative overflow-hidden bg-gradient-to-b from-brand-surface/40 to-brand-bg">
         <div className="max-w-7xl mx-auto px-6 pt-10 pb-12 md:pt-16 md:pb-11 grid md:grid-cols-2 gap-x-10 gap-y-8 md:gap-y-10">
@@ -81,7 +96,7 @@ export default function HeHome() {
       </section>
 
       {/* On stage: the international speaker reel, until his Hebrew stage film replaces it (owner, 2026-12-07). The film above is a different story. */}
-      <section className="py-12 md:py-16 border-b border-white/10">
+      <section className="py-12 md:py-16">
         <div className="max-w-4xl mx-auto px-6">
           <h2 className="text-2xl md:text-3xl font-heading font-bold text-brand-text mb-6">{h.reel.title}</h2>
           <figure>
@@ -93,6 +108,8 @@ export default function HeHome() {
           </figure>
         </div>
       </section>
+
+      <RiverLine className="pb-10 md:pb-14" />
 
       {/* Proof: client logos on one light band (26 organisations, in colour). */}
       <section className="bg-brand-light-bg py-12 md:py-16">
