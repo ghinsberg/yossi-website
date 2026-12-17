@@ -42,8 +42,7 @@ export default function HeHome() {
           sizes="100vw"
           className="object-cover object-[left_bottom]"
         />
-        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-brand-bg/70" />
-        <p className="absolute bottom-3 end-auto start-6 md:start-10 text-xs md:text-sm tracking-[0.14em] text-white/80">{h.river.label}</p>
+        <p className="absolute bottom-3 end-auto start-6 md:start-10 text-xs md:text-sm tracking-[0.14em] text-white/90 [text-shadow:0_1px_6px_rgba(0,0,0,0.8)]">{h.river.label}</p>
       </section>
 
       {/* Hero. The photo stands alone until a Hebrew talk film exists (hero.footagePlaceholder is empty). */}
