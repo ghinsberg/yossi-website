@@ -8,9 +8,16 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
+    const values = Object.values(body ?? {});
+    const totalLength = values.reduce<number>((n, v) => n + (typeof v === "string" ? v.length : 0), 0);
+    if (!body || typeof body !== "object" || Array.isArray(body) || totalLength > 20000 ||
+        values.some((v) => v != null && typeof v !== "string")) {
+      return NextResponse.json({ error: "Invalid submission" }, { status: 400 });
+    }
+
     // Abusive submissions get the normal success reply, so the sender has
     // nothing to probe, and no email is sent.
-    const screen = screenSubmission(Object.values(body ?? {}));
+    const screen = screenSubmission(values);
     if (screen.blocked) {
       console.warn("contact_blocked", {
         reason: screen.reason,

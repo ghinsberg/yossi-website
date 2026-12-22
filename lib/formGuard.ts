@@ -65,7 +65,7 @@ function abusiveToken(token: string): boolean {
 export type GuardResult = { blocked: false } | { blocked: true; reason: string };
 
 export function screenSubmission(values: unknown[]): GuardResult {
-  const raw = values.filter((v): v is string => typeof v === "string" && v.length > 0).join(" | ");
+  const raw = values.map((v) => (v == null ? "" : typeof v === "string" ? v : JSON.stringify(v))).join(" | ");
   const text = joinSpacedLetters(normalize(raw));
 
   const spaced = ` ${text.replace(/[^\p{L}]+/gu, " ").trim()} `;
@@ -73,7 +73,7 @@ export function screenSubmission(values: unknown[]): GuardResult {
     if (spaced.includes(` ${phrase} `)) return { blocked: true, reason: `phrase: ${phrase}` };
   }
 
-  for (const starred of text.match(/[\p{L}*]*\*[\p{L}*]*/gu) ?? []) {
+  for (const starred of text.split(/[^\p{L}*]+/u).filter((t) => t.includes("*"))) {
     for (const filler of STAR_FILLERS) {
       const candidate = starred.replace(/\*+/g, filler);
       if (/\p{L}/u.test(candidate) && abusiveToken(candidate)) {
