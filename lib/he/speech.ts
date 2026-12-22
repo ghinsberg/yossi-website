@@ -1,3 +1,4 @@
+import { createLimiter } from "./rateLimit";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
 // The Hebrew chat can read a reply aloud in Yossi's own Hebrew voice (owner, 2026-12-10).
@@ -53,27 +54,6 @@ export function isSpeakable(reply: string, visitorTexts: readonly string[]): boo
   return true;
 }
 
-// A brake on one address asking for speech over and over. It lives in the memory of one server
-// instance, so it slows abuse down and does not stop it: before launch the site needs a proper
-// limit at the host (see docs/plans/2026-11-23-hebrew-site-implementation.md).
-const recent = new Map<string, number[]>();
-export function allowSpeech(who: string, now = Date.now(), max = 12, windowMs = 10 * 60 * 1000): boolean {
-  const times = (recent.get(who) ?? []).filter((t) => now - t < windowMs);
-  if (times.length >= max) {
-    recent.set(who, times);
-    return false;
-  }
-  times.push(now);
-  recent.set(who, times);
-  // When the list grows large, drop addresses whose window has passed, then addresses that have not
-  // reached their limit. An address that is being held back stays held back.
-  // Never the whole list at once: that would hand everyone a fresh allowance.
-  if (recent.size > 5000) {
-    for (const [k, v] of recent) if (now - v[v.length - 1] >= windowMs) recent.delete(k);
-    for (const [k, v] of recent) {
-      if (recent.size <= 4000) break;
-      if (k !== who && v.length < max) recent.delete(k);
-    }
-  }
-  return true;
-}
+// A brake on one address asking for speech over and over: 12 readings in 10 minutes.
+// The firm limit is the host's firewall rule; see lib/he/rateLimit.ts.
+export const allowSpeech = createLimiter(12, 10 * 60 * 1000);

@@ -55,7 +55,8 @@ export default function HeChat() {
   const [turns, setTurns] = useState<Turn[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // Why the last question got no answer: the chat was down, or this visitor asked too much too fast.
+  const [failed, setFailed] = useState<"" | "error" | "tooMany">("");
   // Listening to a reply in Yossi's Hebrew voice. `voices` holds, per reply, the signature the chat
   // route gave it; `speaking` is the reply being loaded or played.
   const [voices, setVoices] = useState<Record<number, string>>({});
@@ -226,7 +227,7 @@ export default function HeChat() {
     const history = turns;
     setTurns([...history, { role: "user", content: q }]);
     setText("");
-    setFailed(false);
+    setFailed("");
     setBusy(true);
     try {
       const res = await fetch("/api/he-chat", {
@@ -234,14 +235,15 @@ export default function HeChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: q, history }),
       });
+      if (res.status === 429) throw new Error("tooMany");
       if (!res.ok) throw new Error();
       const data = (await res.json()) as { reply?: string; voice?: string };
       if (!data.reply) throw new Error();
       if (data.voice) setVoices((v) => ({ ...v, [history.length + 1]: data.voice as string }));
       setTurns((t) => [...t, { role: "assistant", content: data.reply as string }]);
       if (spoken && data.voice) void listen(history.length + 1, data.reply, data.voice);
-    } catch {
-      setFailed(true);
+    } catch (e) {
+      setFailed(e instanceof Error && e.message === "tooMany" ? "tooMany" : "error");
     } finally {
       setBusy(false);
       input.current?.focus();
@@ -342,7 +344,7 @@ export default function HeChat() {
               ),
             )}
             {busy ? <p className="justify-self-start text-sm text-brand-text-secondary animate-pulse">{c.thinking}…</p> : null}
-            {failed ? <p role="alert" className="justify-self-start text-sm text-red-300">{c.error}</p> : null}
+            {failed ? <p role="alert" className="justify-self-start text-sm text-red-300">{failed === "tooMany" ? c.tooMany : c.error}</p> : null}
             {micNote ? <p role="alert" className="justify-self-start text-sm text-red-300">{micNote === "blocked" ? c.micBlocked : c.micFailed}</p> : null}
           </div>
 

@@ -32,5 +32,7 @@ export const heChat = {
   micBlocked: draft("המיקרופון לא זמין בדפדפן הזה. אפשר לאשר אותו בהגדרות, או לכתוב את השאלה."),
   micFailed: draft("לא שמעתי. נסו שוב, או כתבו את השאלה."),
   error: draft("לא הצלחתי לענות כרגע. נסו שוב בעוד רגע."),
+  // Shown when one visitor has asked many questions in a short time (spending guard, 2026-12-22).
+  tooMany: draft("שאלתם הרבה בזמן קצר. אפשר לחזור לשיחה בעוד כמה דקות, או לכתוב לנו דרך טופס ההזמנה."),
   bookingCta: draft("לטופס ההזמנה"),
 };

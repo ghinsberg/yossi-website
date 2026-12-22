@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { heKeynotes } from "@/data/he/keynotes";
 import { isSpeakable, signReply } from "@/lib/he/speech";
+import { allowChat, visitorAddress } from "@/lib/he/rateLimit";
 import { buildChatMessage, cleanChatReply, parseChatRequest } from "@/lib/he/chat";
 
 // The Hebrew text chat goes through the site: the chat server only accepts browsers on the English
@@ -17,6 +18,11 @@ export async function POST(request: NextRequest) {
   }
   const parsed = parseChatRequest(body);
   if (!parsed) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
+
+  // Checked after the request is valid, so a malformed request does not use up a visitor's allowance.
+  if (!allowChat(visitorAddress(request.headers))) {
+    return NextResponse.json({ error: "Too many requests" }, { status: 429 });
+  }
 
   const message = buildChatMessage(
     parsed.question,
