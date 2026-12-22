@@ -2340,4 +2340,129 @@ A clear agreement is not a sign of distrust. It is how both sides make sure the 
 
 To talk about a keynote for your event, get in touch through this site or contact the regional bureau representatives listed on the booking page.`,
   },
+  {
+    slug: "annual-conference-keynote-speaker",
+    title: "Keynote Speaker for an Annual Conference: How to Choose and Place One",
+    date: "2026-12-22",
+    readTime: "7 min read",
+    category: "Event Planning",
+    excerpt:
+      "An annual conference is long, mixed, and hard to hold together. Here is how to decide what a keynote should do for your program, where to place it, and how to pick a speaker who fits.",
+    keywords: [
+      "annual conference keynote speaker",
+      "keynote speaker for annual conference",
+      "how to choose a conference keynote",
+      "conference program planning keynote",
+      "annual meeting speaker",
+    ],
+    content: `KEYNOTE SPEAKER FOR AN ANNUAL CONFERENCE: HOW TO CHOOSE AND PLACE ONE
+
+An annual conference is not a single event. It is a dozen small ones stacked together. Breakouts, awards, sponsor time, meals, a business update, a reception. The audience arrives with different jobs, different seniority, and different reasons for being there.
+
+A keynote has to work inside that mix. That makes choosing one harder than it looks. This guide walks through the decisions in the order most planners face them.
+
+START WITH THE JOB, NOT THE NAME
+
+Before you look at a single speaker, write one sentence: what should the keynote do for this conference?
+
+Some honest answers:
+
+Give the room one shared experience, because people mostly sit in separate tracks.
+Lift the energy after a hard year.
+Set up a theme that the breakouts can build on.
+Close the event so people leave with something to do on Monday.
+Reward the audience with a story they will talk about at dinner.
+
+These are different jobs. A speaker who is perfect for the first is not always right for the last. If you cannot write the sentence, you are not ready to shortlist.
+
+KNOW YOUR AUDIENCE MIX
+
+Annual conferences often bring together people who rarely share a room. Senior leaders, frontline staff, partners, customers, new hires.
+
+Ask who is actually coming. How many people. How senior. How many are first timers. How many have heard the last five keynotes and are tired of them. A talk that lands with executives can feel distant to a team of new hires, and the reverse is also true.
+
+Also ask about language and culture. If the audience is international, a story with clear stakes and little jargon travels better than a talk built on industry slang.
+
+WHERE THE KEYNOTE SITS IN THE PROGRAM
+
+Placement changes what a keynote can do. There are three common slots.
+
+Opening. The opening keynote sets tone. The room is fresh, the energy is high, and everyone is in one place. It works well for a theme that the rest of the event can pick up.
+
+Mid-conference. A keynote on day two can break up a run of sessions. It also has to compete with fatigue and the late night before. Keep it short and strong, and avoid placing it right after a long lunch.
+
+Closing. The closing keynote is the last thing people remember. It suits a talk about what to carry home. The risk is attendance. People leave early to catch flights, so make sure the program gives them a reason to stay.
+
+If you can only afford one keynote, think carefully about which slot gives it the most work to do. We cover the first and last slots in more detail in our posts on opening and closing keynotes.
+
+WHAT THE BREAKOUTS NEED FROM THE KEYNOTE
+
+Here is a point planners miss. The keynote does not stand alone. Everything after it either builds on it or ignores it.
+
+Tell your breakout leaders what the keynote will cover. A short briefing is enough. If the keynote talks about how people behave under pressure, a breakout on change management can pick that up in a sentence. If nobody knows, the keynote sits in its own box.
+
+Ask the speaker whether they can stay for a session or two. Some speakers are glad to. Others fly out the same day. Settle it in advance.
+
+HOW LONG SHOULD IT BE
+
+Sixty minutes is common for a keynote. It is enough to tell a real story and make a few points. It is too long if the room has been sitting since eight.
+
+Options to consider:
+
+A 45 to 60 minute keynote with no questions, if the schedule is tight.
+A keynote followed by a 20 to 30 minute fireside chat, if you want the audience to hear the speaker answer real questions.
+A keynote plus a smaller workshop for a leadership group, if you want something practical for a few people.
+
+Pick the format that matches the job you wrote down at the start.
+
+WHAT TO LOOK FOR IN THE SPEAKER
+
+When you have a shortlist, test each person against a few plain questions.
+
+Can they talk about their own experience? Lived experience is easy to hear. Borrowed lessons are easy to hear too, and the audience can tell the difference.
+
+Will they customise the talk? Ask how the speaker prepares. A good one will want to know about your year, your audience, and anything that is happening in the room. If the answer is that the talk is the same everywhere, be careful.
+
+Have they spoken to a group like yours? Size matters. A talk that works for 200 may need adjusting for 5,000. Ask for examples of similar events.
+
+Can you see them in action? Watch a full video, not only a reel. A highlight reel shows the best minutes. A full talk shows pacing.
+
+Do they respect the clock? Ask what the speaker does if the schedule slips. A professional will cut cleanly. Someone who needs another twenty minutes will cost you the next session.
+
+Do references come back warm? Call one or two past clients. Ask what the speaker did before and after the talk, not just on stage.
+
+BUDGET WITHOUT SURPRISES
+
+Fees vary a great deal. Ask for the total, not just the speaking fee. Travel, hotel, ground transport, and any extra sessions can change the number.
+
+Book early if you can. Popular speakers fill their calendars well ahead of busy seasons. Our guide on how far in advance to book covers the usual timing.
+
+And write down what you agreed. Our contract checklist lists the points to cover.
+
+A TIMELINE THAT WORKS
+
+A rough order for the work:
+
+Months out. Write the one sentence job for the keynote, confirm the audience, and set a budget range.
+Next. Build a shortlist of three to five speakers and watch full talks.
+Next. Speak with the speaker or their representative about customisation, format, and fee.
+Before the event. Brief the speaker on your year and the room. Brief your breakout leaders on the keynote theme. Send the run of show.
+On the day. Meet the speaker, check the stage and sound, and agree who gives the introduction.
+
+WHERE YOSSI GHINSBERG FITS
+
+Yossi Ghinsberg is a keynote speaker, bestselling author, and survivor. In 1981, at age 22, he survived 20 days alone in the Bolivian Amazon rainforest with no food, no fire, and no tools. His memoir Jungle sold over 1 million copies in 20 languages and became the 2017 film "Jungle" starring Daniel Radcliffe.
+
+He speaks on survival, resilience, adaptation, and leadership, drawing on what happened to him rather than theory. He has spoken to audiences from 500 to 10,000 people, so he is used to large conference rooms. His three signature keynotes are "The Map Has Run Out", "The Laws of the Jungle", and "Real Survival vs Imaginary Survival". Each is customised per event.
+
+For formats, he offers a 60 minute keynote, a keynote with a 20 to 30 minute fireside chat, and half-day or full-day workshops. Most engagements fall between USD 30,000 and 50,000, depending on format, location, and travel. He speaks worldwide and travels from California for North American events. Bookings go through regional representatives: Michelle Carter at Carter Global Speakers for North America, Michael Arnot at Encore Speakers for Europe and Australasia, and Marcela Gutiérrez at Lamarch for Latin America. Every enquiry receives a tailored proposal within 48 hours.
+
+THE SHORT VERSION
+
+Decide what the keynote is for. Know who is in the room. Choose the slot that gives the keynote the most work to do. Brief the people who follow it. Pick a speaker who tells their own story, adapts to your event, and respects the clock.
+
+An annual conference has a lot of moving parts. The keynote is the one that can tie them together.
+
+To talk about a keynote for your event, get in touch through this site or contact the regional bureau representatives listed on the booking page.`,
+  },
 ];
