@@ -56,4 +56,12 @@ export function isSpeakable(reply: string, visitorTexts: readonly string[]): boo
 
 // A brake on one address asking for speech over and over: 12 readings in 10 minutes.
 // The firm limit is the host's firewall rule; see lib/he/rateLimit.ts.
-export const allowSpeech = createLimiter(12, 10 * 60 * 1000);
+const perVisitorSpeech = createLimiter(12, 10 * 60 * 1000);
+const allSpeech = createLimiter(200, 60 * 60 * 1000);
+/** One address may hear 12 readings in 10 minutes; one server instance reads 200 an hour in all.
+ *  The extra arguments exist for tests of the per-address brake. */
+export function allowSpeech(who: string, now = Date.now(), max?: number, windowMs?: number): boolean {
+  if (max !== undefined || windowMs !== undefined) return perVisitorSpeech(who, now, max, windowMs);
+  if (!perVisitorSpeech(who, now)) return false;
+  return allSpeech("*", now);
+}

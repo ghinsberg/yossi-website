@@ -65,3 +65,12 @@ describe("speech brake", () => {
     expect(allowSpeech("ip-a", t0 + 2000, 3, 1000)).toBe(true);
   });
 });
+
+describe("allowSpeech overall ceiling", () => {
+  it("stops all readings after 200 in an hour on one instance", () => {
+    const t0 = 8_000_000_000;
+    let allowed = 0;
+    for (let i = 0; i < 260; i++) if (allowSpeech(`listener-${i}`, t0 + i)) allowed++;
+    expect(allowed).toBe(200);
+  });
+});
