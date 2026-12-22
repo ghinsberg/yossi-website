@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { screenSubmission, escapeHtml } from "@/lib/formGuard";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -7,13 +8,27 @@ export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
 
-    const {
-      name, email, organisation, phone,
-      eventDate, eventLocation, audienceSize,
-      format, budget, keynote, message, referral,
-      utm_source, utm_medium, utm_campaign, utm_content, utm_term,
-      referrer, landing_path,
-    } = body;
+    // Abusive submissions get the normal success reply, so the sender has
+    // nothing to probe, and no email is sent.
+    const screen = screenSubmission(Object.values(body ?? {}));
+    if (screen.blocked) {
+      console.warn("contact_blocked", {
+        reason: screen.reason,
+        ip: request.headers.get("x-forwarded-for"),
+        userAgent: request.headers.get("user-agent"),
+      });
+      return NextResponse.json({ success: true }, { status: 200 });
+    }
+
+    const raw = body as Record<string, unknown>;
+    const e = (key: string) => escapeHtml(raw[key]);
+    const name = e("name"), email = e("email"), organisation = e("organisation"), phone = e("phone");
+    const eventDate = e("eventDate"), eventLocation = e("eventLocation"), audienceSize = e("audienceSize");
+    const format = e("format"), budget = e("budget"), keynote = e("keynote");
+    const message = e("message"), referral = e("referral");
+    const utm_source = e("utm_source"), utm_medium = e("utm_medium"), utm_campaign = e("utm_campaign");
+    const utm_content = e("utm_content"), utm_term = e("utm_term");
+    const referrer = e("referrer"), landing_path = e("landing_path");
 
     // Validate required fields
     // eventDate is optional on the form — do not require it here
@@ -21,14 +36,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    const rawEmail = String(raw.email);
+    if (!/^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(rawEmail)) {
       return NextResponse.json({ error: "Invalid email address" }, { status: 400 });
     }
 
     // Subject-line attribution prefix — makes Yossi's inbox sortable by channel
     // at a glance. LinkedIn is the priority channel right now per STRATEGY_v1.
-    const channelTag = utm_source
-      ? `[${(utm_source as string).toUpperCase()}] `
+    const plain = (key: string) => String(raw[key] ?? "").replace(/[\r\n]+/g, " ").trim();
+    const channelTag = plain("utm_source")
+      ? `[${plain("utm_source").toUpperCase()}] `
       : "";
 
     // Build a UTM section for the email body — only show if there's a real
@@ -76,8 +93,8 @@ export async function POST(request: NextRequest) {
     const { error } = await resend.emails.send({
       from: "Yossi Ghinsberg <hello@yossighinsberg.com>",
       to: ["ghinsberg@gmail.com"],
-      replyTo: email,
-      subject: `${channelTag}Booking Enquiry — ${name}, ${organisation}`,
+      replyTo: rawEmail,
+      subject: `${channelTag}Booking Enquiry — ${plain("name")}, ${plain("organisation")}`,
       html,
     });
 
