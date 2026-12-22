@@ -235,7 +235,8 @@ export default function HeChat() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ message: q, history }),
       });
-      if (res.status === 429) throw new Error("tooMany");
+      // 429 is our own limit; 403 is the host firewall refusing (this route never answers 403 itself).
+      if (res.status === 429 || res.status === 403) throw new Error("tooMany");
       if (!res.ok) throw new Error();
       const data = (await res.json()) as { reply?: string; voice?: string };
       if (!data.reply) throw new Error();
