@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 // The Laws of the Jungle page (/hukei-hajungle). Source: app/(en)/laws/page.tsx,
 // components/sections/LawsPageClient.tsx and data/laws.ts. The English page

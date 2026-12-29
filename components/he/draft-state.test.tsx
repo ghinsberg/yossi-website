@@ -89,10 +89,9 @@ describe("data/he", () => {
 
 describe("launch gate", () => {
   const blockers = findLaunchBlockers(collect("."));
-  it("still reports blockers: the draft( calls and the banner", () => {
-    expect(blockers.length).toBeGreaterThan(0);
-    expect(blockers.some((b) => b.reason === "draft( draft text still present")).toBe(true);
-    expect(blockers.some((b) => b.reason === "<HeDraftBanner> still present")).toBe(true);
+  // Launched 2026-12-29: Yossi approved all text ("Approve all text, launch").
+  it("reports no blockers: no draft text and no banner", () => {
+    expect(blockers).toEqual([]);
   });
   it("has no unwrapped Hebrew and no Hebrew in components or app", () => {
     expect(blockers.filter((b) => /not wrapped|component or app|non-code file/.test(b.reason))).toEqual([]);

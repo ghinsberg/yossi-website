@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 export type HeEndorsement = {
   quote: string;
@@ -341,10 +341,10 @@ export const heRotatingEndorsements: HeEndorsement[] = [...homeLead, ...heEndors
 export const heEndorsementsPage = {
   // Read aloud by screen readers on the dots under the home page's rotating endorsements.
   // Blanked 2026-12-10: the dots became arrows.
-  rotationDot: draft(""),
-  rotationNext: draft("ההמלצה הבאה"),
-  rotationPrev: draft("ההמלצה הקודמת"),
-  rotationLabel: draft("המלצות נוספות"),
+  rotationDot: ok(""),
+  rotationNext: ok("ההמלצה הבאה"),
+  rotationPrev: ok("ההמלצה הקודמת"),
+  rotationLabel: ok("המלצות נוספות"),
   metaTitle: ok("המלצות"),
   metaDescription: ok(
     "מה אמרו על הרצאות של יוסי גינסברג מנהלים ומארגני אירועים ב-American Express, Citibank, Microsoft, IBM ועוד.",

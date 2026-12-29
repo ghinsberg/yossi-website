@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 export type HeVideo = {
   youtubeId: string;

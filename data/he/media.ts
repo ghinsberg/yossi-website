@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 export type HeMediaItem = {
   /** Latin outlet name, as the English site writes it (rendered in <bdi>). */
@@ -70,7 +70,7 @@ export const heIsraelMedia: HeIsraelMediaItem[] = [
   { outlet: ok("הפודקאסט של ערן שטרן"), title: ok("פרק בהשתתפות יוסי."), year: 2021 },
   {
     outlet: "ynet",
-    title: draft(`"בחזרה מטואיצ'י", גרסת המסך הגדול: "טיול בפארק לעומת המציאות"`),
+    title: ok(`"בחזרה מטואיצ'י", גרסת המסך הגדול: "טיול בפארק לעומת המציאות"`),
     url: "https://www.ynet.co.il/articles/0,7340,L-5124308,00.html",
     publishedHeadline: true,
   },
@@ -87,15 +87,15 @@ export const heIsraelMedia: HeIsraelMediaItem[] = [
   // "the biology of winners" and "Yehudit Herskovitz, think right"; the shows'
   // own pages give the names below. Episode titles copied exactly as published.
   {
-    outlet: draft("הביולוגיה של הווינרים, הפודקאסט של איתן עזריה"),
-    title: draft("פרק 39: מהישרדות לחוסן – יוסי גינסברג על פיתוח מסוגלות ואומץ בעולם החדש"),
+    outlet: ok("הביולוגיה של הווינרים, הפודקאסט של איתן עזריה"),
+    title: ok("פרק 39: מהישרדות לחוסן – יוסי גינסברג על פיתוח מסוגלות ואומץ בעולם החדש"),
     url: "https://eitanazaria.co.il/podcast039/",
     year: 2020,
     publishedHeadline: true,
   },
   {
-    outlet: draft("חושבים טוב, הפודקאסט של יהודית כץ"),
-    title: draft(`פרק 40 - יוסי גינסברג ("בחזרה מטואיצ'י") על מסוגלות עצמית והרצון לחיות`),
+    outlet: ok("חושבים טוב, הפודקאסט של יהודית כץ"),
+    title: ok(`פרק 40 - יוסי גינסברג ("בחזרה מטואיצ'י") על מסוגלות עצמית והרצון לחיות`),
     url: "https://www.youtube.com/watch?v=pzG_HBH6otI",
     year: 2018,
     publishedHeadline: true,
@@ -106,8 +106,8 @@ export const heIsraelMedia: HeIsraelMediaItem[] = [
   // was on Channel 2 then, so the channel number is left out. The link is
   // Mako's page with a clip; the full film was not found online.
   {
-    outlet: draft("קשת, סרט תיעודי של נסלי ברדה"),
-    title: draft("החזרה לטואיצ'י. יוסי חוזר אל הג'ונגל שבו אבד, יחד עם נסלי ברדה."),
+    outlet: ok("קשת, סרט תיעודי של נסלי ברדה"),
+    title: ok("החזרה לטואיצ'י. יוסי חוזר אל הג'ונגל שבו אבד, יחד עם נסלי ברדה."),
     url: "https://www.mako.co.il/tv-doco/Article-e0c5920e34b8c51006.htm",
     year: 2017,
   },
@@ -187,8 +187,8 @@ export const heMediaPage = {
   // there, so none are claimed. It is not on streaming services.
   lawsAlbum: {
     titleEn: "Laws of the Jungle",
-    body: draft("האלבום השני נושא את שם הספר: תשע יצירות מקוריות, אחת לכל חוק. אפשר להאזין לו בעמוד Laws of the Jungle, באתר באנגלית."),
-    linkLabel: draft("להאזנה בעמוד Laws of the Jungle"),
+    body: ok("האלבום השני נושא את שם הספר: תשע יצירות מקוריות, אחת לכל חוק. אפשר להאזין לו בעמוד Laws of the Jungle, באתר באנגלית."),
+    linkLabel: ok("להאזנה בעמוד Laws of the Jungle"),
     url: "https://yossighinsberg.com/laws",
   },
 };

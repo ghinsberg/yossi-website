@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 // Beyond the stage (/meever-labama). Source: app/(en)/yossi/page.tsx, plus the
 // Chalalan and honours passages of app/(en)/story/page.tsx. Vocabulary from his

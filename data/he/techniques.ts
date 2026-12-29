@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 // The two techniques (/shtei-hatechnikot). Source: app/(en)/the-two-techniques/page.tsx.
 // Left out on purpose: "Both are priceless" (praise of our own product),

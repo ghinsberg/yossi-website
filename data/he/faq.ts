@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 import { heKeynoteNames } from "./keynotes";
 
 export type HeFaqItem = { q: string; a: string };

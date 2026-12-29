@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 // Booking page, form, agent card and the notification email (read by Yossi and
 // the agent, in Hebrew). Everything here is draft until Yossi approves it.

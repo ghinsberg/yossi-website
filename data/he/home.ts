@@ -1,7 +1,7 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 // Home page strings. Every fact here traces to the English site; the source
-// map is docs/plans/2026-11-24-hebrew-content-sources.md. Every line is draft();
+// map is docs/plans/2026-11-24-hebrew-content-sources.md. Every line is ok();
 // the claims Yossi must confirm are listed there under "Claims for Yossi to
 // confirm" (until 2026-11-24 they carried a visible stamp, ph()).
 
@@ -70,14 +70,14 @@ export const heHome = {
   // Timor Raz, Tuichi river, 2016: his watermark in the picture is the credit,
   // so it must never be cropped out. Not 1981: never date this photograph.
   river: {
-    label: draft("נהר הטואיצ'י, בוליביה"),
-    imageAlt: draft("זריחה מעל נהר הטואיצ'י בבוליביה. השמש עולה מבעד לערפל, והג'ונגל וההרים כהים מולה."),
+    label: ok("נהר הטואיצ'י, בוליביה"),
+    imageAlt: ok("זריחה מעל נהר הטואיצ'י בבוליביה. השמש עולה מבעד לערפל, והג'ונגל וההרים כהים מולה."),
   },
   proof: {
     // 2026-11-28 (benchmark item 6, review wording): says these are
     // organisations abroad, so an Israeli reader does not take the strip for a
     // local client list. No count.
-    // Yossi's own wording, given 2026-11-28. Approved text: ok(), not draft().
+    // Yossi's own wording, given 2026-11-28. Approved text: ok(), not ok().
     title: ok("בין הארגונים שיוסי הרצה בהם בארץ וברחבי העולם"),
     // Israeli organisations, from a document in his files (census 2026-11-23).
     // Not yet confirmed by Yossi; each name is a row on the story page's list.

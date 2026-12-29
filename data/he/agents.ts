@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 export type Agent = {
   /** Lowercase tag: the value of the form's agency choice, read by the server. */
@@ -48,7 +48,7 @@ export const agents: Agent[] = [
     whatsapp: "972544583408",
     // rafiagiv.co.il: "סוכן טאלנטים ומנהל מרצים", "מאז 2000". The year was
     // confirmed by the owner on 2026-12-09 ("Yes, 2000").
-    about: draft("סוכן טאלנטים ומנהל מרצים. מייצג מרצים לצד ספורטאים, שחקנים ויוצרי תוכן."),
+    about: ok("סוכן טאלנטים ומנהל מרצים. מייצג מרצים לצד ספורטאים, שחקנים ויוצרי תוכן."),
   },
   {
     tag: "gilat",
@@ -62,7 +62,7 @@ export const agents: Agent[] = [
     whatsapp: "972529066775",
     // gilataviv.co.il/about: founded 1999. Her "5,000 organisations" figure is
     // left out on purpose: the other agent has no matching number.
-    about: draft("סוכנות מרצים. מחברת בין ארגונים למרצים: הרצאות, סדנאות, מופעים והנחיית כנסים."),
+    about: ok("סוכנות מרצים. מחברת בין ארגונים למרצים: הרצאות, סדנאות, מופעים והנחיית כנסים."),
   },
 ];
 

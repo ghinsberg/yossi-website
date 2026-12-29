@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 
 // Story page: the book in a paragraph, then the years since. Every fact traces
 // to app/(en)/story/page.tsx or app/(en)/yossi/page.tsx; the source map is

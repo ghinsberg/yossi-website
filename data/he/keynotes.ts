@@ -1,4 +1,4 @@
-import { draft, ok } from "./site";
+import { ok } from "./site";
 import type { HeEndorsement } from "./endorsements";
 
 export type HeKeynote = {
@@ -29,7 +29,7 @@ export type HeKeynote = {
 // Survival to Legacy" to "The Map Has Run Out" (owner decision); the Hebrew
 // proposal follows the new name. Source map: docs/plans/2026-11-24-hebrew-content-sources.md
 /** Hebrew title proposals, unstamped, so other pages (the FAQ) can name a talk
- *  without a second literal. heKeynotes wraps them in draft(). */
+ *  without a second literal. heKeynotes wraps them in ok(). */
 export const heKeynoteNames = {
   map: ok("כשהמפה נגמרה"),
   laws: ok("תשעת חוקי הג'ונגל"),
@@ -89,7 +89,7 @@ export const heKeynotes: HeKeynote[] = [
   },
   {
     slug: "real-vs-imaginary-survival",
-    title: draft(heKeynoteNames.realVsImaginary),
+    title: ok(heKeynoteNames.realVsImaginary),
     titleEn: "Real Survival vs Imaginary Survival",
     subtitle: ok("מבטו של שורד על לחץ כרוני, והדרך חזרה לביצועים מיטביים"),
     description: ok(

@@ -76,9 +76,9 @@ describe("layout", () => {
 
 describe("draft banner", () => {
   const html = renderToStaticMarkup(<HeDraftBanner />);
-  it("is rendered once by the layout, before the header", () => {
-    expect(layoutSrc.match(/<HeDraftBanner \/>/g)).toHaveLength(1);
-    expect(layoutSrc.indexOf("<HeDraftBanner />")).toBeLessThan(layoutSrc.indexOf("<HeHeader />"));
+  // Removed from the layout at launch, 2026-12-29. The component stays for reference.
+  it("is no longer rendered by the layout", () => {
+    expect(layoutSrc).not.toContain("<HeDraftBanner");
   });
   it("is a sticky, labelled note with the draft text and stamp, and holds nothing focusable", () => {
     expect(html).toContain("data-draft-banner");
@@ -172,12 +172,9 @@ describe("footer and mobile bar", () => {
 });
 
 describe("legal pages", () => {
-  it("every Hebrew line is a draft the launch gate counts, with Hebrew titles in metadata", () => {
+  it("every Hebrew line is approved text the launch gate passes, with Hebrew titles in metadata", () => {
     const src = readFileSync("data/he/legal.ts", "utf8");
-    const flagged = new Set(findLaunchBlockers([{ path: "data/he/legal.ts", text: src }]).map((b) => b.line));
-    src.split("\n").forEach((l, i) => {
-      if (/[\u0590-\u05FF]/.test(l) && !l.trim().startsWith("//")) expect(flagged.has(i + 1), `legal.ts:${i + 1}`).toBe(true);
-    });
+    expect(findLaunchBlockers([{ path: "data/he/legal.ts", text: src }])).toEqual([]);
     expect(negMeta.title).toBe(heLegal.accessibility.metaTitle);
     expect(priMeta.title).toBe(heLegal.privacy.metaTitle);
   });
