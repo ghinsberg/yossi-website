@@ -2465,4 +2465,131 @@ An annual conference has a lot of moving parts. The keynote is the one that can 
 
 To talk about a keynote for your event, get in touch through this site or contact the regional bureau representatives listed on the booking page.`,
   },
+  {
+    slug: "after-the-keynote-making-a-speaker-talk-stick",
+    title: "After the Keynote: How to Make a Speaker's Talk Stick",
+    date: "2026-12-29",
+    readTime: "7 min read",
+    category: "Event Planning",
+    excerpt:
+      "Most planners put months into choosing a speaker and almost no time into what happens afterward. Here is a practical plan for the week before, the day of, and the weeks after, so the talk still matters in February.",
+    keywords: [
+      "keynote speaker follow up",
+      "make a keynote stick",
+      "after the keynote",
+      "keynote speaker ROI",
+      "conference follow up plan",
+    ],
+    content: `AFTER THE KEYNOTE: HOW TO MAKE A SPEAKER'S TALK STICK
+
+You booked the speaker. The talk went well. People clapped, some stood, a few came up afterward to say thank you. Then everyone went back to work.
+
+Three weeks later, ask someone what the keynote was about. Many will remember the speaker's name, one story, and a general feeling. Few will remember anything they did differently.
+
+That is normal. It is also fixable. This guide covers what to do before, during, and after the talk so it keeps working once the room is empty.
+
+WHY TALKS FADE
+
+People forget quickly. A keynote is one hour in a long conference, and the conference is a few days in a long year. Back at the office there are emails, deadlines, and the usual pressure.
+
+A talk also has no place to live. A training course has a manual. A project has a plan. A keynote is a spoken hour, and unless someone gives it a home, it fades.
+
+The fix is not a bigger speaker or a louder talk. The fix is a small amount of planning around it.
+
+DECIDE WHAT YOU WANT PEOPLE TO DO
+
+Before the event, write down one thing you hope people will do differently after the keynote. Not ten things. One.
+
+It might be to speak up sooner when something looks wrong. It might be to ask for help earlier. It might be to run team meetings differently, or to handle a hard conversation they have been avoiding.
+
+This sentence does two jobs. It helps you choose the right speaker, and it gives you something to follow up on. If you cannot say what you want people to do, you cannot tell afterward whether the talk worked.
+
+TELL THE SPEAKER
+
+A good speaker wants to know your goal. Share it when you brief them.
+
+Tell them what has happened this year. Tell them what the audience is worried about. Tell them what you hope people will take home. A speaker who knows this can shape the talk around it, and can use language your audience will recognise later.
+
+Ask what practical tools they can give people. A story moves a room. A tool gives people something to try on Monday. The best keynotes carry both.
+
+PREPARE THE AUDIENCE BEFORE THEY ARRIVE
+
+People get more from a talk when they arrive with a question in mind.
+
+Send a short note a week before the event. Say who is speaking, why you chose them, and one question to think about. Keep it to a few lines.
+
+Tell managers what is coming. If team leaders know the topic, they can bring it up afterward in team meetings. If they hear about it for the first time in the room, they will not.
+
+THE DAY OF THE TALK
+
+On the day, a few small choices help.
+
+Give people something to write on. A card, a notepad, or a page in the conference app. Ask them to write down one thing they will do. People who write something down are more likely to remember it.
+
+Leave a gap after the talk. Do not move straight to the next session. Five or ten minutes of break lets people turn to the person beside them and say what they noticed. That conversation often does more than the talk.
+
+Plan some time with the speaker. A Q&A, a fireside chat, or a table lunch lets people ask the questions they were too shy to ask in the room. If the speaker is only on stage and then gone, you lose a lot.
+
+Record it, if the agreement allows. Our contract checklist covers recording rights. A recording lets people who missed the session catch up, and it gives the team something to return to.
+
+THE FIRST WEEK AFTER
+
+The first week matters most. This is when memory is still fresh.
+
+Send a short thank you and a summary. Three or four lines: what the speaker talked about, the one thing you hoped people would do, and where to find the recording or notes.
+
+Ask for one line of feedback. Not a long survey. Two questions are enough. What stayed with you? What will you do differently? Short questions get answers.
+
+Pass it to team leaders. Give managers a discussion question for their next team meeting. Something simple, like: what part of the talk applies to our team right now?
+
+Say thank you to the speaker. Share a couple of real responses with them. Speakers value this, and it helps them with future audiences.
+
+THE FIRST MONTH
+
+By week three, most of the energy is gone. A small prompt can bring it back.
+
+Bring it up in meetings. If a leader mentions the talk in a team meeting, even briefly, it tells people it still matters.
+
+Use the language. If the speaker gave a phrase, a technique, or a framework people liked, use it in internal messages. Repeating the same words keeps the idea alive.
+
+Share a real example. Ask one or two people to tell the group how they used something from the talk. A short story from a colleague carries more weight than a reminder from the organiser.
+
+Check against your sentence. Go back to the one thing you wanted people to do. Is anyone doing it? You do not need a formal study. A few honest conversations will tell you.
+
+HOW TO JUDGE WHETHER IT WORKED
+
+Keynote speakers are hard to measure. Do not pretend it is a sales funnel.
+
+Some signals are still worth watching. Did people mention the talk weeks later, without being asked? Did managers use it in meetings? Did anyone try the technique or the idea? Did people say they would hear the speaker again?
+
+Keep what you learn in a short note. Next year, when you plan the next event, you will know what to repeat and what to change.
+
+COMMON MISTAKES
+
+Treating the keynote as the whole plan. The talk is one hour. The follow-up is where it lasts.
+
+Sending a long survey. Most people ignore them. Keep it short.
+
+Expecting the speaker to do the follow-up. The speaker can give you a good talk and some tools. The reminders have to come from inside your organisation, from people the audience knows.
+
+Packing in too many messages. If the talk covers one clear idea, people can carry it. If it covers ten, they carry none.
+
+Skipping the briefing. A speaker who does not know your year cannot connect to it.
+
+WHERE YOSSI GHINSBERG FITS
+
+Yossi Ghinsberg is a keynote speaker, bestselling author, and survivor. In 1981, at age 22, he survived 20 days alone in the Bolivian Amazon rainforest with no food, no fire, and no tools. His memoir Jungle sold over 1 million copies in 20 languages and became the 2017 film "Jungle" starring Daniel Radcliffe.
+
+He speaks on survival, resilience, adaptation, and leadership, drawing on lived experience rather than theory. Audiences leave with practical tools, including the Snake Breath technique for acute stress, Full Sensory Activation for presence under pressure, and the Real vs Imaginary Survival framework for separating true threats from manufactured stress. Tools like these give your follow-up something concrete to point to.
+
+He offers a 60 minute keynote, a keynote with a 20 to 30 minute fireside chat, and half-day or full-day workshops. Each keynote is customized per event. He speaks worldwide and travels from California for North American events. Every enquiry receives a tailored proposal within 48 hours.
+
+THE SHORT VERSION
+
+Write down the one thing you want people to do differently. Tell the speaker. Prepare the audience and their managers. On the day, give people time to write and talk. In the first week, send a short summary and ask two questions. In the first month, keep using the language and share real examples.
+
+A keynote is an hour. What people do with it afterward is up to you, and a little planning goes a long way.
+
+To talk about a keynote for your event, get in touch through this site or contact the regional bureau representatives listed on the booking page.`,
+  },
 ];
