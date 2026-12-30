@@ -6,7 +6,7 @@ import {
   buildEnglishEmailHtml,
   isHebrewSpam,
   buildHebrewEmailHtml,
-  recipientsFor,
+  addressingFor,
   subjectFor,
   validateEnquiry,
 } from "@/lib/contact";
@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
     const resend = new Resend(process.env.RESEND_API_KEY);
     const { error } = await resend.emails.send({
       from: EMAIL_FROM,
-      to: recipientsFor(site, agent),
+      ...addressingFor(site, agent),
       ...(site === "he"
         ? data.email ? { replyTo: data.email } : {}
         : { replyTo: data.email }),

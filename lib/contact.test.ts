@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   validateEnquiry,
   recipientsFor,
+  addressingFor,
   subjectFor,
   HE_SUBJECT_MAX,
   escapeHtml,
@@ -338,5 +339,20 @@ describe("test sending (HE_MAIL_TEST)", () => {
     const data = { name: "דנה", organisation: "חברה" } as never;
     expect(subjFor("he", data, allAgents[0], true).startsWith("[TEST] [IL] [")).toBe(true);
     expect(subjFor("he", data, allAgents[0], false).startsWith("[IL] [")).toBe(true);
+  });
+});
+
+describe("addressingFor", () => {
+  it("live Hebrew enquiry: TO the chosen agent, CC the owner", () => {
+    const g = resolveAgent("gilat")!;
+    const r = resolveAgent("rafi")!;
+    expect(addressingFor("he", g, true, false)).toEqual({ to: ["info@gilataviv.co.il"], cc: ["ghinsberg@gmail.com"] });
+    expect(addressingFor("he", r, true, false)).toEqual({ to: ["office@rafiagiv.co.il"], cc: ["ghinsberg@gmail.com"] });
+  });
+  it("test mode, unconfirmed contacts and English: owner alone, no CC", () => {
+    const g = resolveAgent("gilat")!;
+    expect(addressingFor("he", g, true, true)).toEqual({ to: ["ghinsberg@gmail.com"] });
+    expect(addressingFor("he", g, false, false)).toEqual({ to: ["ghinsberg@gmail.com"] });
+    expect(addressingFor("en", null, true, false)).toEqual({ to: ["ghinsberg@gmail.com"] });
   });
 });

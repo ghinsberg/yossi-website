@@ -142,6 +142,21 @@ export function recipientsFor(
   return to;
 }
 
+/** Addressing for one send (owner, 2026-12-30): a live Hebrew enquiry goes TO the
+ *  chosen agent with the owner in CC; everything else goes to recipientsFor's list. */
+export function addressingFor(
+  site: Site,
+  agent: Agent | null,
+  contactsConfirmed: boolean = AGENT_CONTACTS_CONFIRMED,
+  testMode: boolean = mailTestMode(),
+): { to: string[]; cc?: string[] } {
+  const all = recipientsFor(site, agent, contactsConfirmed, testMode);
+  if (site === "he" && agent?.email && all.includes(agent.email)) {
+    return { to: [agent.email], cc: [OWNER_EMAIL] };
+  }
+  return { to: all };
+}
+
 /** Test sending (owner, 2026-12-08): on the draft address, HE_MAIL_TEST=1 makes
  *  every enquiry go to the owner alone with "[TEST]" opening the subject, so the
  *  form can be tried without mail reaching an agent. Never active on a
