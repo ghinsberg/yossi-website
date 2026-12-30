@@ -22,7 +22,9 @@ import HeFooter from "./HeFooter";
 import { heStory } from "@/data/he/story";
 import { heHome } from "@/data/he/home";
 
-const HELD_BACK = /Elrom|אלרום|אל-רום|שלווה|סינמה סיטי|חיל החינוך|משרד ראש הממשלה|לאוהל בחצר/i;
+// Shalva the organisation (H2) only: the plain word "שלווה" (calm) is allowed,
+// as in his own meditations story (owner, 2026-12-30).
+const HELD_BACK = /Elrom|אלרום|אל-רום|ארגון שלווה|של שלווה|שגריר[^.]{0,40}שלווה|סינמה סיטי|חיל החינוך|משרד ראש הממשלה|לאוהל בחצר/i;
 // Google is also a client logo (from the English client list) and appears in
 // the privacy page's YouTube line, so it is checked only where Google Israel was.
 const GOOGLE = /Google|גוגל/i;
