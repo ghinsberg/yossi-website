@@ -1,5 +1,6 @@
 "use client";
 
+import { THANKS_AGENT_KEY } from "@/components/he/ThanksBody";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { resolveAgent, type Agent } from "@/data/he/agents";
 import { heBooking } from "@/data/he/booking";
@@ -227,6 +228,12 @@ export default function HeBookingForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.success) {
+        // The thank-you page names the chosen agency (owner, 2026-12-30).
+        try {
+          sessionStorage.setItem(THANKS_AGENT_KEY, agentTag);
+        } catch {
+          // Storage blocked: the thank-you page falls back to its general line.
+        }
         window.location.href = "/toda";
         return;
       }
